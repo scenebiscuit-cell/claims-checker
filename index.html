@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claims Facts: check supplement wording against FDA and FTC rules</title>
+  <meta name="description" content="Paste the text from a supplement or wellness product page. Claims Facts marks wording that FDA or FTC rules flag and links the official source for every finding.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Archivo+Black&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the checker</a>
+
+  <header class="site-header">
+    <p class="wordmark"><a href="./">Claims Facts</a></p>
+    <p class="tagline">Check the wording on supplement and wellness product pages against FDA and FTC rules.</p>
+  </header>
+
+  <main id="main" class="layout">
+    <section class="block area-paste" aria-labelledby="paste-heading">
+      <h1 id="paste-heading" class="block__title">Paste product text</h1>
+
+      <form id="check-form" class="paste" novalidate>
+        <label for="product-text" class="paste__label">Product page text</label>
+        <p id="product-text-hint" class="hint">Copy the description, claims and label text from a product page and paste it here. Your text stays in your browser. It isn't sent anywhere.</p>
+        <textarea id="product-text" name="product-text" rows="12" aria-describedby="product-text-hint" spellcheck="false"></textarea>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <div class="button-row">
+          <button type="submit" class="button button--primary">Check wording</button>
+          <button type="button" id="example-button" class="button">Try an example</button>
+          <button type="button" id="clear-button" class="button">Clear</button>
+        </div>
+      </form>
+
+      <div id="marked-view" class="marked" hidden>
+        <h2 class="marked__title" id="marked-heading">Your text, with flagged phrases marked</h2>
+        <div id="marked-text" class="marked__text"></div>
+        <div class="button-row">
+          <button type="button" id="edit-button" class="button">Edit text</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="area-panel" aria-labelledby="panel-title">
+      <div class="facts" id="facts-panel">
+        <h2 class="facts__title" id="panel-title" tabindex="-1">Claims Facts</h2>
+        <p class="facts__sub" id="panel-sub">Checked against FDA and FTC rules</p>
+        <div class="bar bar--thick" aria-hidden="true"></div>
+
+        <div id="panel-empty" class="facts__empty">
+          <p>Paste product text and choose <strong>Check wording</strong>. Each finding will appear here with a link to the official rule.</p>
+        </div>
+
+        <div id="panel-results" hidden>
+          <div class="facts__row facts__row--verdict">
+            <span class="facts__label">Verdict</span>
+            <span id="verdict-badge" class="badge badge--large"></span>
+          </div>
+          <p id="verdict-meaning" class="facts__meaning"></p>
+          <div class="bar bar--medium" aria-hidden="true"></div>
+          <div class="facts__row">
+            <span class="facts__label">Hold findings</span>
+            <span id="count-hold" class="facts__count"></span>
+          </div>
+          <div class="facts__row">
+            <span class="facts__label">Review findings</span>
+            <span id="count-review" class="facts__count"></span>
+          </div>
+          <div class="bar bar--thick" aria-hidden="true"></div>
+
+          <h3 class="facts__section" id="findings-heading">Findings</h3>
+          <ol id="findings-list" class="findings" aria-labelledby="findings-heading"></ol>
+          <p id="no-findings" class="facts__note" hidden>No automated rule matched this text.</p>
+
+          <div class="bar bar--medium" aria-hidden="true"></div>
+          <details class="manual-details">
+            <summary><span class="facts__section">Also check by hand</span></summary>
+            <p class="facts__note">These rules can't be checked automatically yet.</p>
+            <ul id="manual-list" class="manual"></ul>
+          </details>
+        </div>
+
+        <div class="bar bar--thick" aria-hidden="true"></div>
+        <p class="facts__footnote">This checks wording only, not whether a product works. <strong>Not legal or medical advice.</strong></p>
+      </div>
+      <p id="status" class="visually-hidden" role="status" aria-live="polite"></p>
+    </aside>
+
+    <section class="block area-key" aria-labelledby="verdicts-heading">
+      <h2 id="verdicts-heading" class="block__title">What the verdicts mean</h2>
+      <dl class="verdict-key">
+        <div class="verdict-key__row">
+          <dt><span class="badge badge--hold">Hold</span></dt>
+          <dd data-verdict-meaning="hold">The wording itself breaks a rule. The FDA or FTC could send the seller a warning letter or make them remove the claim. It does not mean the product is unsafe, or that anyone has taken action.</dd>
+        </div>
+        <div class="verdict-key__row">
+          <dt><span class="badge badge--review">Review</span></dt>
+          <dd data-verdict-meaning="review">The wording is allowed only if the seller can back it up, or something required is missing. It may be fine. The page just doesn't give you enough to tell.</dd>
+        </div>
+        <div class="verdict-key__row">
+          <dt><span class="badge badge--clear">Clear</span></dt>
+          <dd data-verdict-meaning="clear">Nothing matched a rule we check. That is not a promise the product works.</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Not legal or medical advice.</strong> Claims Facts checks wording against published FDA and FTC rules. It does not test products or say whether they work.</p>
+    <p>Created by Nick Lax.</p>
+  </footer>
+</body>
+</html>

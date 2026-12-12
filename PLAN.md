@@ -4,8 +4,8 @@
 
 | Milestone | What                                                                                     | Status          |
 |-----------|------------------------------------------------------------------------------------------|-----------------|
-| **M0**    | Project docs: `CLAUDE.md`, `DESIGN.md`, `PLAN.md`, `docs/RULES.md`, `docs/VERIFY.md`, `README.md` | **In progress** |
-| M1        | Paste-in web checker with rules 1 to 6 and 9, a source link on every finding, automated tests | Not started     |
+| M0        | Project docs: `CLAUDE.md`, `DESIGN.md`, `PLAN.md`, `docs/RULES.md`, `docs/VERIFY.md`, `README.md` | Done (pull request 1) |
+| M1        | Paste-in web checker with rules 1 to 6 and 9, a source link on every finding, automated tests | Built, awaiting review |
 | M2        | Ingredient cards and tooltips, starting with ashwagandha                                 | Not started     |
 | M3        | "How FDA regulates supplements" page, "Compare elsewhere" links, audit offer             | Not started     |
 | M4        | Upwork listing                                                                           | Not started     |
@@ -45,4 +45,15 @@ Rules 7, 8, 10, 11 and 12 are manual checks. They are recorded in `docs/RULES.md
 Details are in `docs/VERIFY.md`.
 
 1. **Rules 9 and 10 (dose):** 21 CFR 101.36 requires a Supplement Facts panel on the *label*. No official page found says a web listing must show it. Keep both as Review (no change to the verdict), but the source only partly supports the rule.
-2. **Rules file format:** to decide in M1. JSON is the likely choice because both the site and an extension can read it with no extra tools.
+
+### December 12, 2026 (M1 build)
+
+Nick asked for M1 to M5 to be built in one go and reviewed at the end. These were decided while building M1; each can be changed.
+
+- **Rules file:** `shared/rules.json`. It holds every rule, keyword, pattern, verdict, explanation and source. The site and the extension both read it.
+- **Code layout:** `shared/parser.js` reads text into fields, `shared/engine.js` judges the fields, `shared/marks.js` splits text into marked pieces, and `js/app.js` is the only file that touches the page. A test fails if any other script touches the page.
+- **Tests:** Node's built-in test runner (`node --test`). Node is only needed to run the tests; the site itself has no dependencies.
+- **Rule 1 split into three parts.** Disease names (like arthritis) and drug-class words (like antibiotic, from FDA's compliance guide) are Hold. "Cure", "treat", "heal" or "prevent" with *no* disease named in the same sentence is Review, because FDA says context decides, and phrases like "treat yourself" or "prevents clumping" are harmless. Nick to confirm.
+- **Overlaps:** when two rules flag the same words, the page shows one finding: the more serious verdict, then the longer phrase.
+- **Fonts** load from Google Fonts (free). This means visitors' browsers contact Google to fetch the fonts. Self-hosting the font files would avoid that; it needs Nick's go-ahead to download them.
+- **Pasted text never leaves the browser.** The page only downloads the rules file.

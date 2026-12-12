@@ -1,12 +1,12 @@
 # The rulebook (12 starter rules)
 
-This is the human-readable list. In M1 the same rules move into one data file that the website and the future extension both read.
+This is the human-readable list. The same rules live as data in [`shared/rules.json`](../shared/rules.json), which the website and the extension both read. If you change a rule, change both, and run the tests.
 
 **Verified** means a source link was opened on that date and its text supports the rule. **Partial** means the source supports the general idea but not every part of the rule. Details for each source are in [`VERIFY.md`](VERIFY.md).
 
 | # | Rule | What it looks for | Verdict | Why | Source link | Verified | Automated or manual |
 |---|------|-------------------|---------|-----|-------------|----------|---------------------|
-| 1 | Disease words | "cure", "treat", "prevent", "heal", plus condition names (for example cancer, diabetes, arthritis, hypertension) | Hold | Only drugs can claim to treat disease. | [21 CFR 101.93(g)][cfr10193]; [FDA: Structure/Function Claims][fda-sf] | 2026-12-12 | Automated (M1) |
+| 1 | Disease words | Condition names (for example cancer, diabetes, arthritis, hypertension) and drug-class words (antidepressant, antibiotic, antiviral). Also "cure", "treat", "heal", "prevent". | Hold for condition names and drug-class words. Review for "cure", "treat", "heal" or "prevent" when the sentence names no disease. | Only drugs can claim to treat disease. FDA says context decides for the verbs alone. | [21 CFR 101.93(g)][cfr10193]; [FDA: Structure/Function Claims][fda-sf]; [FDA: Small Entity Compliance Guide][fda-seg] (drug-class names) | 2026-12-12 | Automated (M1) |
 | 2 | Drug-like effects | "lowers blood pressure", "lowers cholesterol", "lowers blood sugar" | Hold | Reads as treating a medical condition. | [FDA: Small Entity Compliance Guide on Structure/Function Claims][fda-seg] ("reduces cholesterol" is an implied disease claim); [21 CFR 101.93(g)][cfr10193] (hypertension named as a disease) | 2026-12-12 | Automated (M1) |
 | 3 | Brain-chemistry claims | "raises serotonin", "boosts dopamine" | Review | Implies a mood-disorder effect. No official source names these claims yet, so the rule is unclear and returns Review (architecture rule 4). | [FDA: Small Entity Compliance Guide on Structure/Function Claims][fda-seg]; [21 CFR 101.93(g)][cfr10193] | Partial, 2026-12-12 | Automated (M1) |
 | 4 | Missing FDA disclaimer | Benefit claims with no "not been evaluated by the Food and Drug Administration" notice | Review | The disclaimer is required on the product label with structure/function claims. The tool can't tell label text from web copy, and the FTC says the disclaimer isn't required in other advertising. | [21 CFR 101.93(b)–(c)][cfr10193]; [FDA: Structure/Function Claims][fda-sf]; [FTC Health Products Compliance Guidance, III.E.3][ftc-hpcg] | 2026-12-12 | Automated (M1) |
