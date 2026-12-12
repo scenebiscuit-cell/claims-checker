@@ -34,3 +34,17 @@ test('overlapping findings are never marked twice', () => {
 test('no findings gives one plain piece', () => {
   assert.deepEqual(markSegments('Plain.', []), [{ text: 'Plain.', findingIndex: null, verdict: null }]);
 });
+
+// M2: ingredient mentions are marked too, but never on top of a flagged phrase
+test('ingredient mentions become their own pieces', () => {
+  const text = 'With ashwagandha root.';
+  const pieces = markSegments(text, [], [{ id: 'ashwagandha', start: 5, end: 16 }]);
+  assert.equal(pieces.map(p => p.text).join(''), text);
+  assert.deepEqual(pieces[1], { text: 'ashwagandha', findingIndex: null, verdict: null, ingredientId: 'ashwagandha' });
+});
+
+test('a flagged phrase wins over an ingredient mention in the same place', () => {
+  const pieces = markSegments('abcdefghij', [f(0, 5)], [{ id: 'x', start: 2, end: 7 }]);
+  assert.equal(pieces.filter(p => p.ingredientId).length, 0);
+  assert.equal(pieces.filter(p => p.findingIndex !== null).length, 1);
+});

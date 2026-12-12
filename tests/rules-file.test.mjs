@@ -64,3 +64,18 @@ test('every pattern in the rulebook is a valid regular expression', () => {
 test('no rule text uses the word "regulator"', () => {
   assert.doesNotMatch(JSON.stringify(rulebook), /\bregulators?\b/i);
 });
+
+// M2: ingredient cards
+test('every ingredient has a name, a one-sentence description, other names and an NIH research link', () => {
+  assert.ok(rulebook.ingredients.length >= 1);
+  assert.ok(rulebook.ingredients.some(i => i.id === 'ashwagandha'));
+  for (const i of rulebook.ingredients) {
+    assert.ok(i.name && Array.isArray(i.otherNames) && i.matchTerms.length, i.id);
+    assert.equal(i.description.split(/[.!?](\s|$)/).filter(s => s && s.trim()).length, 1, `${i.id}: one sentence`);
+    assert.ok(i.research.length > 0, i.id);
+    for (const s of i.research) {
+      assert.match(s.url, /^https:\/\/(www\.)?(nccih|ods\.od)\.nih\.gov\//, i.id);
+      assert.match(s.verified, /^\d{4}-\d{2}-\d{2}$/, i.id);
+    }
+  }
+});

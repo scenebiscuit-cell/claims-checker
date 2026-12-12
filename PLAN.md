@@ -5,8 +5,8 @@
 | Milestone | What                                                                                     | Status          |
 |-----------|------------------------------------------------------------------------------------------|-----------------|
 | M0        | Project docs: `CLAUDE.md`, `DESIGN.md`, `PLAN.md`, `docs/RULES.md`, `docs/VERIFY.md`, `README.md` | Done (pull request 1) |
-| M1        | Paste-in web checker with rules 1 to 6 and 9, a source link on every finding, automated tests | Built, awaiting review |
-| M2        | Ingredient cards and tooltips, starting with ashwagandha                                 | Not started     |
+| M1        | Paste-in web checker with rules 1 to 6 and 9, a source link on every finding, automated tests | Built, awaiting review (pull request 2) |
+| M2        | Ingredient cards and tooltips, starting with ashwagandha                                 | Built, awaiting review |
 | M3        | "How FDA regulates supplements" page, "Compare elsewhere" links, audit offer             | Not started     |
 | M4        | Upwork listing                                                                           | Not started     |
 | M5        | Browser extension reading the same rules file                                            | Not started     |
@@ -57,3 +57,11 @@ Nick asked for M1 to M5 to be built in one go and reviewed at the end. These wer
 - **Overlaps:** when two rules flag the same words, the page shows one finding: the more serious verdict, then the longer phrase.
 - **Fonts** load from Google Fonts (free). This means visitors' browsers contact Google to fetch the fonts. Self-hosting the font files would avoid that; it needs Nick's go-ahead to download them.
 - **Pasted text never leaves the browser.** The page only downloads the rules file.
+
+### December 12, 2026 (M2 build)
+
+- **Ingredient data** lives in `shared/rules.json` under `ingredients`, so the site and the extension still read one file.
+- **Ashwagandha card** cites the NIH National Center for Complementary and Integrative Health (NCCIH) page. The NIH Office of Dietary Supplements fact sheet didn't load during the check, so it isn't cited.
+- **Cards describe the ingredient, not whether it works.** One plain sentence, other names, and a research link. No safety, dose or medication-interaction advice.
+- **"The research:" links** appear on a finding when the same sentence names a recognized ingredient.
+- **Cards open** on tap or click, keyboard focus and hover. Escape closes them. The tap area is about 44px tall without changing the line spacing.

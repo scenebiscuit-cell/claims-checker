@@ -84,6 +84,23 @@
       "verified": "2026-12-12"
     }
   },
+  "ingredients": [
+    {
+      "id": "ashwagandha",
+      "name": "Ashwagandha",
+      "description": "An evergreen shrub whose root and leaf are used in traditional Ayurvedic medicine and in dietary supplements.",
+      "otherNames": ["Indian ginseng", "Withania somnifera (Latin name)"],
+      "matchTerms": ["ashwagandha", "Indian ginseng", "Withania somnifera"],
+      "research": [
+        {
+          "title": "Ashwagandha",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/ashwagandha",
+          "verified": "2026-12-12"
+        }
+      ]
+    }
+  ],
   "rules": [
     {
       "id": "disease-words",

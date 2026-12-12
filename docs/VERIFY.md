@@ -27,6 +27,13 @@ This is a check that each page says what the rule claims. It is not a legal revi
 | [16 CFR 255.5: Disclosure of material connections](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255/section-255.5) (FTC Endorsement Guides) | Yes | Yes. Connections such as payment or free or discounted products "must be disclosed clearly and conspicuously". | 12 |
 | [21 CFR 101.36: Nutrition labeling of dietary supplements](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-C/section-101.36) | Yes | Partly. It requires the Supplement Facts panel with amounts on the **label**. It does not say a web listing must show it. | 9, 10 |
 
+## Ingredient sources (added in M2)
+
+| Source | Loads? | Supports the card? | Used for |
+|--------|--------|--------------------|----------|
+| [NCCIH: Ashwagandha](https://www.nccih.nih.gov/health/ashwagandha) (NIH, last updated March 2023; checked 2026-12-12) | Yes | Yes. It gives the common names (ashwagandha, Indian ginseng) and the Latin name (*Withania somnifera*). It describes the plant as an evergreen shrub used in traditional Ayurvedic medicine, and says supplements typically contain root or leaf extracts. | Ashwagandha card and "The research:" links |
+| NIH Office of Dietary Supplements ashwagandha fact sheet | **Didn't load** from the command line on 2026-12-12 | Not checked | Not cited |
+
 ## Rules still not fully verified
 
 No rule is fully **UNVERIFIED**: every rule has at least one official source. Rules 5, 11 and 12 now have their own sources (see above).
