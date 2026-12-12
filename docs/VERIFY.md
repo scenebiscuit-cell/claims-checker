@@ -31,16 +31,17 @@ This is a check that each page says what the rule claims. It is not a legal revi
 
 No rule is fully **UNVERIFIED**: every rule has at least one official source. Rules 5, 11 and 12 now have their own sources (see above).
 
-These rules are only **partly** supported. Nick needs to decide on each:
+These rules were only **partly** supported when checked. Nick decided each one on December 12, 2026:
 
-| Rule | What's missing | Suggested change |
-|------|----------------|------------------|
-| 3. Brain-chemistry claims | No official page says "raises serotonin" or "boosts dopamine" is a disease claim. The FDA guide only gets close (antidepressants, severe depression). | Make it **Review**, not Hold, until a source is found (architecture rule 4: unclear means Review). |
-| 4. Missing FDA disclaimer | The disclaimer is required on the label and labeling. The FTC says it isn't required in other advertising. Whether a store product page counts as "labeling" is not settled by these sources. | **Hold** when the pasted text is label text; **Review** when it's web page copy. Or ask the user which one they pasted. |
+| Rule | What's missing | Decision (December 12, 2026) |
+|------|----------------|------------------------------|
+| 3. Brain-chemistry claims | No official page says "raises serotonin" or "boosts dopamine" is a disease claim. The FDA guide only gets close (antidepressants, severe depression). | **Review**, not Hold (architecture rule 4: unclear means Review). Move to Hold only if an official FDA source is found, for example a warning letter. |
+| 4. Missing FDA disclaimer | The disclaimer is required on the label and labeling. The FTC says it isn't required in other advertising. Whether a store product page counts as "labeling" is not settled by these sources. | **Review** for all pasted text in M1. The finding says "Required on the product label. This text doesn't include it." A "This is label text" option that raises it to Hold may come later. |
 | 9. No dose shown | 21 CFR 101.36 requires Supplement Facts on the label, not on a web page. | Keep **Review** and word the finding as "the page doesn't show", not "the seller broke a rule". |
 | 10. Dose mismatch | Same as rule 9. A mismatch is likely misleading, but no source names this exact case. | Keep **Review** (manual check). |
 
 ## Gaps to look at later
 
+- **FDA warning letters about serotonin or dopamine claims.** Not searched yet. One that calls such a claim a disease claim would be an official source for moving rule 3 to Hold.
 - **"FDA-approved facility" for supplement makers.** The cosmetics page covers cosmetic facilities. No FDA page was found yet that says the same for supplement or food facility registration. The FTC guidance (III.E.4) covers misstating FDA approval in general.
 - **The FTC rule on consumer reviews and testimonials (16 CFR Part 465)** loads and covers buying reviews and insider reviews. Only its section titles were checked, so it is not cited yet. It may help rule 12 later.

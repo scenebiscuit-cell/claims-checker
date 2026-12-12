@@ -37,11 +37,12 @@ Rules 7, 8, 10, 11 and 12 are manual checks. They are recorded in `docs/RULES.md
 - **Design:** Supplement Facts label style (see `DESIGN.md`). "Claims Facts" is a placeholder name.
 - **Sources found for rules 5, 11 and 12** (see `docs/VERIFY.md`): FDA's "FDA 101: Dietary Supplements" and FDA's Q&A page for rule 5, and the FTC Endorsement Guides (16 CFR 255.2 and 255.5) for rules 11 and 12.
 
+- **Rule 3 (brain chemistry) is Review, not Hold.** No official page says "raises serotonin" or "boosts dopamine" is a disease claim. FDA's guidance only gets close: "antidepressant" and "severe depression" are disease claims, while "mild mood changes" can be allowed. Unclear means Review. Move it to Hold only if an official FDA source is found, such as a warning letter (to-do in `docs/VERIFY.md`).
+- **Rule 4 (missing FDA disclaimer) is Review for all pasted text in M1.** 21 CFR 101.93 requires the disclaimer on the product label, but the FTC says it isn't required in other advertising, and the tool can't tell label text from web copy. The finding says "Required on the product label. This text doesn't include it." Idea for later: a "This is label text" option that raises it to Hold, if sellers often paste label text.
+
 ### Open questions for Nick (raised December 12, 2026)
 
-These came up while checking sources. Each one needs Nick's decision before M1 builds the rule. Details are in `docs/VERIFY.md`.
+Details are in `docs/VERIFY.md`.
 
-1. **Rule 3 (brain chemistry):** no official page says "raises serotonin" is a disease claim. FDA's guidance only gets close: "antidepressant" and "severe depression" are disease claims, while "mild mood changes" can be allowed. Should rule 3 be Review instead of Hold?
-2. **Rule 4 (missing FDA disclaimer):** 21 CFR 101.93 requires the disclaimer on the product *label and labeling*. The FTC guidance says it isn't required in other advertising. A product web page may or may not count as labeling. Should rule 4 be Hold only for label text, and Review for web page text?
-3. **Rules 9 and 10 (dose):** 21 CFR 101.36 requires a Supplement Facts panel on the *label*. No official page found says a web listing must show it. Keep both as Review (no change to the verdict), but the source only partly supports the rule.
-4. **Rules file format:** to decide in M1. JSON is the likely choice because both the site and an extension can read it with no extra tools.
+1. **Rules 9 and 10 (dose):** 21 CFR 101.36 requires a Supplement Facts panel on the *label*. No official page found says a web listing must show it. Keep both as Review (no change to the verdict), but the source only partly supports the rule.
+2. **Rules file format:** to decide in M1. JSON is the likely choice because both the site and an extension can read it with no extra tools.
