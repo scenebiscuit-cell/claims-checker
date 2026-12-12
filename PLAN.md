@@ -87,3 +87,10 @@ Nick asked for M1 to M5 to be built in one go and reviewed at the end. These wer
 - **Not yet tried in real Chrome.** The tests and the local preview check the code and the page, but loading the extension and using the right-click menu has to be done by Nick (steps in the README).
 - **Firefox** isn't supported yet. It needs a small manifest change.
 - **No icons yet.** Chrome shows a default letter icon until icons are added.
+
+### December 12, 2026 (accessibility check)
+
+- **Lighthouse** (Google's automated audit) scored 100 for accessibility on the checker (before and after a check, phone and desktop) and on the FDA page. It only catches part of WCAG 2.2 AA.
+- **Checked by hand:** keyboard use of the ingredient card (Tab opens it, Tab reaches its link, Escape closes it), every button and link outside a sentence is at least 44px tall, text contrast (black on highlighter is about 11.6:1), and no sideways scrolling at 320px wide (WCAG 1.4.10 Reflow).
+- **Not checked yet:** a real screen reader (NVDA on Windows is free) and the right-click flow in real Chrome.
+- Added a small site icon (`favicon.svg`) so browsers stop logging a missing-file error.
