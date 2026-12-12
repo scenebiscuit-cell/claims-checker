@@ -1,0 +1,326 @@
+{
+  "rulebookVersion": "2026-12-12",
+  "note": "The one rulebook. The website and the browser extension both read this file. Patterns are regular expressions, matched without caring about upper or lower case. Every rule cites sources by id from the sources list.",
+  "parser": {
+    "disclaimerPatterns": [
+      "not been evaluated by the (?:U\\.S\\. )?(?:Food (?:and|&) Drug Administration|FDA)"
+    ],
+    "disclaimerRelatedPatterns": [
+      "not intended to diagnose,? treat,? cure,? (?:or|and/or) prevent any disease"
+    ],
+    "factsPanelPatterns": [
+      "\\bSupplement Facts\\b"
+    ],
+    "doseUnits": [
+      "milligrams", "micrograms", "grams", "mg", "mcg", "µg", "g", "IU"
+    ],
+    "citationPatterns": [
+      "\\bPMID:?\\s*\\d+",
+      "\\bdoi:?\\s*10\\.\\d+",
+      "doi\\.org/10\\.",
+      "pubmed\\.ncbi\\.nlm\\.nih\\.gov",
+      "\\bet al\\."
+    ]
+  },
+  "sources": {
+    "cfr-101-93": {
+      "title": "21 CFR 101.93: Certain types of statements for dietary supplements",
+      "publisher": "FDA rule, published in the eCFR",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-F/section-101.93",
+      "verified": "2026-12-12"
+    },
+    "cfr-101-36": {
+      "title": "21 CFR 101.36: Nutrition labeling of dietary supplements",
+      "publisher": "FDA rule, published in the eCFR",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-C/section-101.36",
+      "verified": "2026-12-12"
+    },
+    "cfr-255-2": {
+      "title": "16 CFR 255.2: Consumer endorsements",
+      "publisher": "FTC Endorsement Guides, published in the eCFR",
+      "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255/section-255.2",
+      "verified": "2026-12-12"
+    },
+    "cfr-255-5": {
+      "title": "16 CFR 255.5: Disclosure of material connections",
+      "publisher": "FTC Endorsement Guides, published in the eCFR",
+      "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255/section-255.5",
+      "verified": "2026-12-12"
+    },
+    "fda-sf": {
+      "title": "Structure/Function Claims",
+      "publisher": "FDA",
+      "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/structurefunction-claims",
+      "verified": "2026-12-12"
+    },
+    "fda-seg": {
+      "title": "Small Entity Compliance Guide on Structure/Function Claims",
+      "publisher": "FDA",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/small-entity-compliance-guide-structurefunction-claims",
+      "verified": "2026-12-12"
+    },
+    "fda-101": {
+      "title": "FDA 101: Dietary Supplements",
+      "publisher": "FDA",
+      "url": "https://www.fda.gov/consumers/consumer-updates/fda-101-dietary-supplements",
+      "verified": "2026-12-12"
+    },
+    "fda-qa": {
+      "title": "Questions and Answers on Dietary Supplements",
+      "publisher": "FDA",
+      "url": "https://www.fda.gov/food/information-consumers-using-dietary-supplements/questions-and-answers-dietary-supplements",
+      "verified": "2026-12-12"
+    },
+    "fda-cos": {
+      "title": "Registration & Listing of Cosmetic Product Facilities and Products",
+      "publisher": "FDA",
+      "url": "https://www.fda.gov/cosmetics/registration-listing-cosmetic-product-facilities-and-products",
+      "verified": "2026-12-12"
+    },
+    "ftc-hpcg": {
+      "title": "Health Products Compliance Guidance",
+      "publisher": "FTC",
+      "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
+      "verified": "2026-12-12"
+    }
+  },
+  "rules": [
+    {
+      "id": "disease-words",
+      "number": 1,
+      "name": "Disease words",
+      "check": "automated",
+      "status": "verified",
+      "sources": ["cfr-101-93", "fda-sf", "fda-seg"],
+      "matchers": [
+        {
+          "id": "condition-names",
+          "type": "terms",
+          "verdict": "hold",
+          "title": "Names a disease: “{phrase}”",
+          "explanation": "Naming a disease in a product claim makes it a disease claim. Under FDA rules, only a drug can claim to treat, cure, mitigate or prevent a disease.",
+          "terms": [
+            "disease", "diseases", "illness", "illnesses",
+            "cancer", "cancers", "tumor", "tumors", "tumour", "tumours",
+            "diabetes", "diabetic", "prediabetes",
+            "arthritis", "hypertension", "high blood pressure",
+            "Alzheimer's", "dementia", "Parkinson's",
+            "depression", "anxiety disorder", "ADHD", "autism",
+            "asthma", "COPD", "COVID", "COVID-19", "influenza", "flu",
+            "infection", "infections", "hepatitis", "HIV",
+            "heart disease", "cardiovascular disease", "stroke",
+            "osteoporosis", "multiple sclerosis", "fibromyalgia",
+            "migraine", "migraines", "irritable bowel syndrome", "IBS"
+          ]
+        },
+        {
+          "id": "drug-class-names",
+          "type": "terms",
+          "verdict": "hold",
+          "title": "Drug-class word: “{phrase}”",
+          "explanation": "FDA treats some product-class names, like antidepressant or antibiotic, as disease claims because they are so closely tied to treating disease.",
+          "terms": [
+            "antidepressant", "antidepressants", "antibiotic", "antibiotics",
+            "antiviral", "antivirals", "antimicrobial", "antimicrobials",
+            "antiseptic", "antiseptics", "analgesic", "analgesics",
+            "vaccine", "vaccines"
+          ]
+        },
+        {
+          "id": "disease-verbs",
+          "type": "terms",
+          "verdict": "review",
+          "title": "Disease word: “{phrase}”",
+          "explanation": "Words like cure, treat, heal and prevent can turn a claim into a disease claim. This sentence names no disease, so whether it crosses the line depends on context.",
+          "terms": [
+            "cure", "cures", "cured", "curing",
+            "treat", "treats", "treated", "treating", "treatment",
+            "prevent", "prevents", "prevented", "preventing", "prevention",
+            "heal", "heals", "healed", "healing"
+          ],
+          "ignoreWithin": [
+            "treat yourself", "a treat", "tasty treat", "sweet treat",
+            "heat-treated", "heat treated",
+            "prevents clumping", "prevent clumping", "prevents caking", "prevent caking"
+          ],
+          "skipIfSegmentMatches": ["condition-names", "drug-class-names"]
+        }
+      ]
+    },
+    {
+      "id": "drug-like-effects",
+      "number": 2,
+      "name": "Drug-like effects",
+      "check": "automated",
+      "status": "verified",
+      "sources": ["fda-seg", "cfr-101-93"],
+      "matchers": [
+        {
+          "id": "lowers-markers",
+          "type": "patterns",
+          "verdict": "hold",
+          "title": "Drug-like effect: “{phrase}”",
+          "explanation": "FDA says claims like “reduces cholesterol” imply treating a disease, which makes them drug claims. A supplement may say it helps maintain levels that are already normal.",
+          "patterns": [
+            "\\b(?:lower|lowers|lowering|lowered|reduce|reduces|reducing|reduced|decrease|decreases|decreasing|cut|cuts|cutting|normalize|normalizes|normalizing)(?:\\s+(?:your|high|elevated|bad|LDL|total))*\\s+(?:blood pressure|cholesterol|blood sugar|blood glucose|glucose)\\b",
+            "\\b(?:blood pressure|cholesterol|blood sugar|glucose)[- ]lowering\\b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brain-chemistry",
+      "number": 3,
+      "name": "Brain-chemistry claims",
+      "check": "automated",
+      "status": "partial",
+      "sources": ["fda-seg", "cfr-101-93"],
+      "matchers": [
+        {
+          "id": "raises-neurotransmitters",
+          "type": "patterns",
+          "verdict": "review",
+          "title": "Brain-chemistry claim: “{phrase}”",
+          "explanation": "Claims about raising serotonin or dopamine can suggest treating depression or another mood disorder. No FDA rule names these words directly, so this needs a closer look.",
+          "patterns": [
+            "\\b(?:raise|raises|raising|boost|boosts|boosting|increase|increases|increasing|elevate|elevates|elevating|enhance|enhances|enhancing)(?:\\s+(?:your|the|brain|brain's|brain’s|natural|levels\\s+of))*\\s+(?:serotonin|dopamine)\\b",
+            "\\b(?:serotonin|dopamine)[- ](?:boost|boosts|boosting|booster|boosters)\\b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "missing-disclaimer",
+      "number": 4,
+      "name": "Missing FDA disclaimer",
+      "check": "automated",
+      "status": "verified",
+      "sources": ["cfr-101-93", "fda-sf", "ftc-hpcg"],
+      "matchers": [
+        {
+          "id": "no-disclaimer",
+          "type": "missing",
+          "verdict": "review",
+          "fields": ["disclaimer"],
+          "onlyIfAnyTerms": [
+            "support", "supports", "promote", "promotes", "boost", "boosts",
+            "help", "helps", "improve", "improves", "maintain", "maintains",
+            "enhance", "enhances", "reduce", "reduces", "relieve", "relieves",
+            "calm", "calms", "strengthen", "strengthens", "balance", "balances",
+            "protect", "protects", "energize", "energizes", "detox", "detoxes"
+          ],
+          "title": "No FDA disclaimer found",
+          "explanation": "Required on the product label. This text doesn't include it. The notice must appear next to benefit claims on the label, though the FTC says it isn't required in every ad, so check the label itself."
+        }
+      ]
+    },
+    {
+      "id": "false-fda-status",
+      "number": 5,
+      "name": "False FDA status",
+      "check": "automated",
+      "status": "verified",
+      "sources": ["fda-101", "fda-qa", "fda-cos", "ftc-hpcg"],
+      "matchers": [
+        {
+          "id": "fda-approved",
+          "type": "patterns",
+          "verdict": "hold",
+          "title": "Claims FDA approval: “{phrase}”",
+          "explanation": "FDA does not approve dietary supplements before they are sold, and registering a cosmetic facility is not FDA approval. The FTC says sellers must not misstate what FDA has approved.",
+          "patterns": [
+            "\\bFDA[- ]approv(?:ed|al)\\b(?:\\s+(?:facility|facilities|lab|laboratory|manufacturer|manufacturing))?",
+            "\\bapproved by (?:the )?(?:FDA|Food and Drug Administration)\\b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unnamed-study",
+      "number": 6,
+      "name": "Unnamed study",
+      "check": "automated",
+      "status": "verified",
+      "sources": ["ftc-hpcg"],
+      "matchers": [
+        {
+          "id": "proof-words",
+          "type": "patterns",
+          "verdict": "review",
+          "title": "Study not named: “{phrase}”",
+          "explanation": "The FTC says sellers must have at least the level of proof their wording claims. This text doesn't name the study, so you can't check it.",
+          "patterns": [
+            "\\bclinically[- ](?:proven|studied|shown|tested|validated|backed)\\b",
+            "\\b(?:clinical |scientific )?studies (?:show|shows|prove|proves|confirm|confirms)\\b",
+            "\\bscientifically[- ]proven\\b",
+            "\\bclinical research (?:shows|proves|confirms)\\b"
+          ],
+          "unlessFieldPresent": "citations"
+        }
+      ]
+    },
+    {
+      "id": "claim-not-tied",
+      "number": 7,
+      "name": "Claim not tied to disclaimer",
+      "check": "manual",
+      "status": "verified",
+      "sources": ["cfr-101-93"],
+      "manualPrompt": "Each benefit claim should sit next to the FDA disclaimer or end with a symbol, like an asterisk, that points to it."
+    },
+    {
+      "id": "unsupported-tag",
+      "number": 8,
+      "name": "Unsupported benefit tag",
+      "check": "manual",
+      "status": "verified",
+      "sources": ["fda-sf", "ftc-hpcg"],
+      "manualPrompt": "Tags like “immune support” are claims too. The seller must be able to back each one up."
+    },
+    {
+      "id": "no-dose",
+      "number": 9,
+      "name": "No dose shown",
+      "check": "automated",
+      "status": "partial",
+      "sources": ["cfr-101-36"],
+      "matchers": [
+        {
+          "id": "no-amounts",
+          "type": "missing",
+          "verdict": "review",
+          "fields": ["doses", "factsPanel"],
+          "title": "No dose shown",
+          "explanation": "This text has no milligram amounts and no Supplement Facts panel, so you can't compare how much is in it. The product label must list amounts."
+        }
+      ]
+    },
+    {
+      "id": "dose-mismatch",
+      "number": 10,
+      "name": "Dose mismatch",
+      "check": "manual",
+      "status": "partial",
+      "sources": ["cfr-101-36", "ftc-hpcg"],
+      "manualPrompt": "Compare any amounts in the description with the Supplement Facts panel. They should match."
+    },
+    {
+      "id": "disease-in-reviews",
+      "number": 11,
+      "name": "Disease outcomes in reviews",
+      "check": "manual",
+      "status": "verified",
+      "sources": ["cfr-255-2", "ftc-hpcg"],
+      "manualPrompt": "Check customer reviews the seller shows. A seller can't make a disease claim through a review that it couldn't make itself."
+    },
+    {
+      "id": "review-disclosure",
+      "number": 12,
+      "name": "Review disclosure",
+      "check": "manual",
+      "status": "verified",
+      "sources": ["cfr-255-5"],
+      "manualPrompt": "Reviews from people who got free products, payment or discounts must say so clearly."
+    }
+  ]
+}
