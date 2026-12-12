@@ -8,8 +8,8 @@
 | M1        | Paste-in web checker with rules 1 to 6 and 9, a source link on every finding, automated tests | Built, awaiting review (pull request 2) |
 | M2        | Ingredient cards and tooltips, starting with ashwagandha                                 | Built, awaiting review (pull request 3) |
 | M3        | "How FDA regulates supplements" page, "Compare elsewhere" links, audit offer             | Built, awaiting review (pull request 4; audit link waits for M4) |
-| M4        | Upwork listing                                                                           | Draft written (`docs/UPWORK-LISTING.md`); Nick posts it |
-| M5        | Browser extension reading the same rules file                                            | Not started     |
+| M4        | Upwork listing                                                                           | Draft written (`docs/UPWORK-LISTING.md`, pull request 5); Nick posts it |
+| M5        | Browser extension reading the same rules file                                            | Built, awaiting review; not yet tried in Chrome |
 | Later     | Product lookup through the NIH supplement label database, if its API checks out         | Idea            |
 
 Rules 7, 8, 10, 11 and 12 are manual checks. They are recorded in `docs/RULES.md`, but automating them is not part of M1.
@@ -77,3 +77,13 @@ Nick asked for M1 to M5 to be built in one go and reviewed at the end. These wer
 
 - **Upwork listing** drafted in `docs/UPWORK-LISTING.md`: title, description, deliverables, what's checked, what it is not, three tiers, buyer requirements and FAQ. Prices and delivery times are blanks for Nick. Claude does not post it.
 - The listing uses the same verdict wording as the site, says "not legal advice" and "not a guarantee", and never promises compliance.
+
+### December 12, 2026 (M5 build)
+
+- **Chrome and Edge extension** (Manifest V3) in `extension/`. It adds a right-click item, "Check wording with Claims Facts", for selected text, and a toolbar button that opens an empty checker.
+- **No page reading.** The extension has no access to websites and no content scripts. Chrome hands it only the text the person selected. This keeps the "no scraping" rule.
+- **Same rules and code.** Chrome can only load files inside the extension folder, so `tools/sync-extension.ps1` copies `shared/` files, `js/app.js` and `css/style.css` into `extension/`. A test fails if any copy is out of date.
+- **No web fonts in the extension.** It uses the fallback fonts (Arial Black and Arial), so the extension never contacts Google.
+- **Not yet tried in real Chrome.** The tests and the local preview check the code and the page, but loading the extension and using the right-click menu has to be done by Nick (steps in the README).
+- **Firefox** isn't supported yet. It needs a small manifest change.
+- **No icons yet.** Chrome shows a default letter icon until icons are added.

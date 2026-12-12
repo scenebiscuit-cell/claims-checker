@@ -4,7 +4,7 @@ A free website that checks the marketing wording on supplement and wellness prod
 
 **Not legal or medical advice.**
 
-Status: M1 (paste-in checker), M2 (ingredient cards) and M3 ("How FDA regulates supplements" page) built. See [PLAN.md](PLAN.md).
+Status: M1 to M5 built and awaiting review. See [PLAN.md](PLAN.md).
 
 ## Use it
 
@@ -34,6 +34,23 @@ The tests use Node's built-in test runner. No packages to install.
 ```powershell
 cd C:\Projects\claims-checker
 node --test
+```
+
+## Browser extension (Chrome or Edge)
+
+The extension adds a right-click option: select text on any page, right-click, and choose **Check wording with Claims Facts**. It only gets the text you selected. It never reads the rest of the page.
+
+To try it before it's in the Chrome Web Store:
+
+1. Open `chrome://extensions` (or `edge://extensions` in Edge).
+2. Turn on **Developer mode** (top right). This lets the browser load an extension from a folder on your computer.
+3. Choose **Load unpacked** and pick the `C:\Projects\claims-checker\extension` folder.
+
+If you change anything in `shared/`, `js/app.js` or `css/style.css`, copy the changes into the extension, then reload it on the extensions page:
+
+```powershell
+cd C:\Projects\claims-checker
+powershell -ExecutionPolicy Bypass -File .\tools\sync-extension.ps1
 ```
 
 ## How it's built
