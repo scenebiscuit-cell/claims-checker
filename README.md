@@ -4,14 +4,15 @@ A free website that checks the marketing wording on supplement and wellness prod
 
 **Not legal or medical advice.**
 
-Status: M1 (paste-in checker) and M2 (ingredient cards) built. See [PLAN.md](PLAN.md).
+Status: M1 (paste-in checker), M2 (ingredient cards) and M3 ("How FDA regulates supplements" page) built. See [PLAN.md](PLAN.md).
 
 ## Use it
 
 1. Copy the text from a supplement or wellness product page: description, claims, label text.
 2. Paste it into the box and choose **Check wording**.
 3. Flagged phrases are marked in your text. The **Claims Facts** panel shows the verdict and one block per finding, each with a link to the official FDA or FTC source.
-4. Recognized ingredients (starting with ashwagandha) have a dotted underline. Tap, click or tab to one to see a short card with a link to NIH research.
+4. Use the **Compare elsewhere** links to look the product up in NIH and FDA databases.
+5. Recognized ingredients (starting with ashwagandha) have a dotted underline. Tap, click or tab to one to see a short card with a link to NIH research.
 
 Your text stays in your browser. It isn't sent anywhere.
 
