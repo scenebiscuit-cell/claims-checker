@@ -53,7 +53,7 @@ Nick asked for M1 to M5 to be built in one go and reviewed at the end. These wer
 - **Rules file:** `shared/rules.json`. It holds every rule, keyword, pattern, verdict, explanation and source. The site and the extension both read it.
 - **Code layout:** `shared/parser.js` reads text into fields, `shared/engine.js` judges the fields, `shared/marks.js` splits text into marked pieces, and `js/app.js` is the only file that touches the page. A test fails if any other script touches the page.
 - **Tests:** Node's built-in test runner (`node --test`). Node is only needed to run the tests; the site itself has no dependencies.
-- **Rule 1 split into three parts.** Disease names (like arthritis) and drug-class words (like antibiotic, from FDA's compliance guide) are Hold. "Cure", "treat", "heal" or "prevent" with *no* disease named in the same sentence is Review, because FDA says context decides, and phrases like "treat yourself" or "prevents clumping" are harmless. Nick to confirm.
+- **Rule 1 split into three parts.** Disease names (like arthritis) and drug-class words (like antibiotic, from FDA's compliance guide) are Hold. "Cure", "treat", "heal" or "prevent" with *no* disease named in the same sentence is Review, because FDA says context decides, and phrases like "treat yourself" or "prevents clumping" are harmless. Nick confirmed this on December 12, 2026.
 - **Overlaps:** when two rules flag the same words, the page shows one finding: the more serious verdict, then the longer phrase.
 - **Fonts** load from Google Fonts (free). This means visitors' browsers contact Google to fetch the fonts. Self-hosting the font files would avoid that; it needs Nick's go-ahead to download them.
 - **Pasted text never leaves the browser.** The page only downloads the rules file.
@@ -94,3 +94,7 @@ Nick asked for M1 to M5 to be built in one go and reviewed at the end. These wer
 - **Checked by hand:** keyboard use of the ingredient card (Tab opens it, Tab reaches its link, Escape closes it), every button and link outside a sentence is at least 44px tall, text contrast (black on highlighter is about 11.6:1), and no sideways scrolling at 320px wide (WCAG 1.4.10 Reflow).
 - **Not checked yet:** a real screen reader (NVDA on Windows is free) and the right-click flow in real Chrome.
 - Added a small site icon (`favicon.svg`) so browsers stop logging a missing-file error.
+
+### December 12, 2026 (Nick's review)
+
+- **Rule 1 confirmed:** "cure", "treat", "heal" or "prevent" with no disease named in the sentence stays Review. Disease names and drug-class words stay Hold. No code change.
