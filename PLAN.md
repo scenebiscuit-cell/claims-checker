@@ -55,7 +55,7 @@ Nick asked for M1 to M5 to be built in one go and reviewed at the end. These wer
 - **Tests:** Node's built-in test runner (`node --test`). Node is only needed to run the tests; the site itself has no dependencies.
 - **Rule 1 split into three parts.** Disease names (like arthritis) and drug-class words (like antibiotic, from FDA's compliance guide) are Hold. "Cure", "treat", "heal" or "prevent" with *no* disease named in the same sentence is Review, because FDA says context decides, and phrases like "treat yourself" or "prevents clumping" are harmless. Nick confirmed this on December 12, 2026.
 - **Overlaps:** when two rules flag the same words, the page shows one finding: the more serious verdict, then the longer phrase.
-- **Fonts** load from Google Fonts (free). This means visitors' browsers contact Google to fetch the fonts. Self-hosting the font files would avoid that; it needs Nick's go-ahead to download them.
+- **Fonts** load from Google Fonts (free). This means visitors' browsers contact Google to fetch the fonts. Self-hosting the font files would avoid that. Nick chose to keep Google Fonts on December 13, 2026.
 - **Pasted text never leaves the browser.** The page only downloads the rules file.
 
 ### December 12, 2026 (M2 build)
@@ -98,3 +98,7 @@ Nick asked for M1 to M5 to be built in one go and reviewed at the end. These wer
 ### December 12, 2026 (Nick's review)
 
 - **Rule 1 confirmed:** "cure", "treat", "heal" or "prevent" with no disease named in the sentence stays Review. Disease names and drug-class words stay Hold. No code change.
+
+### December 13, 2026 (Nick's review)
+
+- **Fonts confirmed:** the site keeps loading Archivo and Archivo Black from Google Fonts. No self-hosting. The extension still uses fallback fonts and never contacts Google.
