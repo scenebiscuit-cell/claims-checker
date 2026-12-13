@@ -69,7 +69,7 @@ Nick asked for M1 to M5 to be built in one go and reviewed at the end. These wer
 ### December 12, 2026 (M3 build)
 
 - **"How FDA regulates supplements"** (`how-fda-regulates.html`): five short sections, each with its official source (FDA 101, FDA Q&A, FDA structure/function page, 21 CFR 101.93, FDA compliance guide, FTC guidance, 16 CFR 255.5). Plain language, no new claims beyond what those pages say.
-- **"Compare elsewhere"** was read as: free government sites where a shopper can look up a specific product or company. NIH Dietary Supplement Label Database, FDA warning letters, FDA recalls, and the FTC's report-fraud site. They appear in the results panel and on the FDA page. Nick to confirm this is what he meant.
+- **"Compare elsewhere"** was read as: free government sites where a shopper can look up a specific product or company. NIH Dietary Supplement Label Database, FDA warning letters, FDA recalls, and the FTC's report-fraud site. They appear in the results panel and on the FDA page. Nick confirmed this on December 13, 2026.
 - **Audit offer:** a "For sellers" section on the FDA page and a footer link on the checker. It says "Coming soon" with no link, because the Upwork listing doesn't exist yet. A test marked "to do" reminds us to add the link after M4.
 - **Page tests** check that every page says "Not legal or medical advice." and "Created by Nick Lax.", never says "regulator", "scam" or "open source", only links to official sites, and that the checker's verdict wording matches `CLAUDE.md` exactly.
 
@@ -102,3 +102,4 @@ Nick asked for M1 to M5 to be built in one go and reviewed at the end. These wer
 ### December 13, 2026 (Nick's review)
 
 - **Fonts confirmed:** the site keeps loading Archivo and Archivo Black from Google Fonts. No self-hosting. The extension still uses fallback fonts and never contacts Google.
+- **"Compare elsewhere" confirmed as is:** plain links to each site's own search page. No links pre-filled with the product or brand name, so pasted text never leaves the browser.
