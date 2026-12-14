@@ -118,3 +118,13 @@ test('a warning letter is labeled as an FDA example, never as "The rule:"', () =
   for (const [id, s] of letters) assert.equal(s.label, 'FDA example', id);
   assert.match(readFileSync(new URL('../js/app.js', import.meta.url), 'utf8'), /source\.label \|\| kind/);
 });
+
+test('every shared word list a matcher names exists', () => {
+  for (const rule of rulebook.rules) {
+    for (const m of rule.matchers || []) {
+      for (const key of ['terms', 'onlyIfAnyTerms', 'ignoreWithin']) {
+        if (typeof m[key] === 'string') assert.ok(Array.isArray(rulebook.termLists?.[m[key]]), `${rule.number}/${m.id}: no list "${m[key]}"`);
+      }
+    }
+  }
+});

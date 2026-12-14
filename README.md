@@ -29,6 +29,8 @@ python -m http.server 8000
 
 Then open http://localhost:8000 in your browser. Press Ctrl+C in the terminal to stop the server.
 
+The page-not-found page (`404.html`) only looks right on GitHub Pages, because it loads its styles from `/claims-checker/`. That's expected in the local preview.
+
 ## Run the tests
 
 The tests use Node's built-in test runner. No packages to install.

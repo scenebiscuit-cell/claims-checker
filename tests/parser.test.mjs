@@ -154,3 +154,15 @@ test('converts grams and micrograms to milligrams; IU stays separate', () => {
 test('an ingredient with no amount in its sentence has no amount', () => {
   assert.deepEqual(parse('Made with ashwagandha. 600 mg per serving.', lexicon, ingredients).amounts, []);
 });
+
+// Review fixes
+test('an amount is not paired with an ingredient across "and" or a comma', () => {
+  const ids = t => parse(t, lexicon, ingredients).amounts.map(a => [a.ingredientId, a.text]);
+  assert.deepEqual(ids('Made with ashwagandha and 200 mg of magnesium.'), []);
+  assert.deepEqual(ids('Blend of ashwagandha, chamomile 500 mg.'), [['chamomile', '500 mg']]);
+  assert.deepEqual(ids('Ashwagandha root extract (Withania somnifera) 500 mg'), [['ashwagandha', '500 mg']]);
+});
+
+test('"μg" written with the Greek letter mu is read like "µg"', () => {
+  assert.deepEqual(parse('Melatonin 300 μg.', lexicon, ingredients).amounts.map(a => [a.text, a.milligrams]), [['300 μg', 0.3]]);
+});

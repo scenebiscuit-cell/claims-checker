@@ -308,3 +308,7 @@ test('rule 7: a product name or heading (no end punctuation) is not read as a cl
 test('rule 12: the marked phrase includes what is offered', () => {
   assert.deepEqual(phrases(check('Leave a 5-star review and get a free bottle!'), 12), ['Leave a 5-star review and get a free bottle']);
 });
+
+test('rule 12: "free" inside a longer word doesn’t count', () => {
+  assert.deepEqual(phrases(check('A carefree bottle for every review season.'), 12), []);
+});

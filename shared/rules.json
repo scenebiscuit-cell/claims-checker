@@ -12,7 +12,7 @@
       "\\bSupplement Facts\\b"
     ],
     "doseUnits": [
-      "milligrams", "micrograms", "grams", "mg", "mcg", "µg", "g", "IU"
+      "milligrams", "micrograms", "grams", "mg", "mcg", "µg", "μg", "g", "IU"
     ],
     "factsPanelEndPatterns": [
       "\\bOther ingredients\\b",
@@ -21,7 +21,8 @@
       "\\bWarnings?:",
       "\\b(?:This|These) statements? (?:has|have) not been evaluated"
     ],
-    "doseUnitMilligrams": { "milligrams": 1, "mg": 1, "grams": 1000, "g": 1000, "micrograms": 0.001, "mcg": 0.001, "µg": 0.001 },
+    "doseUnitMilligrams": { "milligrams": 1, "mg": 1, "grams": 1000, "g": 1000, "micrograms": 0.001, "mcg": 0.001, "µg": 0.001, "μg": 0.001 },
+    "amountBreakPatterns": ["[,;&]", "\\b(?:and|or|plus|with)\\b"],
     "claimSymbols": ["*", "†", "‡", "§"],
     "abbreviations": ["St.", "Dr.", "Mr.", "Mrs.", "Ms.", "vs.", "e.g.", "i.e."],
     "citationPatterns": [
@@ -619,7 +620,7 @@
           "patterns": [
             "\\b(?:get|receive|earn|claim|enjoy|unlock|win)\\s+(?:a\\s+|an\\s+|your\\s+)?(?:free|\\d+\\s?%\\s?off|\\$\\d+|discounts?|gift cards?|coupons?|rewards?|points|bonus|cash ?back|samples?|prizes?|entr(?:y|ies))\\b[^.!?\\n]{0,60}?\\b(?:for|when you|if you|after you|in exchange for)\\b[^.!?\\n]{0,30}?\\breviews?\\b",
             "\\b(?:leave|write|post|share)\\s+(?:us\\s+)?(?:a\\s+|an\\s+|your\\s+)?(?:honest\\s+|\\d[- ]star\\s+|five[- ]star\\s+)?reviews?\\b[^.!?\\n]{0,40}?\\b(?:and|to)\\s+(?:get|receive|earn|claim|enjoy|unlock|win)\\b[^.!?\\n]{0,40}?(?:free(?:\\s+\\p{L}+)?|\\d+\\s?%\\s?off|\\$\\d+|discounts?|gift cards?|coupons?|rewards?|points|bonus|cash ?back|samples?|prizes?|entr(?:y|ies))(?![\\p{L}\\p{N}])",
-            "(?:free\\s+\\p{L}+|\\$\\d+(?:\\s+gift cards?)?|\\d+\\s?%\\s?off|gift cards?|coupons?|discounts?|reward points|bonus)\\s+(?:\\p{L}+\\s+){0,2}?for\\s+(?:every|each|your|a|an)\\s+(?:honest\\s+|\\d[- ]star\\s+|five[- ]star\\s+)?reviews?\\b"
+            "(?<![\\p{L}\\p{N}])(?:free\\s+\\p{L}+|\\$\\d+(?:\\s+gift cards?)?|\\d+\\s?%\\s?off|gift cards?|coupons?|discounts?|reward points|bonus)\\s+(?:\\p{L}+\\s+){0,2}?for\\s+(?:every|each|your|a|an)\\s+(?:honest\\s+|\\d[- ]star\\s+|five[- ]star\\s+)?reviews?\\b"
           ]
         }
       ]

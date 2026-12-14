@@ -88,16 +88,19 @@ function readAmount(doseText, scale) {
 
 // Pairs each ingredient mention with the nearest amount in the same sentence or
 // panel line (each amount used once, closest pairs first, at most 40
-// characters apart), and notes whether the amount is inside the panel.
-function pairAmounts(segments, mentions, doses, panelArea, scale) {
+// characters apart), and notes whether the amount is inside the panel. Words
+// like "and" or a comma between them mean the amount belongs to something else.
+function pairAmounts(text, segments, mentions, doses, panelArea, scale, breaks) {
   const candidates = [];
   for (const mention of mentions) {
     const segment = segments.find(s => mention.start >= s.start && mention.start < s.end);
     if (!segment) continue;
     for (const dose of doses) {
       if (dose.start < segment.start || dose.end > segment.end) continue;
-      const gap = dose.start >= mention.end ? dose.start - mention.end : mention.start - dose.end;
-      if (gap >= 0 && gap <= 40) candidates.push({ mention, dose, gap });
+      const after = dose.start >= mention.end;
+      const gap = after ? dose.start - mention.end : mention.start - dose.end;
+      const between = after ? text.slice(mention.end, dose.start) : text.slice(dose.end, mention.start);
+      if (gap >= 0 && gap <= 40 && !breaks.some(re => re.test(between))) candidates.push({ mention, dose, gap });
     }
   }
   candidates.sort((a, b) => a.gap - b.gap || a.dose.start - b.dose.start);
@@ -165,7 +168,8 @@ export function parse(text, lexicon, ingredients = []) {
     doses,
     citations: findAll(text, lexicon.citationPatterns),
     ingredients: mentions,
-    amounts: pairAmounts(segments, mentions, doses,
-      panel ? { start: panel.start, end: areaEnd } : null, lexicon.doseUnitMilligrams || {}),
+    amounts: pairAmounts(text, segments, mentions, doses,
+      panel ? { start: panel.start, end: areaEnd } : null, lexicon.doseUnitMilligrams || {},
+      (lexicon.amountBreakPatterns || []).map(p => new RegExp(p, 'iu'))),
   };
 }
