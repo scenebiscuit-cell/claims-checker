@@ -121,7 +121,9 @@ function ingredientButton(piece) {
   const card = el('span', { className: 'ingredient-card', id: cardId, role: 'group', 'aria-label': `About ${ingredient.name}` },
     el('strong', { className: 'ingredient-card__name' }, ingredient.name),
     el('span', { className: 'ingredient-card__line' }, ingredient.description),
-    el('span', { className: 'ingredient-card__line' }, `Other names: ${ingredient.otherNames.join(', ')}`),
+    ingredient.otherNames.length
+      ? el('span', { className: 'ingredient-card__line' }, `Other names: ${ingredient.otherNames.join(', ')}`)
+      : null,
     el('span', { className: 'ingredient-card__links' },
       ...ingredient.research.map(s =>
         el('a', { href: s.url, rel: 'noopener', target: '_blank' },
@@ -134,15 +136,22 @@ function ingredientButton(piece) {
 
   // A tap fires focus (which opens) and then click. Remember whether the card
   // was already open when the tap began, so the click doesn't close it again.
+  // A card that only opened because the mouse moved over it counts as closed,
+  // so the first click keeps it open and a second click closes it.
   let openAtPointerDown = null;
-  button.addEventListener('pointerdown', () => { openAtPointerDown = !card.hidden; });
+  let openedByHover = false;
+  button.addEventListener('pointerdown', () => { openAtPointerDown = !card.hidden && !openedByHover; });
   button.addEventListener('focus', () => openCard(wrap));
   button.addEventListener('click', () => {
-    const wasOpen = openAtPointerDown === null ? !card.hidden : openAtPointerDown;
+    const wasOpen = openAtPointerDown === null ? !card.hidden && !openedByHover : openAtPointerDown;
     openAtPointerDown = null;
+    openedByHover = false;
     if (wasOpen) closeCard(wrap); else openCard(wrap);
   });
-  wrap.addEventListener('mouseenter', () => openCard(wrap));
+  wrap.addEventListener('mouseenter', () => {
+    if (card.hidden) openedByHover = true;
+    openCard(wrap);
+  });
   wrap.addEventListener('mouseleave', () => { if (!wrap.contains(document.activeElement)) closeCard(wrap); });
   wrap.addEventListener('focusout', event => { if (!wrap.contains(event.relatedTarget)) closeCard(wrap); });
   wrap.addEventListener('keydown', event => {
