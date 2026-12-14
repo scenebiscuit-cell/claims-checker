@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { loadRulebook } from './helpers.mjs';
 
 const rulebook = loadRulebook();
@@ -95,4 +96,11 @@ test('ingredient descriptions describe the ingredient, never whether it works', 
   for (const i of rulebook.ingredients) {
     assert.doesNotMatch(i.description, /\b(works?|effective|proven|helps? (with|you)|treats?|cures?|prevents?|heals?|safe)\b/i, i.id);
   }
+});
+
+test('a warning letter is labeled as an FDA example, never as "The rule:"', () => {
+  const letters = Object.entries(rulebook.sources).filter(([, s]) => s.url.includes('/warning-letters/'));
+  assert.ok(letters.length >= 2);
+  for (const [id, s] of letters) assert.equal(s.label, 'FDA example', id);
+  assert.match(readFileSync(new URL('../js/app.js', import.meta.url), 'utf8'), /source\.label \|\| kind/);
 });

@@ -71,10 +71,12 @@ function verdictMeaning(verdict) {
   return node ? node.textContent.trim() : '';
 }
 
+// A source can set its own label: an FDA warning letter is an example of
+// FDA applying a rule, not the rule itself.
 function sourceLink(kind, source) {
   return el('li', {},
     el('a', { href: source.url, rel: 'noopener', target: '_blank' },
-      el('span', { className: 'source-links__kind' }, `${kind}:`),
+      el('span', { className: 'source-links__kind' }, `${source.label || kind}:`),
       `${source.title} (${source.publisher})`,
       el('span', { className: 'visually-hidden' }, ' (opens in a new tab)')));
 }

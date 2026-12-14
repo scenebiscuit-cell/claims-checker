@@ -121,3 +121,7 @@ Nick asked for as much of the rest as could be built without him, for review in 
 - **Page not found (`404.html`):** GitHub Pages shows it for any address that doesn't exist. It uses `<base href="/claims-checker/">` so its styles and links work from any folder depth. If the site ever moves to its own domain, that line changes to `href="/"`.
 - **Not done:** Firefox support. It needs a second `background` entry in the manifest, and it can't be tested here without Firefox.
 
+### December 14, 2026 (rule 3 sources)
+
+- **Rule 3 stays Review.** Two FDA warning letters (Mountain Peak Nutritionals and FDC Nutrition, both February 18, 2021) cite serotonin claims, but each time tied to depression or anxiety. The checker already gives a Hold to the disease word and a Review to the serotonin wording, which matches how FDA treated those claims. A test uses FDA's own example sentence to keep it that way.
+- **Warning letters are shown as "FDA example:"**, not "The rule:", because a letter shows FDA applying a rule to one company rather than being the rule. A source in the rules file can now set its own label.
