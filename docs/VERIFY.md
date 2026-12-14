@@ -49,6 +49,8 @@ This is a check that each page says what the rule claims. It is not a legal revi
 | [NCCIH: Saw Palmetto](https://www.nccih.nih.gov/health/saw-palmetto) (NIH, last updated April 2025; checked 2026-12-14) | Yes | Yes. It says a small tree native to the West Indies and the southeast coast of North America; the berries are used; *Serenoa repens*. | Saw palmetto card |
 | [NCCIH: St. John’s Wort](https://www.nccih.nih.gov/health/st-johns-wort) (NIH, last updated May 2025; checked 2026-12-14) | Yes | Yes. It says a plant with yellow flowers used in Greek, Islamic and Chinese traditional medicine; hypericum, Klamath weed, goatweed; *Hypericum perforatum*. | St. John’s wort card |
 
+**To do: vitamin and mineral cards** (magnesium, vitamin D, zinc and others). Their source would be the NIH Office of Dietary Supplements fact sheets, but that site was down on 2026-12-14: the command line got 403, and the browser got Cloudflare error 525 at 08:13 and again at 08:19 UTC. Nothing is cited until the pages load and are read.
+
 The cards describe what each ingredient is. They never say whether it works, how much to take, or how it mixes with medicines, even where the NIH page covers those things. That's what the research link is for.
 
 ## Rules still not fully verified
