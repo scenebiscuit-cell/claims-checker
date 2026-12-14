@@ -12,7 +12,7 @@
 | M5        | Browser extension reading the same rules file                                            | Built, awaiting review; not yet tried in Chrome |
 | Later     | Product lookup through the NIH supplement label database, if its API checks out         | Idea            |
 
-Rules 7, 8, 10, 11 and 12 are manual checks. They are recorded in `docs/RULES.md`, but automating them is not part of M1.
+Rules 8 and 11 are manual checks. Rules 7, 10 and 12 are partly automated (December 14, 2026) and are still listed under "Also check by hand". Details are in `docs/RULES.md`.
 
 ## Pricing
 
@@ -125,3 +125,15 @@ Nick asked for as much of the rest as could be built without him, for review in 
 
 - **Rule 3 stays Review.** Two FDA warning letters (Mountain Peak Nutritionals and FDC Nutrition, both February 18, 2021) cite serotonin claims, but each time tied to depression or anxiety. The checker already gives a Hold to the disease word and a Review to the serotonin wording, which matches how FDA treated those claims. A test uses FDA's own example sentence to keep it that way.
 - **Warning letters are shown as "FDA example:"**, not "The rule:", because a letter shows FDA applying a rule to one company rather than being the rule. A source in the rules file can now set its own label.
+
+### December 14, 2026 (rules 7, 10 and 12 partly automated)
+
+Nick asked for everything that can be done without him.
+
+- **New check type, "partly":** the tool catches some cases, and the rule still appears under "Also check by hand". Partly automated rules only ever return Review.
+- **Rule 7:** when the disclaimer starts with a symbol like `*`, each sentence with a benefit word should carry that symbol. The benefit words now live in one shared list (`termLists.benefitWords`) used by both rule 4 and rule 7.
+- **Rule 10:** the parser pairs each recognized ingredient with the nearest amount in the same sentence or panel line, and notes whether it's inside the Supplement Facts panel. The panel ends at "Other ingredients", "Directions", "Suggested use", "Warning:" or the disclaimer. Grams and micrograms are converted to milligrams; IU is compared only with IU.
+- **Rule 12:** flags a seller offering a reward (free product, discount, points, gift card) for reviews.
+- **Rule 11 stays manual**, because automating it means deciding whether a disease word in a customer review is Hold (rule 1, today) or Review (rule 11). Decision for Nick.
+- The "Also check by hand" note now says some of these rules are partly checked above.
+

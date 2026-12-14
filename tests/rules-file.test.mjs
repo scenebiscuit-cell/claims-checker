@@ -9,9 +9,21 @@ test('the rulebook has the 12 starter rules, numbered 1 to 12', () => {
   assert.deepEqual(rulebook.rules.map(r => r.number), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
 });
 
-test('rules 1 to 6 and 9 are automated; 7, 8, 10, 11 and 12 are manual', () => {
-  const automated = rulebook.rules.filter(r => r.check === 'automated').map(r => r.number);
-  assert.deepEqual(automated, [1, 2, 3, 4, 5, 6, 9]);
+// "partly": the tool catches some cases, and the rule still appears in
+// "Also check by hand" because it can't catch them all.
+test('rules 1 to 6 and 9 are automated; 7, 10 and 12 are partly automated; 8 and 11 are manual', () => {
+  const numbers = check => rulebook.rules.filter(r => r.check === check).map(r => r.number);
+  assert.deepEqual(numbers('automated'), [1, 2, 3, 4, 5, 6, 9]);
+  assert.deepEqual(numbers('partly'), [7, 10, 12]);
+  assert.deepEqual(numbers('manual'), [8, 11]);
+});
+
+test('a partly automated rule has matchers and still has a prompt for checking by hand', () => {
+  for (const rule of rulebook.rules.filter(r => r.check === 'partly')) {
+    assert.ok(rule.matchers && rule.matchers.length, `rule ${rule.number} matchers`);
+    assert.ok(rule.manualPrompt, `rule ${rule.number} manualPrompt`);
+    assert.ok(rule.matchers.every(m => m.verdict === 'review'), `rule ${rule.number} is Review only`);
+  }
 });
 
 test('every rule cites at least one source that exists in the sources list', () => {
@@ -46,7 +58,7 @@ test('a rule that is not fully verified never returns Hold (unclear means Review
 });
 
 test('every automated matcher has a title, an explanation and a verdict', () => {
-  for (const rule of rulebook.rules.filter(r => r.check === 'automated')) {
+  for (const rule of rulebook.rules.filter(r => r.check !== 'manual')) {
     for (const m of rule.matchers) {
       assert.ok(m.title && m.explanation, `${rule.number}/${m.id}`);
       assert.ok(['hold', 'review'].includes(m.verdict), `${rule.number}/${m.id}`);
@@ -56,7 +68,9 @@ test('every automated matcher has a title, an explanation and a verdict', () => 
 
 test('every pattern in the rulebook is a valid regular expression', () => {
   const all = [
-    ...Object.values(rulebook.parser).filter(Array.isArray).flat(),
+    // Only lists named "...Patterns" are regular expressions. The others (dose
+    // units, abbreviations, claim symbols) are plain text the parser escapes.
+    ...Object.entries(rulebook.parser).filter(([key]) => key.endsWith('Patterns')).flatMap(([, list]) => list),
     ...rulebook.rules.flatMap(r => (r.matchers || []).flatMap(m => m.patterns || [])),
   ];
   for (const p of all) assert.doesNotThrow(() => new RegExp(p, 'giu'), p);
