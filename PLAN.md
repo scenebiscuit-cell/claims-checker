@@ -86,7 +86,7 @@ Nick asked for M1 to M5 to be built in one go and reviewed at the end. These wer
 - **No web fonts in the extension.** It uses the fallback fonts (Arial Black and Arial), so the extension never contacts Google.
 - **Not yet tried in real Chrome.** The tests and the local preview check the code and the page, but loading the extension and using the right-click menu has to be done by Nick (steps in the README).
 - **Firefox** isn't supported yet. It needs a small manifest change.
-- **No icons yet.** Chrome shows a default letter icon until icons are added.
+- **No icons yet.** Chrome shows a default letter icon until icons are added. (Icons added December 14, 2026.)
 
 ### December 12, 2026 (accessibility check)
 
@@ -113,4 +113,11 @@ Nick asked for as much of the rest as could be built without him, for review in 
 - **"Curcumin" opens the turmeric card**, because NCCIH calls it a major component of turmeric. "Fish oil" opens the omega-3 card.
 - **Short titles don't end a sentence.** "St.", "Dr.", "Mr.", "Mrs.", "Ms.", "vs.", "e.g." and "i.e." are listed in the rules file, so "St. John's wort" stays in one sentence. "U.S." is left out on purpose, because it often really does end a sentence ("Made in the U.S.").
 - **Bug fixed from M2:** with a mouse, hovering opened a card and the click then closed it. Now the first click keeps it open and a second click closes it.
+
+### December 14, 2026 (polish)
+
+- **Extension icons:** 16, 32, 48 and 128 pixel PNG files in `extension/icons/`, drawn from the same design as the site icon by `tools/make-icons.ps1`. That script uses Windows' built-in drawing library, so nothing is downloaded. A test checks that each file is a real PNG of the right size.
+- **README screenshot:** `docs/screenshot.png`, the checker with the fictional Glowmere example.
+- **Page not found (`404.html`):** GitHub Pages shows it for any address that doesn't exist. It uses `<base href="/claims-checker/">` so its styles and links work from any folder depth. If the site ever moves to its own domain, that line changes to `href="/"`.
+- **Not done:** Firefox support. It needs a second `background` entry in the manifest, and it can't be tested here without Firefox.
 

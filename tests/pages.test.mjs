@@ -71,3 +71,14 @@ test('the FDA page cites a source in every section', () => {
 test('the seller audit offer links to the Upwork listing', { todo: 'Add the Upwork offer link after the listing goes live (M4)' }, () => {
   assert.match(read('how-fda-regulates.html'), /href="https:\/\/www\.upwork\.com\/[^"]+"/);
 });
+
+// GitHub Pages shows 404.html for any address that doesn't exist, at that
+// address. A base link makes its styles and links work from any depth.
+test('404.html exists, links back to the checker and works at any address depth', () => {
+  assert.ok(pages.includes('404.html'));
+  const html = read('404.html');
+  assert.match(html, /<base href="\/claims-checker\/">/);
+  // A full-size button, so the only way out of the page is easy to tap (44px).
+  assert.match(html, /<a href="\.\/" class="button[^"]*">[^<]*checker[^<]*<\/a>/i);
+  assert.match(html, /name="robots" content="noindex"/);
+});

@@ -190,6 +190,7 @@ textarea {
   cursor: pointer;
 }
 .button:hover { background: var(--highlight); }
+a.button { text-decoration: none; }
 .button--primary { background: var(--black); color: var(--white); }
 .button--primary:hover { background: var(--black); color: var(--highlight); }
 
@@ -405,7 +406,7 @@ textarea {
 }
 .prose li { margin: 0.25rem 0; }
 .prose a { display: inline; }
-.prose .source-links a { display: inline-flex; }
+.prose .source-links a, .prose a.button { display: inline-flex; }
 
 .seller-offer {
   margin-top: 2.5rem;

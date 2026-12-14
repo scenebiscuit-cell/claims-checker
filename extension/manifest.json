@@ -3,11 +3,21 @@
   "name": "Claims Facts",
   "version": "0.1.0",
   "description": "Check selected supplement-page wording against FDA and FTC rules. Not legal or medical advice.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
   "permissions": ["contextMenus", "storage"],
   "background": {
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "Open the Claims Facts checker"
+    "default_title": "Open the Claims Facts checker",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
   }
 }
