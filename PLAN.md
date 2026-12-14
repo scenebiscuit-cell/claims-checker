@@ -6,7 +6,7 @@
 |-----------|------------------------------------------------------------------------------------------|-----------------|
 | M0        | Project docs: `CLAUDE.md`, `DESIGN.md`, `PLAN.md`, `docs/RULES.md`, `docs/VERIFY.md`, `README.md` | Done (pull request 1) |
 | M1        | Paste-in web checker with rules 1 to 6 and 9, a source link on every finding, automated tests | Built, awaiting review (pull request 2) |
-| M2        | Ingredient cards and tooltips, starting with ashwagandha                                 | Built, awaiting review (pull request 3) |
+| M2        | Ingredient cards and tooltips, starting with ashwagandha                                 | Built, awaiting review (pull request 3; 15 more cards in pull request 7) |
 | M3        | "How FDA regulates supplements" page, "Compare elsewhere" links, audit offer             | Built, awaiting review (pull request 4; audit link waits for M4) |
 | M4        | Upwork listing                                                                           | Draft written (`docs/UPWORK-LISTING.md`, pull request 5); Nick posts it |
 | M5        | Browser extension reading the same rules file                                            | Built, awaiting review; not yet tried in Chrome |
@@ -103,3 +103,14 @@ Nick asked for M1 to M5 to be built in one go and reviewed at the end. These wer
 
 - **Fonts confirmed:** the site keeps loading Archivo and Archivo Black from Google Fonts. No self-hosting. The extension still uses fallback fonts and never contacts Google.
 - **"Compare elsewhere" confirmed as is:** plain links to each site's own search page. No links pre-filled with the product or brand name, so pasted text never leaves the browser.
+
+### December 14, 2026 (more ingredient cards)
+
+Nick asked for as much of the rest as could be built without him, for review in the morning.
+
+- **15 more ingredient cards:** melatonin, valerian, chamomile, lavender, Asian ginseng, turmeric, ginger, green tea, omega-3s, probiotics, elderberry, echinacea, ginkgo, saw palmetto and St. John's wort. Each cites its NIH NCCIH page, checked December 14, 2026 (`docs/VERIFY.md`).
+- **Bare "ginseng" isn't matched.** Several different plants are called ginseng, and "Indian ginseng" is ashwagandha. Only names that point to one plant are used, such as "Korean ginseng" or "Panax ginseng". A test fails if one ingredient's name sits inside another's.
+- **"Curcumin" opens the turmeric card**, because NCCIH calls it a major component of turmeric. "Fish oil" opens the omega-3 card.
+- **Short titles don't end a sentence.** "St.", "Dr.", "Mr.", "Mrs.", "Ms.", "vs.", "e.g." and "i.e." are listed in the rules file, so "St. John's wort" stays in one sentence. "U.S." is left out on purpose, because it often really does end a sentence ("Made in the U.S.").
+- **Bug fixed from M2:** with a mouse, hovering opened a card and the click then closed it. Now the first click keeps it open and a second click closes it.
+
