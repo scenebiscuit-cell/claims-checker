@@ -93,7 +93,7 @@ Nick decided on 2026-12-15 that cards should carry safety notes. The safety sect
 | Probiotics | Severe or fatal infections have been reported in premature infants given probiotics, and FDA has warned health care providers about this risk. |
 | Elderberry | Raw or unripe elderberries, and the leaves and stem, contain substances that produce cyanide, a poison. Cooking removes it. |
 | Echinacea | Some people have allergic reactions to echinacea, which may be severe. |
-| St. John’s wort | Large doses by mouth, or use on the skin, might cause severe skin reactions after sun exposure. |
+| St. John’s wort | It can weaken the effects of many medicines, including birth control pills. Large doses by mouth, or use on the skin, might cause severe skin reactions after sun exposure. |
 | Black cohosh | Rare cases of liver damage, some very serious, have been reported in people taking products labeled black cohosh. It's uncertain whether black cohosh was the cause. |
 | Fenugreek | It can cause serious allergic reactions in some people. Larger amounts than in food are not safe during pregnancy and are linked to birth defects. |
 | Peppermint | Peppermint oil should not go on the face of infants or young children. Breathing in its menthol may cause serious side effects. |
@@ -110,9 +110,9 @@ Nick decided on 2026-12-15 that cards should carry safety notes. The safety sect
 
 Pages that mention milder or narrower concerns, with no note on the card: cinnamon (high coumarin in some cassia products, for people with liver disease), garlic (bleeding), ginkgo (toxic seeds, bleeding), flaxseed (raw or unripe seeds), passionflower (pregnancy), milk thistle (contaminated products), vitamin C (an iron storage condition), zinc (long-term high intake) and biotin (false lab results).
 
-Every card also says it is not a full safety list, because the notes leave out medicine interactions. **St. John's wort is the one to think about:** its page says it can weaken many medicines, including birth control pills. The card only points to the NIH page for that, because the project rules out medication-interaction checks.
+Every card also says it is not a full safety list, because the notes leave out medicine interactions. **St. John's wort is the one exception.** Its page says it can weaken the effects of many medicines, including birth control pills, and Nick decided on 2026-12-15 that the card should say so. It is a fixed sentence. The tool still never asks about or checks anyone's medicines.
 
-The cards describe what each ingredient is. Some add a short NIH safety note. They never say whether it works, how much to take, or how it mixes with medicines, even where the NIH page covers those things. That's what the research link is for.
+The cards describe what each ingredient is. Some add a short NIH safety note. They never say whether it works or how much to take, and only the St. John's wort card mentions medicines, even where the NIH page covers those things. That's what the research link is for.
 
 ## Rules still not fully verified
 

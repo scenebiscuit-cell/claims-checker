@@ -141,14 +141,25 @@ test('ingredients whose NIH page reports serious harm carry a safety note', () =
   assert.deepEqual(withNote, WITH_SAFETY_NOTE);
 });
 
+// Nick's one exception (December 15, 2026): this card may mention medicines.
+const MAY_MENTION_MEDICINES = ['st-johns-wort'];
+
 test('safety notes are short, factual and leave medicine interactions to the NIH page', () => {
   const notes = rulebook.ingredients.filter(i => i.safetyNote);
   assert.ok(notes.length);
   for (const i of notes) {
     assert.ok(i.safetyNote.length <= 200, `${i.id}: ${i.safetyNote.length} characters`);
     assert.match(i.safetyNote, /\.$/, i.id);
-    assert.doesNotMatch(i.safetyNote, /\b(you should|don’t take|medicines?|medications?|drugs?)\b/i, i.id);
+    assert.doesNotMatch(i.safetyNote, /\b(you should|don’t take)\b/i, i.id);
+    if (MAY_MENTION_MEDICINES.includes(i.id)) continue;
+    assert.doesNotMatch(i.safetyNote, /\b(medicines?|medications?|drugs?)\b/i, i.id);
   }
+});
+
+test('the St. John’s wort note says it can weaken medicines and keeps the skin reaction warning', () => {
+  const { safetyNote } = rulebook.ingredients.find(i => i.id === 'st-johns-wort');
+  assert.match(safetyNote, /can weaken the effects of many medicines, including birth control pills/);
+  assert.match(safetyNote, /severe skin reactions after sun exposure/);
 });
 
 test('every card says it is not a full safety list', () => {
