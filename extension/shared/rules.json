@@ -23,6 +23,7 @@
     ],
     "doseUnitMilligrams": { "milligrams": 1, "mg": 1, "grams": 1000, "g": 1000, "micrograms": 0.001, "mcg": 0.001, "µg": 0.001, "μg": 0.001 },
     "amountBreakPatterns": ["[,;&]", "\\b(?:and|or|plus|with)\\b"],
+    "formPatterns": ["\\((?:as|from)\\s[^()]*\\)"],
     "claimSymbols": ["*", "†", "‡", "§"],
     "abbreviations": ["St.", "Dr.", "Mr.", "Mrs.", "Ms.", "vs.", "e.g.", "i.e."],
     "citationPatterns": [
@@ -358,6 +359,382 @@
           "verified": "2026-12-14"
         }
       ]
+    },
+    {
+      "id": "milk-thistle",
+      "name": "Milk thistle",
+      "description": "A tall plant with large purple flowers, native to Europe, whose extract is mainly a mixture of compounds called silymarin.",
+      "otherNames": ["silymarin (the main part of the extract)", "Mary thistle", "Silybum marianum (Latin name)"],
+      "matchTerms": ["milk thistle", "silymarin", "Silybum marianum"],
+      "research": [
+        {
+          "title": "Milk Thistle",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/milk-thistle",
+          "verified": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "black-cohosh",
+      "name": "Black cohosh",
+      "description": "A North American plant in the buttercup family whose root or underground stem is used in herbal products.",
+      "otherNames": ["black snakeroot", "bugbane", "Actaea racemosa (Latin name)", "Cimicifuga racemosa (older Latin name)"],
+      "matchTerms": ["black cohosh", "Actaea racemosa", "Cimicifuga racemosa"],
+      "research": [
+        {
+          "title": "Black Cohosh",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/black-cohosh",
+          "verified": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "rhodiola",
+      "name": "Rhodiola",
+      "description": "A plant that grows in cold regions and at high altitudes in Europe, Asia and North America.",
+      "otherNames": ["arctic root", "golden root", "rose root", "Rhodiola rosea (Latin name)"],
+      "matchTerms": ["rhodiola", "Rhodiola rosea", "arctic root"],
+      "research": [
+        {
+          "title": "Rhodiola",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/rhodiola",
+          "verified": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "garlic",
+      "name": "Garlic",
+      "description": "A plant grown around the world that has long been used in food and is also sold as a supplement.",
+      "otherNames": ["Allium sativum (Latin name)"],
+      "matchTerms": ["garlic", "Allium sativum"],
+      "research": [
+        {
+          "title": "Garlic",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/garlic",
+          "verified": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "cranberry",
+      "name": "Cranberry",
+      "description": "An evergreen shrub that grows in wet parts of North America and whose fruit is used in food and supplements.",
+      "otherNames": ["American cranberry", "Vaccinium macrocarpon (Latin name)"],
+      "matchTerms": ["cranberry", "cranberries", "Vaccinium macrocarpon"],
+      "research": [
+        {
+          "title": "Cranberry",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/cranberry",
+          "verified": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "fenugreek",
+      "name": "Fenugreek",
+      "description": "A clover-like herb from the Mediterranean region, southern Europe and western Asia whose seeds smell and taste like maple syrup.",
+      "otherNames": ["Trigonella foenum-graecum (Latin name)"],
+      "matchTerms": ["fenugreek", "Trigonella foenum-graecum"],
+      "research": [
+        {
+          "title": "Fenugreek",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/fenugreek",
+          "verified": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "peppermint",
+      "name": "Peppermint",
+      "description": "An herb that is a natural cross between water mint and spearmint, with an essential oil taken from its leaves and flowering parts.",
+      "otherNames": ["peppermint oil", "Mentha x piperita (Latin name)"],
+      "matchTerms": ["peppermint", "peppermint oil", "Mentha x piperita"],
+      "research": [
+        {
+          "title": "Peppermint Oil",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/peppermint-oil",
+          "verified": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "flaxseed",
+      "name": "Flaxseed",
+      "description": "The seed of the flax plant, sold whole or as an oil that contains an omega-3 fat called alpha-linolenic acid (ALA).",
+      "otherNames": ["flax", "linseed", "Linum usitatissimum (Latin name)"],
+      "matchTerms": ["flaxseed", "flaxseeds", "flaxseed oil", "flax seed", "flax seeds", "linseed", "Linum usitatissimum"],
+      "research": [
+        {
+          "title": "Flaxseed and Flaxseed Oil",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/flaxseed-and-flaxseed-oil",
+          "verified": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "aloe-vera",
+      "name": "Aloe vera",
+      "description": "A cactus-like plant from hot, dry climates whose leaf gives a gel and a separate outer layer called latex.",
+      "otherNames": ["aloe", "Aloe barbadensis (Latin name)"],
+      "matchTerms": ["aloe vera", "aloe", "Aloe barbadensis"],
+      "research": [
+        {
+          "title": "Aloe Vera",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/aloe-vera",
+          "verified": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "hawthorn",
+      "name": "Hawthorn",
+      "description": "A flowering shrub or tree in the rose family that grows in mild climates around the world.",
+      "otherNames": ["English hawthorn", "Crataegus monogyna (Latin name)", "Crataegus laevigata (Latin name)"],
+      "matchTerms": ["hawthorn", "Crataegus monogyna", "Crataegus laevigata"],
+      "research": [
+        {
+          "title": "Hawthorn",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/hawthorn",
+          "verified": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "passionflower",
+      "name": "Passionflower",
+      "description": "A climbing vine with white and purple flowers, native to the southeastern United States and Central and South America.",
+      "otherNames": ["maypop", "apricot vine", "Passiflora incarnata (Latin name)"],
+      "matchTerms": ["passionflower", "passion flower", "maypop", "Passiflora incarnata"],
+      "research": [
+        {
+          "title": "Passionflower",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/passionflower",
+          "verified": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "licorice-root",
+      "name": "Licorice root",
+      "description": "The root of an herb grown in Europe, Asia and the Middle East that is also used to flavor candy and other foods.",
+      "otherNames": ["licorice", "liquorice", "gan cao", "Glycyrrhiza glabra (Latin name)"],
+      "matchTerms": ["licorice root", "licorice extract", "liquorice root", "Glycyrrhiza glabra"],
+      "research": [
+        {
+          "title": "Licorice Root",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/licorice-root",
+          "verified": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "evening-primrose-oil",
+      "name": "Evening primrose oil",
+      "description": "The oil from the seeds of a yellow-flowered plant, which contains omega-6 fats including gamma-linolenic acid (GLA).",
+      "otherNames": ["EPO", "Oenothera biennis (Latin name)"],
+      "matchTerms": ["evening primrose oil", "evening primrose", "Oenothera biennis"],
+      "research": [
+        {
+          "title": "Evening Primrose Oil",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/evening-primrose-oil",
+          "verified": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "bilberry",
+      "name": "Bilberry",
+      "description": "A bush from northern Europe, the northern United States and Canada with dark berries that look like blueberries.",
+      "otherNames": ["European bilberry", "whortleberry", "Vaccinium myrtillus (Latin name)"],
+      "matchTerms": ["bilberry", "bilberries", "Vaccinium myrtillus"],
+      "research": [
+        {
+          "title": "Bilberry",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/bilberry",
+          "verified": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "cinnamon",
+      "name": "Cinnamon",
+      "description": "A spice made from the dried bark of several kinds of Cinnamomum trees, with cassia cinnamon the type most often sold in North America.",
+      "otherNames": ["Ceylon cinnamon", "cassia cinnamon", "Cinnamomum verum (Latin name)", "Cinnamomum aromaticum (Latin name)"],
+      "matchTerms": ["cinnamon", "cinnamon bark", "Ceylon cinnamon", "cassia cinnamon", "Cinnamomum verum", "Cinnamomum cassia"],
+      "research": [
+        {
+          "title": "Cinnamon",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/cinnamon",
+          "verified": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "magnesium",
+      "name": "Magnesium",
+      "description": "A mineral the body needs, sold in supplements in forms such as magnesium citrate and magnesium chloride.",
+      "otherNames": ["magnesium citrate", "magnesium chloride", "magnesium aspartate", "magnesium lactate"],
+      "matchTerms": ["magnesium"],
+      "research": [
+        {
+          "title": "Magnesium: Fact Sheet for Consumers",
+          "publisher": "NIH Office of Dietary Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/Magnesium-Consumer/",
+          "verified": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "calcium",
+      "name": "Calcium",
+      "description": "The most abundant mineral in the body, stored almost entirely in bones and teeth, and sold mainly as calcium carbonate or calcium citrate.",
+      "otherNames": ["calcium carbonate", "calcium citrate"],
+      "matchTerms": ["calcium"],
+      "research": [
+        {
+          "title": "Calcium: Fact Sheet for Consumers",
+          "publisher": "NIH Office of Dietary Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/Calcium-Consumer/",
+          "verified": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "zinc",
+      "name": "Zinc",
+      "description": "A nutrient found in cells throughout the body, sold in supplements in forms such as zinc gluconate and zinc sulfate.",
+      "otherNames": ["zinc gluconate", "zinc sulfate", "zinc acetate"],
+      "matchTerms": ["zinc"],
+      "research": [
+        {
+          "title": "Zinc: Fact Sheet for Consumers",
+          "publisher": "NIH Office of Dietary Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/Zinc-Consumer/",
+          "verified": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "iron",
+      "name": "Iron",
+      "description": "A mineral the body uses to make hemoglobin, the protein in red blood cells that carries oxygen.",
+      "otherNames": ["ferrous sulfate", "ferrous gluconate", "ferric citrate", "ferric sulfate"],
+      "matchTerms": ["iron", "ferrous sulfate", "ferrous gluconate"],
+      "ignorePhrases": ["pump iron", "pumps iron", "pumping iron", "iron-clad", "iron clad", "cast iron", "cast-iron", "iron out"],
+      "research": [
+        {
+          "title": "Iron: Fact Sheet for Consumers",
+          "publisher": "NIH Office of Dietary Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/Iron-Consumer/",
+          "verified": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "selenium",
+      "name": "Selenium",
+      "description": "A nutrient the body needs in order to make DNA and thyroid hormones, sold in several forms including selenomethionine.",
+      "otherNames": ["selenomethionine", "sodium selenite", "sodium selenate"],
+      "matchTerms": ["selenium", "selenomethionine"],
+      "research": [
+        {
+          "title": "Selenium: Fact Sheet for Consumers",
+          "publisher": "NIH Office of Dietary Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/Selenium-Consumer/",
+          "verified": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "vitamin-c",
+      "name": "Vitamin C",
+      "description": "A nutrient that dissolves in water, is found in some foods, and is usually sold in supplements as ascorbic acid.",
+      "otherNames": ["ascorbic acid", "sodium ascorbate", "calcium ascorbate"],
+      "matchTerms": ["vitamin C", "ascorbic acid"],
+      "research": [
+        {
+          "title": "Vitamin C: Fact Sheet for Consumers",
+          "publisher": "NIH Office of Dietary Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminC-Consumer/",
+          "verified": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "vitamin-d",
+      "name": "Vitamin D",
+      "description": "A nutrient that dissolves in fat and is sold in supplements in two forms, D2 and D3.",
+      "otherNames": ["vitamin D2 (ergocalciferol)", "vitamin D3 (cholecalciferol)"],
+      "matchTerms": ["vitamin D", "vitamin D2", "vitamin D3", "vitamin D-3", "ergocalciferol", "cholecalciferol"],
+      "research": [
+        {
+          "title": "Vitamin D: Fact Sheet for Consumers",
+          "publisher": "NIH Office of Dietary Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminD-Consumer/",
+          "verified": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "vitamin-b12",
+      "name": "Vitamin B12",
+      "description": "A nutrient the body uses to make DNA, usually sold in supplements in a form called cyanocobalamin.",
+      "otherNames": ["cyanocobalamin", "methylcobalamin", "adenosylcobalamin", "hydroxycobalamin"],
+      "matchTerms": ["vitamin B12", "vitamin B-12", "B12", "B-12", "cyanocobalamin", "methylcobalamin"],
+      "research": [
+        {
+          "title": "Vitamin B12: Fact Sheet for Consumers",
+          "publisher": "NIH Office of Dietary Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/VitaminB12-Consumer/",
+          "verified": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "biotin",
+      "name": "Biotin",
+      "description": "A B vitamin found in many foods and sold alone, in B-complex products and in some multivitamins.",
+      "otherNames": [],
+      "matchTerms": ["biotin"],
+      "research": [
+        {
+          "title": "Biotin: Fact Sheet for Consumers",
+          "publisher": "NIH Office of Dietary Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/Biotin-Consumer/",
+          "verified": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "folate",
+      "name": "Folate",
+      "description": "A B vitamin found naturally in many foods, usually sold in supplements in a form called folic acid.",
+      "otherNames": ["folic acid", "methylfolate (5-MTHF)"],
+      "matchTerms": ["folate", "folic acid", "methylfolate"],
+      "research": [
+        {
+          "title": "Folate: Fact Sheet for Consumers",
+          "publisher": "NIH Office of Dietary Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/Folate-Consumer/",
+          "verified": "2026-12-15"
+        }
+      ]
     }
   ],
   "rules": [
@@ -589,7 +966,7 @@
           "type": "amountMismatch",
           "verdict": "review",
           "title": "Amount differs from Supplement Facts: “{phrase}”",
-          "explanation": "The description gives a different amount for this ingredient than the Supplement Facts panel does. One of them may be wrong, or they may count different things, such as one capsule against a full serving. The tool only compares ingredients it recognizes."
+          "explanation": "The description gives a different amount for this ingredient than the Supplement Facts panel does. One of them may be wrong, or they may count different things, such as one capsule against a full serving, or a whole compound (magnesium citrate) against the mineral alone (magnesium). The tool only compares ingredients it recognizes."
         }
       ]
     },

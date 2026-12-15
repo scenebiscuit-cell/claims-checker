@@ -158,11 +158,53 @@ test('an ingredient with no amount in its sentence has no amount', () => {
 // Review fixes
 test('an amount is not paired with an ingredient across "and" or a comma', () => {
   const ids = t => parse(t, lexicon, ingredients).amounts.map(a => [a.ingredientId, a.text]);
-  assert.deepEqual(ids('Made with ashwagandha and 200 mg of magnesium.'), []);
+  assert.deepEqual(ids('Made with ashwagandha and 200 mg of collagen.'), []);
+  assert.deepEqual(ids('Made with ashwagandha and 200 mg of magnesium.'), [['magnesium', '200 mg']]);
   assert.deepEqual(ids('Blend of ashwagandha, chamomile 500 mg.'), [['chamomile', '500 mg']]);
   assert.deepEqual(ids('Ashwagandha root extract (Withania somnifera) 500 mg'), [['ashwagandha', '500 mg']]);
 });
 
 test('"μg" written with the Greek letter mu is read like "µg"', () => {
   assert.deepEqual(parse('Melatonin 300 μg.', lexicon, ingredients).amounts.map(a => [a.text, a.milligrams]), [['300 μg', 0.3]]);
+});
+
+// Second batch of ingredient cards (December 15, 2026)
+test('finds the second batch of herbs', () => {
+  const text = 'Milk thistle (silymarin), black cohosh, rhodiola, garlic, cranberry, fenugreek, peppermint oil, ' +
+    'flaxseed oil, aloe vera, hawthorn, passionflower, licorice root, evening primrose oil, bilberry and cinnamon.';
+  assert.deepEqual(parse(text, lexicon, ingredients).ingredients.map(i => i.id), [
+    'milk-thistle', 'milk-thistle', 'black-cohosh', 'rhodiola', 'garlic', 'cranberry', 'fenugreek', 'peppermint',
+    'flaxseed', 'aloe-vera', 'hawthorn', 'passionflower', 'licorice-root', 'evening-primrose-oil', 'bilberry', 'cinnamon',
+  ]);
+});
+
+test('finds vitamins and minerals, including common spellings', () => {
+  const text = 'Magnesium, calcium, zinc, iron, selenium, vitamin C, vitamin D3, vitamin B-12, biotin and folic acid.';
+  assert.deepEqual(parse(text, lexicon, ingredients).ingredients.map(i => i.id), [
+    'magnesium', 'calcium', 'zinc', 'iron', 'selenium', 'vitamin-c', 'vitamin-d', 'vitamin-b12', 'biotin', 'folate',
+  ]);
+});
+
+test('a panel line that names a mineral twice still gives one amount', () => {
+  const amounts = parse('Supplement Facts\nMagnesium (as magnesium citrate) 100 mg', lexicon, ingredients).amounts;
+  assert.deepEqual(amounts.map(a => [a.ingredientId, a.text, a.inPanel]), [['magnesium', '100 mg', true]]);
+});
+
+test('a "(as ...)" note names the form, so its amount belongs to the ingredient before it', () => {
+  const amounts = line => parse(`Supplement Facts\n${line}`, lexicon, ingredients).amounts.map(a => [a.ingredientId, a.text]);
+  assert.deepEqual(amounts('Vitamin C (as calcium ascorbate) 500 mg'), [['vitamin-c', '500 mg']]);
+  assert.deepEqual(amounts('Pantothenic Acid (as D-calcium pantothenate) 10 mg'), []);
+  assert.deepEqual(amounts('Magnesium (as magnesium oxide and magnesium citrate) 100 mg'), [['magnesium', '100 mg']]);
+});
+
+test('an amount repeated in brackets in another unit counts for the same ingredient', () => {
+  const amounts = line => parse(line, lexicon, ingredients).amounts.map(a => [a.ingredientId, a.text]);
+  assert.deepEqual(amounts('Vitamin D3 25 mcg (1,000 IU)'), [['vitamin-d', '25 mcg'], ['vitamin-d', '1,000 IU']]);
+  assert.deepEqual(amounts('Omega-3 1,000 mg (300 mg EPA)'), [['omega-3', '1,000 mg']]);
+});
+
+test('"pump iron" and "iron-clad" are not the mineral', () => {
+  const ids = t => parse(t, lexicon, ingredients).ingredients.map(i => i.id);
+  assert.deepEqual(ids('For days you pump iron. An iron-clad promise, tough as cast iron.'), []);
+  assert.deepEqual(ids('With 18 mg of iron per capsule.'), ['iron']);
 });

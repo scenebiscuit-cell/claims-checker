@@ -63,12 +63,15 @@ function findDoses(text, units) {
 }
 
 // Ingredient names, matched as whole words. Each mention keeps the ingredient's id.
+// An ingredient can list everyday phrases to skip, like "pump iron".
 function findIngredients(text, ingredients) {
   const found = [];
   for (const ingredient of ingredients) {
     const terms = [...ingredient.matchTerms].sort((a, b) => b.length - a.length).map(escapeRegExp);
     const re = new RegExp(`(?<![\\p{L}\\p{N}])(?:${terms.join('|')})(?![\\p{L}\\p{N}])`, 'giu');
+    const skip = findAll(text, (ingredient.ignorePhrases || []).map(p => `\\b${escapeRegExp(p)}\\b`));
     for (const m of text.matchAll(re)) {
+      if (skip.some(s => m.index >= s.start && m.index < s.end)) continue;
       found.push({ id: ingredient.id, start: m.index, end: m.index + m[0].length, text: m[0] });
     }
   }
@@ -90,17 +93,26 @@ function readAmount(doseText, scale) {
 // panel line (each amount used once, closest pairs first, at most 40
 // characters apart), and notes whether the amount is inside the panel. Words
 // like "and" or a comma between them mean the amount belongs to something else.
-function pairAmounts(text, segments, mentions, doses, panelArea, scale, breaks) {
+// A form note like "(as calcium ascorbate)" is skipped: it describes the
+// ingredient before it.
+function pairAmounts(text, segments, mentions, doses, panelArea, scale, breaks, formPatterns) {
+  const forms = findAll(text, formPatterns);
   const candidates = [];
   for (const mention of mentions) {
+    if (forms.some(f => mention.start >= f.start && mention.end <= f.end)) continue;
     const segment = segments.find(s => mention.start >= s.start && mention.start < s.end);
     if (!segment) continue;
     for (const dose of doses) {
       if (dose.start < segment.start || dose.end > segment.end) continue;
       const after = dose.start >= mention.end;
-      const gap = after ? dose.start - mention.end : mention.start - dose.end;
-      const between = after ? text.slice(mention.end, dose.start) : text.slice(dose.end, mention.start);
-      if (gap >= 0 && gap <= 40 && !breaks.some(re => re.test(between))) candidates.push({ mention, dose, gap });
+      if (!after && dose.end > mention.start) continue;
+      const [from, to] = after ? [mention.end, dose.start] : [dose.end, mention.start];
+      let between = text.slice(from, to);
+      for (const f of forms) {
+        if (f.start >= from && f.end <= to) between = between.replace(text.slice(f.start, f.end), '');
+      }
+      const gap = between.length;
+      if ( gap <= 40 && !breaks.some(re => re.test(between))) candidates.push({ mention, dose, gap });
     }
   }
   candidates.sort((a, b) => a.gap - b.gap || a.dose.start - b.dose.start);
@@ -111,14 +123,23 @@ function pairAmounts(text, segments, mentions, doses, panelArea, scale, breaks) 
     if (usedMentions.has(mention) || usedDoses.has(dose)) continue;
     usedMentions.add(mention);
     usedDoses.add(dose);
-    amounts.push({
+    const toAmount = d => ({
       ingredientId: mention.id,
-      text: dose.text,
-      start: dose.start,
-      end: dose.end,
-      inPanel: Boolean(panelArea) && dose.start >= panelArea.start && dose.start < panelArea.end,
-      ...readAmount(dose.text, scale),
+      text: d.text,
+      start: d.start,
+      end: d.end,
+      inPanel: Boolean(panelArea) && d.start >= panelArea.start && d.start < panelArea.end,
+      ...readAmount(d.text, scale),
     });
+    const amount = toAmount(dose);
+    amounts.push(amount);
+
+    // "25 mcg (1,000 IU)" is one amount written in two units.
+    const other = doses.find(d => d.start > dose.end && /^\s*\(\s*$/.test(text.slice(dose.end, d.start)));
+    if (other && !usedDoses.has(other) && /^\s*\)/.test(text.slice(other.end)) && toAmount(other).unit !== amount.unit) {
+      usedDoses.add(other);
+      amounts.push(toAmount(other));
+    }
   }
   return amounts.sort((a, b) => a.start - b.start);
 }
@@ -170,6 +191,7 @@ export function parse(text, lexicon, ingredients = []) {
     ingredients: mentions,
     amounts: pairAmounts(text, segments, mentions, doses,
       panel ? { start: panel.start, end: areaEnd } : null, lexicon.doseUnitMilligrams || {},
-      (lexicon.amountBreakPatterns || []).map(p => new RegExp(p, 'iu'))),
+      (lexicon.amountBreakPatterns || []).map(p => new RegExp(p, 'iu')),
+      lexicon.formPatterns || []),
   };
 }

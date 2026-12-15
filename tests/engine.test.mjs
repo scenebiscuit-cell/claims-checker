@@ -312,3 +312,23 @@ test('rule 12: the marked phrase includes what is offered', () => {
 test('rule 12: "free" inside a longer word doesn’t count', () => {
   assert.deepEqual(phrases(check('A carefree bottle for every review season.'), 12), []);
 });
+
+test('rule 10: a mineral amount that matches a "(as ...)" panel line is fine', () => {
+  assert.deepEqual(phrases(checkWithIngredients(panel('With 100 mg of magnesium.', 'Magnesium (as magnesium citrate) 100 mg')), 10), []);
+});
+
+test('rule 10: the finding says a compound can weigh more than the mineral alone', () => {
+  const r = checkWithIngredients(panel('With 500 mg of magnesium citrate.', 'Magnesium 80 mg'));
+  const finding = r.findings.find(f => f.ruleNumber === 10);
+  assert.equal(finding.verdict, 'review');
+  assert.match(finding.explanation, /compound/);
+});
+
+test('rule 10: "vitamin C (as calcium ascorbate)" is not an amount of calcium', () => {
+  assert.deepEqual(phrases(checkWithIngredients(panel('With 200 mg of calcium.', 'Vitamin C (as calcium ascorbate) 500 mg')), 10), []);
+});
+
+test('rule 10: compares IU with the IU amount in brackets on the panel', () => {
+  assert.deepEqual(phrases(checkWithIngredients(panel('Has 5,000 IU of vitamin D3.', 'Vitamin D3 25 mcg (1,000 IU)')), 10), ['5,000 IU']);
+  assert.deepEqual(phrases(checkWithIngredients(panel('Has 1,000 IU of vitamin D3.', 'Vitamin D3 25 mcg (1,000 IU)')), 10), []);
+});
