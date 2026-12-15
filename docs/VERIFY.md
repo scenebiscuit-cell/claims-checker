@@ -76,7 +76,14 @@ This is a check that each page says what the rule claims. It is not a legal revi
 
 The NIH Office of Dietary Supplements (ODS) site refuses command-line requests (403), so those ten pages were opened and read in a browser on 2026-12-15.
 
-**Left out on purpose: kava.** Its NCCIH page warns about liver injury, some of it fatal. Cards only say what an ingredient is, so a kava card would stay silent about that. Nick to decide whether cards should carry safety notes.
+**Decision for Nick: should cards carry safety notes?** Cards only say what an ingredient is, with a link to the NIH page. Some of those pages have serious warnings that the card itself doesn't mention:
+
+- **Kava** (left out until this is decided): rare cases of liver injury, some fatal.
+- **Black cohosh** (has a card): cases of liver damage, some very serious, in people taking products labeled as black cohosh.
+- **Licorice root** (has a card): can cause irregular heartbeat and cardiac arrest, especially in large amounts or over a long time.
+- **Hawthorn** (has a card): mentions an FDA warning that certain products may cause severe harm or be fatal.
+
+This list covers only the 16 NCCIH pages fetched on 2026-12-15, searched for words like "liver", "fatal" and "serious". The first 16 cards and the vitamin and mineral pages haven't been checked this way.
 
 The cards describe what each ingredient is. They never say whether it works, how much to take, or how it mixes with medicines, even where the NIH page covers those things. That's what the research link is for.
 

@@ -142,6 +142,6 @@ Nick asked for everything that can be done without him.
 Nick said to keep building.
 
 - **15 herbs** from NCCIH pages and **10 vitamins and minerals** from NIH Office of Dietary Supplements pages, for 41 cards in total.
-- **Kava is left out** until Nick decides whether cards should carry safety notes. See `docs/VERIFY.md`.
+- **Open decision: safety notes on cards.** Kava is left out until Nick decides. Black cohosh, licorice root and hawthorn have cards, and their NIH pages carry serious warnings too. See `docs/VERIFY.md`.
 - **Rule 10 reads mineral and vitamin labels better:** a form note like "(as calcium ascorbate)" no longer counts as an amount of calcium, and "25 mcg (1,000 IU)" is read as one amount in two units.
 - **Iron skips everyday phrases** like "pump iron" and "iron-clad", listed as `ignorePhrases` in the rules file.
