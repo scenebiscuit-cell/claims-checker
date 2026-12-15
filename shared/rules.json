@@ -119,11 +119,13 @@
       "protect", "protects", "energize", "energizes", "detox", "detoxes"
     ]
   },
+  "ingredientCardNote": "This is not a full safety list. The NIH page covers side effects, medicines and pregnancy.",
   "ingredients": [
     {
       "id": "ashwagandha",
       "name": "Ashwagandha",
       "description": "An evergreen shrub whose root and leaf are used in traditional Ayurvedic medicine and in dietary supplements.",
+      "safetyNote": "Rare cases of liver injury have been linked to ashwagandha supplements.",
       "otherNames": ["Indian ginseng", "Withania somnifera (Latin name)"],
       "matchTerms": ["ashwagandha", "Indian ginseng", "Withania somnifera"],
       "research": [
@@ -139,6 +141,7 @@
       "id": "melatonin",
       "name": "Melatonin",
       "description": "A hormone the brain makes in response to darkness that helps set the timing of the body's 24-hour clock and sleep; most supplement versions are made synthetically.",
+      "safetyNote": "Poison control calls and hospital stays after children and teens took melatonin rose from 2012 to 2021. Most calls were about children 5 and younger who took it by accident.",
       "otherNames": [],
       "matchTerms": ["melatonin"],
       "research": [
@@ -154,6 +157,7 @@
       "id": "valerian",
       "name": "Valerian",
       "description": "A plant native to Europe and Asia whose roots and underground stems are used in dietary supplements.",
+      "safetyNote": "Liver injury has been reported in very rare cases, most often when valerian was combined with other herbs.",
       "otherNames": ["garden heliotrope", "Valeriana officinalis (Latin name)"],
       "matchTerms": ["valerian", "valerian root", "Valeriana officinalis"],
       "research": [
@@ -169,6 +173,7 @@
       "id": "chamomile",
       "name": "Chamomile",
       "description": "An herb used since ancient times that comes in two types, German chamomile and Roman chamomile.",
+      "safetyNote": "Uncommon side effects include severe allergic reactions. They're more likely in people allergic to related plants such as ragweed.",
       "otherNames": ["German chamomile", "Roman chamomile", "Matricaria recutita (Latin name)"],
       "matchTerms": ["chamomile", "German chamomile", "Roman chamomile", "Matricaria recutita", "Matricaria chamomilla"],
       "research": [
@@ -199,6 +204,7 @@
       "id": "asian-ginseng",
       "name": "Asian ginseng",
       "description": "A plant native to Korea, northeastern China and far-eastern Siberia whose root is the part most often used, and one of several different plants called ginseng.",
+      "safetyNote": "Uncommon side effects that have been reported include severe rash, liver damage and severe allergic reactions.",
       "otherNames": ["Korean ginseng", "Chinese ginseng", "red ginseng", "white ginseng", "Panax ginseng (Latin name)"],
       "matchTerms": ["Asian ginseng", "Korean ginseng", "Chinese ginseng", "red ginseng", "white ginseng", "Panax ginseng"],
       "research": [
@@ -214,6 +220,7 @@
       "id": "turmeric",
       "name": "Turmeric",
       "description": "A plant in the ginger family whose underground stem is used as a yellow spice and in supplements, with curcumin as one of its main components.",
+      "safetyNote": "Liver damage has been reported in some people who took turmeric or curcumin products made to be absorbed more easily.",
       "otherNames": ["curcumin (a main component)", "Indian saffron", "Curcuma longa (Latin name)"],
       "matchTerms": ["turmeric", "turmeric root", "curcumin", "Curcuma longa", "Indian saffron"],
       "research": [
@@ -244,6 +251,7 @@
       "id": "green-tea",
       "name": "Green tea",
       "description": "Tea made from leaves of the Camellia sinensis plant that are steamed or pan-fried and dried without fermenting, also sold as extracts in supplements.",
+      "safetyNote": "Uncommon cases of liver injury have been reported, mainly with green tea extracts in tablets or capsules.",
       "otherNames": ["Camellia sinensis (Latin name)"],
       "matchTerms": ["green tea", "green tea extract", "Camellia sinensis"],
       "research": [
@@ -274,6 +282,7 @@
       "id": "probiotics",
       "name": "Probiotics",
       "description": "Live microorganisms, such as certain bacteria, that are meant to have health benefits when eaten or put on the body, found in yogurt, other fermented foods and supplements.",
+      "safetyNote": "Severe or fatal infections have been reported in premature infants given probiotics, and FDA has warned health care providers about this risk.",
       "otherNames": [],
       "matchTerms": ["probiotic", "probiotics"],
       "research": [
@@ -289,6 +298,7 @@
       "id": "elderberry",
       "name": "Elderberry",
       "description": "The dark purple berry of the European or black elder tree.",
+      "safetyNote": "Raw or unripe elderberries, and the leaves and stem, contain substances that produce cyanide, a poison. Cooking removes it.",
       "otherNames": ["black elderberry", "European elder", "Sambucus nigra (Latin name)"],
       "matchTerms": ["elderberry", "elderberries", "black elderberry", "European elder", "Sambucus nigra"],
       "research": [
@@ -304,6 +314,7 @@
       "id": "echinacea",
       "name": "Echinacea",
       "description": "A group of flowering plants related to sunflowers and daisies, native to North America east of the Rocky Mountains.",
+      "safetyNote": "Some people have allergic reactions to echinacea, which may be severe.",
       "otherNames": ["purple coneflower", "coneflower", "Echinacea purpurea (Latin name)"],
       "matchTerms": ["echinacea", "purple coneflower", "coneflower", "Echinacea purpurea", "Echinacea angustifolia"],
       "research": [
@@ -349,6 +360,7 @@
       "id": "st-johns-wort",
       "name": "St. John’s wort",
       "description": "A plant with yellow flowers that has a long history in Greek, Islamic and Chinese traditional medicine.",
+      "safetyNote": "Large doses by mouth, or use on the skin, might cause severe skin reactions after sun exposure.",
       "otherNames": ["hypericum", "Klamath weed", "goatweed", "Hypericum perforatum (Latin name)"],
       "matchTerms": ["St. John’s wort", "St. John's wort", "St John’s wort", "St John's wort", "St. Johns wort", "hypericum", "Hypericum perforatum"],
       "research": [
@@ -379,6 +391,7 @@
       "id": "black-cohosh",
       "name": "Black cohosh",
       "description": "A North American plant in the buttercup family whose root or underground stem is used in herbal products.",
+      "safetyNote": "Rare cases of liver damage, some very serious, have been reported in people taking products labeled black cohosh. It's uncertain whether black cohosh was the cause.",
       "otherNames": ["black snakeroot", "bugbane", "Actaea racemosa (Latin name)", "Cimicifuga racemosa (older Latin name)"],
       "matchTerms": ["black cohosh", "Actaea racemosa", "Cimicifuga racemosa"],
       "research": [
@@ -439,6 +452,7 @@
       "id": "fenugreek",
       "name": "Fenugreek",
       "description": "A clover-like herb from the Mediterranean region, southern Europe and western Asia whose seeds smell and taste like maple syrup.",
+      "safetyNote": "It can cause serious allergic reactions in some people. Larger amounts than in food are not safe during pregnancy and are linked to birth defects.",
       "otherNames": ["Trigonella foenum-graecum (Latin name)"],
       "matchTerms": ["fenugreek", "Trigonella foenum-graecum"],
       "research": [
@@ -454,6 +468,7 @@
       "id": "peppermint",
       "name": "Peppermint",
       "description": "An herb that is a natural cross between water mint and spearmint, with an essential oil taken from its leaves and flowering parts.",
+      "safetyNote": "Peppermint oil should not go on the face of infants or young children. Breathing in its menthol may cause serious side effects.",
       "otherNames": ["peppermint oil", "Mentha x piperita (Latin name)"],
       "matchTerms": ["peppermint", "peppermint oil", "Mentha x piperita"],
       "research": [
@@ -484,6 +499,7 @@
       "id": "aloe-vera",
       "name": "Aloe vera",
       "description": "A cactus-like plant from hot, dry climates whose leaf gives a gel and a separate outer layer called latex.",
+      "safetyNote": "Taking aloe leaf extracts by mouth has been related to cases of acute hepatitis (liver inflammation).",
       "otherNames": ["aloe", "Aloe barbadensis (Latin name)"],
       "matchTerms": ["aloe vera", "aloe", "Aloe barbadensis"],
       "research": [
@@ -499,6 +515,7 @@
       "id": "hawthorn",
       "name": "Hawthorn",
       "description": "A flowering shrub or tree in the rose family that grows in mild climates around the world.",
+      "safetyNote": "FDA warned in 2024 that some products labeled “tejocote root”, a type of hawthorn, contain a toxic plant and may cause severe harm or death.",
       "otherNames": ["English hawthorn", "Crataegus monogyna (Latin name)", "Crataegus laevigata (Latin name)"],
       "matchTerms": ["hawthorn", "Crataegus monogyna", "Crataegus laevigata"],
       "research": [
@@ -529,6 +546,7 @@
       "id": "licorice-root",
       "name": "Licorice root",
       "description": "The root of an herb grown in Europe, Asia and the Middle East that is also used to flavor candy and other foods.",
+      "safetyNote": "It contains glycyrrhizin, which can cause an irregular heartbeat and cardiac arrest, especially in large amounts or over a long time.",
       "otherNames": ["licorice", "liquorice", "gan cao", "Glycyrrhiza glabra (Latin name)"],
       "matchTerms": ["licorice root", "licorice extract", "liquorice root", "Glycyrrhiza glabra"],
       "research": [
@@ -589,6 +607,7 @@
       "id": "magnesium",
       "name": "Magnesium",
       "description": "A mineral the body needs, sold in supplements in forms such as magnesium citrate and magnesium chloride.",
+      "safetyNote": "Extremely high intakes can lead to an irregular heartbeat and cardiac arrest.",
       "otherNames": ["magnesium citrate", "magnesium chloride", "magnesium aspartate", "magnesium lactate"],
       "matchTerms": ["magnesium"],
       "research": [
@@ -604,6 +623,7 @@
       "id": "calcium",
       "name": "Calcium",
       "description": "The most abundant mineral in the body, stored almost entirely in bones and teeth, and sold mainly as calcium carbonate or calcium citrate.",
+      "safetyNote": "Some research suggests that high calcium intakes might increase the risk of heart disease and prostate cancer.",
       "otherNames": ["calcium carbonate", "calcium citrate"],
       "matchTerms": ["calcium"],
       "research": [
@@ -634,6 +654,7 @@
       "id": "iron",
       "name": "Iron",
       "description": "A mineral the body uses to make hemoglobin, the protein in red blood cells that carries oxygen.",
+      "safetyNote": "Accidental overdose of products with iron is a leading cause of fatal poisoning in children under 6. Extremely high doses can cause organ failure and death.",
       "otherNames": ["ferrous sulfate", "ferrous gluconate", "ferric citrate", "ferric sulfate"],
       "matchTerms": ["iron", "ferrous sulfate", "ferrous gluconate"],
       "ignorePhrases": ["pump iron", "pumps iron", "pumping iron", "iron-clad", "iron clad", "cast iron", "cast-iron", "iron out"],
@@ -650,6 +671,7 @@
       "id": "selenium",
       "name": "Selenium",
       "description": "A nutrient the body needs in order to make DNA and thyroid hormones, sold in several forms including selenomethionine.",
+      "safetyNote": "Very high amounts can cause severe stomach and nervous system problems, kidney or heart failure and, in rare cases, death.",
       "otherNames": ["selenomethionine", "sodium selenite", "sodium selenate"],
       "matchTerms": ["selenium", "selenomethionine"],
       "research": [
@@ -680,6 +702,7 @@
       "id": "vitamin-d",
       "name": "Vitamin D",
       "description": "A nutrient that dissolves in fat and is sold in supplements in two forms, D2 and D3.",
+      "safetyNote": "Extremely high levels, almost always from supplements, can cause kidney failure, an irregular heartbeat and even death.",
       "otherNames": ["vitamin D2 (ergocalciferol)", "vitamin D3 (cholecalciferol)"],
       "matchTerms": ["vitamin D", "vitamin D2", "vitamin D3", "vitamin D-3", "ergocalciferol", "cholecalciferol"],
       "research": [
@@ -725,6 +748,7 @@
       "id": "folate",
       "name": "Folate",
       "description": "A B vitamin found naturally in many foods, usually sold in supplements in a form called folic acid.",
+      "safetyNote": "Large amounts from supplements might hide a vitamin B12 deficiency, which can lead to permanent nerve damage.",
       "otherNames": ["folic acid", "methylfolate (5-MTHF)"],
       "matchTerms": ["folate", "folic acid", "methylfolate"],
       "research": [
@@ -732,6 +756,22 @@
           "title": "Folate: Fact Sheet for Consumers",
           "publisher": "NIH Office of Dietary Supplements",
           "url": "https://ods.od.nih.gov/factsheets/Folate-Consumer/",
+          "verified": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "kava",
+      "name": "Kava",
+      "description": "A plant in the pepper family, native to the South Pacific, where people have used it to make drinks for thousands of years.",
+      "safetyNote": "Kava products have been linked to rare cases of liver injury, some of them serious or fatal.",
+      "otherNames": ["kava kava", "ava pepper", "Piper methysticum (Latin name)"],
+      "matchTerms": ["kava", "kava kava", "Piper methysticum"],
+      "research": [
+        {
+          "title": "Kava",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/kava",
           "verified": "2026-12-15"
         }
       ]

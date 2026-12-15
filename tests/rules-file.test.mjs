@@ -128,3 +128,29 @@ test('every shared word list a matcher names exists', () => {
     }
   }
 });
+
+// Safety notes (December 15, 2026)
+const WITH_SAFETY_NOTE = [
+  'aloe-vera', 'ashwagandha', 'asian-ginseng', 'black-cohosh', 'calcium', 'chamomile', 'echinacea', 'elderberry',
+  'fenugreek', 'folate', 'green-tea', 'hawthorn', 'iron', 'kava', 'licorice-root', 'magnesium', 'melatonin',
+  'peppermint', 'probiotics', 'selenium', 'st-johns-wort', 'turmeric', 'valerian', 'vitamin-d',
+];
+
+test('ingredients whose NIH page reports serious harm carry a safety note', () => {
+  const withNote = rulebook.ingredients.filter(i => i.safetyNote).map(i => i.id).sort();
+  assert.deepEqual(withNote, WITH_SAFETY_NOTE);
+});
+
+test('safety notes are short, factual and leave medicine interactions to the NIH page', () => {
+  const notes = rulebook.ingredients.filter(i => i.safetyNote);
+  assert.ok(notes.length);
+  for (const i of notes) {
+    assert.ok(i.safetyNote.length <= 200, `${i.id}: ${i.safetyNote.length} characters`);
+    assert.match(i.safetyNote, /\.$/, i.id);
+    assert.doesNotMatch(i.safetyNote, /\b(you should|don’t take|medicines?|medications?|drugs?)\b/i, i.id);
+  }
+});
+
+test('every card says it is not a full safety list', () => {
+  assert.match(rulebook.ingredientCardNote || '', /not a full safety list/i);
+});

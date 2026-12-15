@@ -208,3 +208,7 @@ test('"pump iron" and "iron-clad" are not the mineral', () => {
   assert.deepEqual(ids('For days you pump iron. An iron-clad promise, tough as cast iron.'), []);
   assert.deepEqual(ids('With 18 mg of iron per capsule.'), ['iron']);
 });
+
+test('finds kava', () => {
+  assert.deepEqual(parse('Kava kava root (Piper methysticum).', lexicon, ingredients).ingredients.map(i => i.id), ['kava', 'kava']);
+});
