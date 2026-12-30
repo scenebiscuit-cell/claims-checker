@@ -8,8 +8,8 @@
 | M1        | Paste-in web checker with rules 1 to 6 and 9, a source link on every finding, automated tests | Built, awaiting review (pull request 2) |
 | M2        | Ingredient cards and tooltips, starting with ashwagandha                                 | Built, awaiting review (pull request 3) |
 | M3        | "How FDA regulates supplements" page, "Compare elsewhere" links, audit offer             | Built, awaiting review (pull request 4; audit link waits for M4) |
-| M4        | Upwork listing                                                                           | Draft written (`docs/UPWORK-LISTING.md`); Nick posts it |
-| M5        | Browser extension reading the same rules file                                            | Not started     |
+| M4        | Upwork listing                                                                           | Draft written (`docs/UPWORK-LISTING.md`, pull request 5); Nick posts it |
+| M5        | Browser extension reading the same rules file                                            | Built, awaiting review; not yet tried in Chrome |
 | Later     | Product lookup through the NIH supplement label database, if its API checks out         | Idea            |
 
 Rules 7, 8, 10, 11 and 12 are manual checks. They are recorded in `docs/RULES.md`, but automating them is not part of M1.
@@ -53,9 +53,9 @@ Nick asked for M1 to M5 to be built in one go and reviewed at the end. These wer
 - **Rules file:** `shared/rules.json`. It holds every rule, keyword, pattern, verdict, explanation and source. The site and the extension both read it.
 - **Code layout:** `shared/parser.js` reads text into fields, `shared/engine.js` judges the fields, `shared/marks.js` splits text into marked pieces, and `js/app.js` is the only file that touches the page. A test fails if any other script touches the page.
 - **Tests:** Node's built-in test runner (`node --test`). Node is only needed to run the tests; the site itself has no dependencies.
-- **Rule 1 split into three parts.** Disease names (like arthritis) and drug-class words (like antibiotic, from FDA's compliance guide) are Hold. "Cure", "treat", "heal" or "prevent" with *no* disease named in the same sentence is Review, because FDA says context decides, and phrases like "treat yourself" or "prevents clumping" are harmless. Nick to confirm.
+- **Rule 1 split into three parts.** Disease names (like arthritis) and drug-class words (like antibiotic, from FDA's compliance guide) are Hold. "Cure", "treat", "heal" or "prevent" with *no* disease named in the same sentence is Review, because FDA says context decides, and phrases like "treat yourself" or "prevents clumping" are harmless. Nick confirmed this on December 12, 2026.
 - **Overlaps:** when two rules flag the same words, the page shows one finding: the more serious verdict, then the longer phrase.
-- **Fonts** load from Google Fonts (free). This means visitors' browsers contact Google to fetch the fonts. Self-hosting the font files would avoid that; it needs Nick's go-ahead to download them.
+- **Fonts** load from Google Fonts (free). This means visitors' browsers contact Google to fetch the fonts. Self-hosting the font files would avoid that. Nick chose to keep Google Fonts on December 13, 2026.
 - **Pasted text never leaves the browser.** The page only downloads the rules file.
 
 ### December 12, 2026 (M2 build)
@@ -69,7 +69,7 @@ Nick asked for M1 to M5 to be built in one go and reviewed at the end. These wer
 ### December 12, 2026 (M3 build)
 
 - **"How FDA regulates supplements"** (`how-fda-regulates.html`): five short sections, each with its official source (FDA 101, FDA Q&A, FDA structure/function page, 21 CFR 101.93, FDA compliance guide, FTC guidance, 16 CFR 255.5). Plain language, no new claims beyond what those pages say.
-- **"Compare elsewhere"** was read as: free government sites where a shopper can look up a specific product or company. NIH Dietary Supplement Label Database, FDA warning letters, FDA recalls, and the FTC's report-fraud site. They appear in the results panel and on the FDA page. Nick to confirm this is what he meant.
+- **"Compare elsewhere"** was read as: free government sites where a shopper can look up a specific product or company. NIH Dietary Supplement Label Database, FDA warning letters, FDA recalls, and the FTC's report-fraud site. They appear in the results panel and on the FDA page. Nick confirmed this on December 13, 2026.
 - **Audit offer:** a "For sellers" section on the FDA page and a footer link on the checker. It says "Coming soon" with no link, because the Upwork listing doesn't exist yet. A test marked "to do" reminds us to add the link after M4.
 - **Page tests** check that every page says "Not legal or medical advice." and "Created by Nick Lax.", never says "regulator", "scam" or "open source", only links to official sites, and that the checker's verdict wording matches `CLAUDE.md` exactly.
 
@@ -77,3 +77,29 @@ Nick asked for M1 to M5 to be built in one go and reviewed at the end. These wer
 
 - **Upwork listing** drafted in `docs/UPWORK-LISTING.md`: title, description, deliverables, what's checked, what it is not, three tiers, buyer requirements and FAQ. Prices and delivery times are blanks for Nick. Claude does not post it.
 - The listing uses the same verdict wording as the site, says "not legal advice" and "not a guarantee", and never promises compliance.
+
+### December 12, 2026 (M5 build)
+
+- **Chrome and Edge extension** (Manifest V3) in `extension/`. It adds a right-click item, "Check wording with Claims Facts", for selected text, and a toolbar button that opens an empty checker.
+- **No page reading.** The extension has no access to websites and no content scripts. Chrome hands it only the text the person selected. This keeps the "no scraping" rule.
+- **Same rules and code.** Chrome can only load files inside the extension folder, so `tools/sync-extension.ps1` copies `shared/` files, `js/app.js` and `css/style.css` into `extension/`. A test fails if any copy is out of date.
+- **No web fonts in the extension.** It uses the fallback fonts (Arial Black and Arial), so the extension never contacts Google.
+- **Not yet tried in real Chrome.** The tests and the local preview check the code and the page, but loading the extension and using the right-click menu has to be done by Nick (steps in the README).
+- **Firefox** isn't supported yet. It needs a small manifest change.
+- **No icons yet.** Chrome shows a default letter icon until icons are added.
+
+### December 12, 2026 (accessibility check)
+
+- **Lighthouse** (Google's automated audit) scored 100 for accessibility on the checker (before and after a check, phone and desktop) and on the FDA page. It only catches part of WCAG 2.2 AA.
+- **Checked by hand:** keyboard use of the ingredient card (Tab opens it, Tab reaches its link, Escape closes it), every button and link outside a sentence is at least 44px tall, text contrast (black on highlighter is about 11.6:1), and no sideways scrolling at 320px wide (WCAG 1.4.10 Reflow).
+- **Not checked yet:** a real screen reader (NVDA on Windows is free) and the right-click flow in real Chrome.
+- Added a small site icon (`favicon.svg`) so browsers stop logging a missing-file error.
+
+### December 12, 2026 (Nick's review)
+
+- **Rule 1 confirmed:** "cure", "treat", "heal" or "prevent" with no disease named in the sentence stays Review. Disease names and drug-class words stay Hold. No code change.
+
+### December 13, 2026 (Nick's review)
+
+- **Fonts confirmed:** the site keeps loading Archivo and Archivo Black from Google Fonts. No self-hosting. The extension still uses fallback fonts and never contacts Google.
+- **"Compare elsewhere" confirmed as is:** plain links to each site's own search page. No links pre-filled with the product or brand name, so pasted text never leaves the browser.

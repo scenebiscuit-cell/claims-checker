@@ -48,6 +48,7 @@ Nick Lax is a beginner programmer. He is strong in HTML and CSS, knows some Java
 6. **Only one file touches the DOM.** Every other script stays pure: data in, data out, so it can be tested without a browser.
 7. **Don't weaken tests to make them pass.** If a test fails, fix the code or ask Nick. Never loosen the expected result.
 8. No scraping of store pages. No copied review text. No medication-interaction checks.
+9. **The extension keeps copies of the shared files.** After changing `shared/`, `js/app.js` or `css/style.css`, run `tools/sync-extension.ps1`. A test fails if a copy is out of date. The extension never reads web pages: no host permissions, no content scripts.
 
 ## Verdict wording (use exactly this on the site)
 
