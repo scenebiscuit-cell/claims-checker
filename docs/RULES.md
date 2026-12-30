@@ -1,0 +1,40 @@
+# The rulebook (12 starter rules)
+
+This is the human-readable list. In M1 the same rules move into one data file that the website and the future extension both read.
+
+**Verified** means a source link was opened on that date and its text supports the rule. **Partial** means the source supports the general idea but not every part of the rule. Details for each source are in [`VERIFY.md`](VERIFY.md).
+
+| # | Rule | What it looks for | Verdict | Why | Source link | Verified | Automated or manual |
+|---|------|-------------------|---------|-----|-------------|----------|---------------------|
+| 1 | Disease words | "cure", "treat", "prevent", "heal", plus condition names (for example cancer, diabetes, arthritis, hypertension) | Hold | Only drugs can claim to treat disease. | [21 CFR 101.93(g)][cfr10193]; [FDA: Structure/Function Claims][fda-sf] | 2026-12-12 | Automated (M1) |
+| 2 | Drug-like effects | "lowers blood pressure", "lowers cholesterol", "lowers blood sugar" | Hold | Reads as treating a medical condition. | [FDA: Small Entity Compliance Guide on Structure/Function Claims][fda-seg] ("reduces cholesterol" is an implied disease claim); [21 CFR 101.93(g)][cfr10193] (hypertension named as a disease) | 2026-12-12 | Automated (M1) |
+| 3 | Brain-chemistry claims | "raises serotonin", "boosts dopamine" | Review | Implies a mood-disorder effect. No official source names these claims yet, so the rule is unclear and returns Review (architecture rule 4). | [FDA: Small Entity Compliance Guide on Structure/Function Claims][fda-seg]; [21 CFR 101.93(g)][cfr10193] | Partial, 2026-12-12 | Automated (M1) |
+| 4 | Missing FDA disclaimer | Benefit claims with no "not been evaluated by the Food and Drug Administration" notice | Review | The disclaimer is required on the product label with structure/function claims. The tool can't tell label text from web copy, and the FTC says the disclaimer isn't required in other advertising. | [21 CFR 101.93(b)–(c)][cfr10193]; [FDA: Structure/Function Claims][fda-sf]; [FTC Health Products Compliance Guidance, III.E.3][ftc-hpcg] | 2026-12-12 | Automated (M1) |
+| 5 | False FDA status | "FDA approved", "FDA-approved facility" | Hold | FDA doesn't approve supplements, and cosmetic facility registration is not FDA approval. | [FDA 101: Dietary Supplements][fda-101]; [FDA: Q&A on Dietary Supplements][fda-qa]; [FDA: Cosmetics Registration & Listing][fda-cos]; [FTC Health Products Compliance Guidance, III.E.4][ftc-hpcg] | 2026-12-12 | Automated (M1) |
+| 6 | Unnamed study | "clinically proven", "clinically studied", "clinically shown" with no citation | Review | The seller must hold proof at the level the claim states. | [FTC Health Products Compliance Guidance, III.D.1 (Examples 18 and 35)][ftc-hpcg] | 2026-12-12 | Automated (M1) |
+| 7 | Claim not tied to disclaimer | A benefit claim with no asterisk or other symbol linking it to the disclaimer | Review | The disclaimer must sit next to the claim or be linked to it by a symbol. | [21 CFR 101.93(d)][cfr10193] | 2026-12-12 | Manual |
+| 8 | Unsupported benefit tag | A tag such as "immune support" with nothing behind it | Review | Structure/function claims need substantiation. | [FDA: Structure/Function Claims][fda-sf]; [FTC Health Products Compliance Guidance][ftc-hpcg] | 2026-12-12 | Manual |
+| 9 | No dose shown | No milligram amounts and no Supplement Facts | Review | Shoppers can't compare what's in it. Supplement Facts is required on the label. | [21 CFR 101.36][cfr10136] | Partial, 2026-12-12 | Automated (M1) |
+| 10 | Dose mismatch | Copy and Supplement Facts panel give different amounts | Review | One of the two amounts is wrong or misleading. | [21 CFR 101.36][cfr10136]; [FTC Health Products Compliance Guidance][ftc-hpcg] | Partial, 2026-12-12 | Manual |
+| 11 | Disease outcomes in reviews | Customer reviews or testimonials that name conditions ("cured my arthritis") | Review | A seller can't make a claim through a testimonial that it couldn't make directly. | [16 CFR 255.2][cfr2552]; [FTC Health Products Compliance Guidance, III.E.1][ftc-hpcg] | 2026-12-12 | Manual |
+| 12 | Review disclosure | Incentivized reviews (free product, payment, discounts) not labeled | Review | Material connections between reviewer and seller must be disclosed clearly. | [16 CFR 255.5][cfr2555] | 2026-12-12 | Manual |
+
+## Notes for M1
+
+- **Don't flag the disclaimer itself.** The required FDA disclaimer contains "diagnose, treat, cure, or prevent any disease". Rule 1 must skip that sentence, or every compliant page gets a Hold.
+- **Watch for false matches.** For example, "prevent" in "prevents clumping" or "heal" in a brand name. Test fixtures should include these cases.
+- **Rule 2 has an allowed version.** FDA's guide says "maintain cholesterol levels that are already in the normal range" can be a structure/function claim. "Lowers cholesterol" is the disease claim.
+- **Rule 3 can move to Hold later.** If an official FDA source is found (for example, an FDA warning letter that calls a serotonin or dopamine claim a disease claim), change its verdict in the rules file and record the decision in `PLAN.md`.
+- **Rule 4 finding wording:** "Required on the product label. This text doesn't include it." Don't say the seller broke a rule, because pasted web copy may not need the disclaimer.
+- All test fixtures use fictional products.
+
+[cfr10193]: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-F/section-101.93
+[cfr10136]: https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-C/section-101.36
+[cfr2552]: https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255/section-255.2
+[cfr2555]: https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255/section-255.5
+[fda-sf]: https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/structurefunction-claims
+[fda-seg]: https://www.fda.gov/regulatory-information/search-fda-guidance-documents/small-entity-compliance-guide-structurefunction-claims
+[fda-101]: https://www.fda.gov/consumers/consumer-updates/fda-101-dietary-supplements
+[fda-qa]: https://www.fda.gov/food/information-consumers-using-dietary-supplements/questions-and-answers-dietary-supplements
+[fda-cos]: https://www.fda.gov/cosmetics/registration-listing-cosmetic-product-facilities-and-products
+[ftc-hpcg]: https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance

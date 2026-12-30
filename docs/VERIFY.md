@@ -1,0 +1,47 @@
+# Source check log
+
+**Checked:** December 12, 2026, by Claude (Claude Code), for Nick Lax.
+
+**How:** each link was opened and its text was searched for the passage the rule depends on. FDA and eCFR pages were fetched from the command line. The FTC site refuses command-line requests (even its home page returns an error), so FTC pages were opened in a real browser instead.
+
+This is a check that each page says what the rule claims. It is not a legal review.
+
+## Sources Nick provided
+
+| Source | Loads? | Supports the rule? | Used for |
+|--------|--------|--------------------|----------|
+| [FDA: Structure/Function Claims](https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/structurefunction-claims) (page dated 03/28/2024) | Yes | Yes. It says structure/function claims are not pre-approved by FDA. The maker must have substantiation, must notify FDA within 30 days, and the label must carry the disclaimer. It also says only a drug can claim to treat, cure or prevent disease. | 1, 4, 8 |
+| [21 CFR 101.93](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-F/section-101.93) (eCFR, up to date as of 12/10/2026) | Yes | Yes. (b)–(c) give the disclaimer and its exact wording. (d) says it must be next to the claim or linked by a symbol such as an asterisk. (g) defines disease claims and names hypertension as an example. | 1, 2, 3, 4, 7 |
+| [FTC Health Products Compliance Guidance (PDF)](https://www.ftc.gov/system/files/ftc_gov/pdf/Health-Products-Compliance-Guidance.pdf) | Yes (a 648 KB PDF, last changed December 2022) | Yes, read through the FTC's web version of the same guidance (next row). | 5, 6, 8, 10, 11 |
+| [FDA: Registration & Listing of Cosmetic Product Facilities and Products](https://www.fda.gov/cosmetics/registration-listing-cosmetic-product-facilities-and-products) (page dated 11/30/2026) | Yes | Yes. It says registration "is neither a cosmetic approval program nor a promotional tool", and that a registration number "does not indicate FDA approval of the facility or its cosmetic products." | 5 |
+
+## Sources added in M0
+
+| Source | Loads? | Supports the rule? | Used for |
+|--------|--------|--------------------|----------|
+| [FTC Health Products Compliance Guidance (web page)](https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance) (December 2022) | Yes (in a browser) | Yes. III.D.1: marketers "must have at least the level of support that they claim to have". Examples 18 and 35 cover "clinically tested" and "clinically proven". III.E.1: testimonials can't make claims the advertiser couldn't back up directly. III.E.4: don't mischaracterize FDA approval. III.E.3: the DSHEA disclaimer is required on labels, not in other advertising. | 5, 6, 8, 10, 11 |
+| [FDA: Small Entity Compliance Guide on Structure/Function Claims](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/small-entity-compliance-guide-structurefunction-claims) (page dated 11/10/2017) | Yes | Yes for rule 2: "reduces cholesterol" is an implied disease claim. Partly for rule 3: "antidepressants" and "severe depression" are disease claims, while "mild mood changes" with the menstrual cycle can be allowed. | 2, 3 |
+| [FDA 101: Dietary Supplements](https://www.fda.gov/consumers/consumer-updates/fda-101-dietary-supplements) (page dated 06/02/2022) | Yes | Yes. It says FDA does not have the authority to approve dietary supplements for safety and effectiveness, or to approve their labeling, before they are sold. | 5 |
+| [FDA: Questions and Answers on Dietary Supplements](https://www.fda.gov/food/information-consumers-using-dietary-supplements/questions-and-answers-dietary-supplements) (page dated 08/27/2026) | Yes | Yes. "FDA does not have the authority to approve dietary supplements before they are marketed." | 5 |
+| [16 CFR 255.2: Consumer endorsements](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255/section-255.2) (FTC Endorsement Guides) | Yes | Yes. An advertiser must back up claims made through consumer endorsements "in the same manner the advertiser would be required to do if it had made the representation directly." | 11 |
+| [16 CFR 255.5: Disclosure of material connections](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255/section-255.5) (FTC Endorsement Guides) | Yes | Yes. Connections such as payment or free or discounted products "must be disclosed clearly and conspicuously". | 12 |
+| [21 CFR 101.36: Nutrition labeling of dietary supplements](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-C/section-101.36) | Yes | Partly. It requires the Supplement Facts panel with amounts on the **label**. It does not say a web listing must show it. | 9, 10 |
+
+## Rules still not fully verified
+
+No rule is fully **UNVERIFIED**: every rule has at least one official source. Rules 5, 11 and 12 now have their own sources (see above).
+
+These rules were only **partly** supported when checked. Nick decided each one on December 12, 2026:
+
+| Rule | What's missing | Decision (December 12, 2026) |
+|------|----------------|------------------------------|
+| 3. Brain-chemistry claims | No official page says "raises serotonin" or "boosts dopamine" is a disease claim. The FDA guide only gets close (antidepressants, severe depression). | **Review**, not Hold (architecture rule 4: unclear means Review). Move to Hold only if an official FDA source is found, for example a warning letter. |
+| 4. Missing FDA disclaimer | The disclaimer is required on the label and labeling. The FTC says it isn't required in other advertising. Whether a store product page counts as "labeling" is not settled by these sources. | **Review** for all pasted text in M1. The finding says "Required on the product label. This text doesn't include it." A "This is label text" option that raises it to Hold may come later. |
+| 9. No dose shown | 21 CFR 101.36 requires Supplement Facts on the label, not on a web page. | Keep **Review** and word the finding as "the page doesn't show", not "the seller broke a rule". |
+| 10. Dose mismatch | Same as rule 9. A mismatch is likely misleading, but no source names this exact case. | Keep **Review** (manual check). |
+
+## Gaps to look at later
+
+- **FDA warning letters about serotonin or dopamine claims.** Not searched yet. One that calls such a claim a disease claim would be an official source for moving rule 3 to Hold.
+- **"FDA-approved facility" for supplement makers.** The cosmetics page covers cosmetic facilities. No FDA page was found yet that says the same for supplement or food facility registration. The FTC guidance (III.E.4) covers misstating FDA approval in general.
+- **The FTC rule on consumer reviews and testimonials (16 CFR Part 465)** loads and covers buying reviews and insider reviews. Only its section titles were checked, so it is not cited yet. It may help rule 12 later.
