@@ -73,19 +73,46 @@ This is a check that each page says what the rule claims. It is not a legal revi
 | [NIH ODS: Vitamin B12: Fact Sheet for Consumers](https://ods.od.nih.gov/factsheets/VitaminB12-Consumer/) (NIH, last updated December 15, 2023; checked 2026-12-15) | Yes | Yes. It supports the card: a nutrient the body uses to make DNA, usually sold in supplements in a form called cyanocobalamin. | Vitamin B12 card |
 | [NIH ODS: Biotin: Fact Sheet for Consumers](https://ods.od.nih.gov/factsheets/Biotin-Consumer/) (NIH, last updated January 15, 2021; checked 2026-12-15) | Yes | Yes. It supports the card: a B vitamin found in many foods and sold alone, in B-complex products and in some multivitamins. | Biotin card |
 | [NIH ODS: Folate: Fact Sheet for Consumers](https://ods.od.nih.gov/factsheets/Folate-Consumer/) (NIH, last updated November 1, 2022; checked 2026-12-15) | Yes | Yes. It supports the card: a B vitamin found naturally in many foods, usually sold in supplements in a form called folic acid. | Folate card |
+| [NCCIH: Kava](https://www.nccih.nih.gov/health/kava) (NIH, last updated April 2025; checked 2026-12-15) | Yes | Yes. It says kava is native to the South Pacific, is in the pepper family, and has been used in drinks for thousands of years; *Piper methysticum*. | Kava card |
 
 The NIH Office of Dietary Supplements (ODS) site refuses command-line requests (403), so those ten pages were opened and read in a browser on 2026-12-15.
 
-**Decision for Nick: should cards carry safety notes?** Cards only say what an ingredient is, with a link to the NIH page. Some of those pages have serious warnings that the card itself doesn't mention:
+## Safety notes on ingredient cards (checked 2026-12-15)
 
-- **Kava** (left out until this is decided): rare cases of liver injury, some fatal.
-- **Black cohosh** (has a card): cases of liver damage, some very serious, in people taking products labeled as black cohosh.
-- **Licorice root** (has a card): can cause irregular heartbeat and cardiac arrest, especially in large amounts or over a long time.
-- **Hawthorn** (has a card): mentions an FDA warning that certain products may cause severe harm or be fatal.
+Nick decided on 2026-12-15 that cards should carry safety notes. The safety section of all 42 NIH pages was read. A card gets a note when its page reports serious harm: organ damage, poisoning, severe reactions, birth defects or death. The source is the same page the card links to.
 
-This list covers only the 16 NCCIH pages fetched on 2026-12-15, searched for words like "liver", "fatal" and "serious". The first 16 cards and the vitamin and mineral pages haven't been checked this way.
+| Card | Note on the card |
+| --- | --- |
+| Ashwagandha | Rare cases of liver injury have been linked to ashwagandha supplements. |
+| Melatonin | Poison control calls and hospital stays after children and teens took melatonin rose from 2012 to 2021. Most calls were about children 5 and younger who took it by accident. |
+| Valerian | Liver injury has been reported in very rare cases, most often when valerian was combined with other herbs. |
+| Chamomile | Uncommon side effects include severe allergic reactions. They're more likely in people allergic to related plants such as ragweed. |
+| Asian ginseng | Uncommon side effects that have been reported include severe rash, liver damage and severe allergic reactions. |
+| Turmeric | Liver damage has been reported in some people who took turmeric or curcumin products made to be absorbed more easily. |
+| Green tea | Uncommon cases of liver injury have been reported, mainly with green tea extracts in tablets or capsules. |
+| Probiotics | Severe or fatal infections have been reported in premature infants given probiotics, and FDA has warned health care providers about this risk. |
+| Elderberry | Raw or unripe elderberries, and the leaves and stem, contain substances that produce cyanide, a poison. Cooking removes it. |
+| Echinacea | Some people have allergic reactions to echinacea, which may be severe. |
+| St. John’s wort | It can weaken the effects of many medicines, including birth control pills. Large doses by mouth, or use on the skin, might cause severe skin reactions after sun exposure. |
+| Black cohosh | Rare cases of liver damage, some very serious, have been reported in people taking products labeled black cohosh. It's uncertain whether black cohosh was the cause. |
+| Fenugreek | It can cause serious allergic reactions in some people. Larger amounts than in food are not safe during pregnancy and are linked to birth defects. |
+| Peppermint | Peppermint oil should not go on the face of infants or young children. Breathing in its menthol may cause serious side effects. |
+| Aloe vera | Taking aloe leaf extracts by mouth has been related to cases of acute hepatitis (liver inflammation). |
+| Hawthorn | FDA warned in 2024 that some products labeled “tejocote root”, a type of hawthorn, contain a toxic plant and may cause severe harm or death. |
+| Licorice root | It contains glycyrrhizin, which can cause an irregular heartbeat and cardiac arrest, especially in large amounts or over a long time. |
+| Magnesium | Extremely high intakes can lead to an irregular heartbeat and cardiac arrest. |
+| Calcium | Some research suggests that high calcium intakes might increase the risk of heart disease and prostate cancer. |
+| Iron | Accidental overdose of products with iron is a leading cause of fatal poisoning in children under 6. Extremely high doses can cause organ failure and death. |
+| Selenium | Very high amounts can cause severe stomach and nervous system problems, kidney or heart failure and, in rare cases, death. |
+| Vitamin D | Extremely high levels, almost always from supplements, can cause kidney failure, an irregular heartbeat and even death. |
+| Folate | Large amounts from supplements might hide a vitamin B12 deficiency, which can lead to permanent nerve damage. |
+| Kava | Kava products have been linked to rare cases of liver injury, some of them serious or fatal. |
 
-The cards describe what each ingredient is. They never say whether it works, how much to take, or how it mixes with medicines, even where the NIH page covers those things. That's what the research link is for.
+Pages that mention milder or narrower concerns, with no note on the card: cinnamon (high coumarin in some cassia products, for people with liver disease), garlic (bleeding), ginkgo (toxic seeds, bleeding), flaxseed (raw or unripe seeds), passionflower (pregnancy), milk thistle (contaminated products), vitamin C (an iron storage condition), zinc (long-term high intake) and biotin (false lab results).
+
+Every card also says it is not a full safety list, because the notes leave out medicine interactions. **St. John's wort is the one exception.** Its page says it can weaken the effects of many medicines, including birth control pills, and Nick decided on 2026-12-15 that the card should say so. It is a fixed sentence. The tool still never asks about or checks anyone's medicines.
+
+The cards describe what each ingredient is. Some add a short NIH safety note. They never say whether it works or how much to take, and only the St. John's wort card mentions medicines, even where the NIH page covers those things. That's what the research link is for.
 
 ## Rules still not fully verified
 

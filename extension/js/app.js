@@ -126,6 +126,11 @@ function ingredientButton(piece) {
     ingredient.otherNames.length
       ? el('span', { className: 'ingredient-card__line' }, `Other names: ${ingredient.otherNames.join(', ')}`)
       : null,
+    ingredient.safetyNote
+      ? el('span', { className: 'ingredient-card__line ingredient-card__safety' },
+        el('strong', {}, 'NIH safety note: '), ingredient.safetyNote)
+      : null,
+    el('span', { className: 'ingredient-card__line ingredient-card__small' }, rulebook.ingredientCardNote),
     el('span', { className: 'ingredient-card__links' },
       ...ingredient.research.map(s =>
         el('a', { href: s.url, rel: 'noopener', target: '_blank' },

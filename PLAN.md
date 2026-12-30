@@ -145,3 +145,13 @@ Nick said to keep building.
 - **Open decision: safety notes on cards.** Kava is left out until Nick decides. Black cohosh, licorice root and hawthorn have cards, and their NIH pages carry serious warnings too. See `docs/VERIFY.md`.
 - **Rule 10 reads mineral and vitamin labels better:** a form note like "(as calcium ascorbate)" no longer counts as an amount of calcium, and "25 mcg (1,000 IU)" is read as one amount in two units.
 - **Iron skips everyday phrases** like "pump iron" and "iron-clad", listed as `ignorePhrases` in the rules file.
+
+### December 15, 2026 (safety notes on ingredient cards)
+
+Nick decided: **yes, add safety warnings to the cards.** This replaces the earlier decision that cards carry no safety information. Dose and medication-interaction advice stay out, with one exception below.
+
+- **24 cards** have a one or two sentence "NIH safety note", taken from the NIH page the card links to. The test for adding one: the page reports serious harm (organ damage, poisoning, severe reactions, birth defects or death).
+- **Every card** says it is not a full safety list, so a card with no note doesn't read as a promise of safety.
+- **Kava** now has a card, for 42 in total.
+- **One exception for medicines:** the St. John's wort card says it can weaken the effects of many medicines, including birth control pills. Nick approved this exception. It is one fixed sentence on one card. The tool still does no medication-interaction checks, and a test keeps medicine wording off every other card.
+- Safety notes never change the verdict. The verdict is still about wording only.

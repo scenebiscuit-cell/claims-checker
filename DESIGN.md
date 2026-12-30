@@ -55,6 +55,7 @@ Two columns that stack into one on phones.
 ## Ingredient cards (M2)
 
 - Recognized ingredients get a **dotted underline**.
+- Cards with a safety note show it under a thin black line, starting with **NIH safety note:** in bold. No color, because yellow is for verdicts.
 - Activating one opens a small bordered card: name, one-sentence description, other names, link.
 - The card must open on **tap and keyboard focus**, not only on hover.
 
