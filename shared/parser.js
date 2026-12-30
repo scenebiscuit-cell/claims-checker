@@ -1,0 +1,78 @@
+// The parser: READS pasted text and turns it into fields.
+// It never decides a verdict. That is the rules engine's job (engine.js).
+// The words it looks for (the "lexicon") come from shared/rules.json.
+
+// A sentence ends at . ! or ? (plus any closing marks like * or ”) followed by a
+// space or the end of the text, or at a line break.
+const SENTENCE_END = /[.!?]+[*"'”’)\]]*(?=\s|$)|\r?\n/g;
+
+function findAll(text, patterns) {
+  const found = [];
+  for (const source of patterns) {
+    const re = new RegExp(source, 'giu');
+    for (const m of text.matchAll(re)) {
+      found.push({ start: m.index, end: m.index + m[0].length, text: m[0] });
+    }
+  }
+  return found.sort((a, b) => a.start - b.start);
+}
+
+function splitSegments(text) {
+  const pieces = [];
+  let from = 0;
+  for (const m of text.matchAll(SENTENCE_END)) {
+    const isLineBreak = m[0].endsWith('\n');
+    pieces.push([from, isLineBreak ? m.index : m.index + m[0].length]);
+    from = m.index + m[0].length;
+  }
+  pieces.push([from, text.length]);
+
+  const segments = [];
+  for (let [start, end] of pieces) {
+    while (start < end && /\s/.test(text[start])) start++;
+    while (end > start && /\s/.test(text[end - 1])) end--;
+    const piece = text.slice(start, end);
+    if (/[\p{L}\p{N}]/u.test(piece)) segments.push({ start, end, text: piece });
+  }
+  return segments;
+}
+
+function overlaps(a, b) {
+  return a.start < b.end && b.start < a.end;
+}
+
+function escapeRegExp(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function findDoses(text, units) {
+  const unitGroup = [...units].sort((a, b) => b.length - a.length).map(escapeRegExp).join('|');
+  const re = new RegExp(`(?<![\\p{L}\\p{N}.,])(?:\\d{1,3}(?:,\\d{3})+|\\d+(?:\\.\\d+)?)\\s?(?:${unitGroup})(?![\\p{L}\\p{N}])`, 'giu');
+  return [...text.matchAll(re)].map(m => ({ start: m.index, end: m.index + m[0].length, text: m[0] }));
+}
+
+export function parse(text, lexicon) {
+  const segments = splitSegments(text);
+
+  const disclaimerMatches = findAll(text, lexicon.disclaimerPatterns);
+  const relatedMatches = findAll(text, lexicon.disclaimerRelatedPatterns);
+  const disclaimerRanges = [...disclaimerMatches, ...relatedMatches];
+
+  for (const segment of segments) {
+    segment.kind = disclaimerRanges.some(r => overlaps(r, segment)) ? 'disclaimer' : 'claim';
+  }
+
+  const panel = findAll(text, lexicon.factsPanelPatterns)[0];
+
+  return {
+    segments,
+    disclaimer: disclaimerMatches.length
+      ? { present: true, start: disclaimerMatches[0].start, end: disclaimerMatches[0].end }
+      : { present: false, start: null, end: null },
+    factsPanel: panel
+      ? { present: true, start: panel.start, end: panel.end }
+      : { present: false, start: null, end: null },
+    doses: findDoses(text, lexicon.doseUnits),
+    citations: findAll(text, lexicon.citationPatterns),
+  };
+}

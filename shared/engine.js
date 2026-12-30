@@ -1,0 +1,140 @@
+// The rules engine: JUDGES the fields the parser produced, using the rulebook.
+// It never reads the raw pasted text, only parser fields (segments, disclaimer,
+// doses, and so on). Every keyword, verdict and source comes from rules.json.
+
+const SEVERITY = { hold: 2, review: 1 };
+
+function escapeRegExp(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+// "Alzheimer's" should also match "Alzheimer’s" (curly apostrophe), and
+// "high blood pressure" should match across any spacing.
+function termToRegExpSource(term) {
+  return escapeRegExp(term).replace(/'/g, "['’]").replace(/ /g, '\\s+');
+}
+
+function termsRegExp(terms) {
+  const sorted = [...terms].sort((a, b) => b.length - a.length).map(termToRegExpSource);
+  return new RegExp(`(?<![\\p{L}\\p{N}'’-])(?:${sorted.join('|')})(?![\\p{L}\\p{N}-])`, 'giu');
+}
+
+function matchesInSegment(segment, regexes) {
+  const found = [];
+  for (const re of regexes) {
+    re.lastIndex = 0;
+    for (const m of segment.text.matchAll(re)) {
+      found.push({ start: segment.start + m.index, end: segment.start + m.index + m[0].length, phrase: m[0] });
+    }
+  }
+  return found;
+}
+
+function isInsideIgnoredPhrase(match, segment, ignoreWithin) {
+  if (!ignoreWithin || !ignoreWithin.length) return false;
+  const re = termsRegExp(ignoreWithin);
+  for (const m of segment.text.matchAll(re)) {
+    const start = segment.start + m.index;
+    const end = start + m[0].length;
+    if (match.start >= start && match.end <= end) return true;
+  }
+  return false;
+}
+
+function fieldPresent(parsed, field) {
+  const value = parsed[field];
+  if (Array.isArray(value)) return value.length > 0;
+  return Boolean(value && value.present);
+}
+
+function resolveSources(ids, rulebook) {
+  return ids.map(id => ({ id, ...rulebook.sources[id] }));
+}
+
+function makeFinding(rule, matcher, rulebook, match) {
+  const phrase = match ? match.phrase : null;
+  return {
+    ruleId: rule.id,
+    ruleNumber: rule.number,
+    ruleName: rule.name,
+    ruleStatus: rule.status,
+    matcherId: matcher.id,
+    verdict: matcher.verdict,
+    title: phrase === null ? matcher.title : matcher.title.replace('{phrase}', phrase),
+    explanation: matcher.explanation,
+    phrase,
+    start: match ? match.start : null,
+    end: match ? match.end : null,
+    sources: resolveSources(rule.sources, rulebook),
+  };
+}
+
+function runRule(rule, parsed, rulebook) {
+  const claims = parsed.segments.filter(s => s.kind === 'claim');
+  const findings = [];
+  // Which matchers hit in which segment, so a later matcher can step aside.
+  const hitsBySegment = new Map(claims.map(s => [s, new Set()]));
+
+  for (const matcher of rule.matchers) {
+    if (matcher.type === 'missing') {
+      const allMissing = matcher.fields.every(f => !fieldPresent(parsed, f));
+      const needsTerms = matcher.onlyIfAnyTerms && matcher.onlyIfAnyTerms.length;
+      const termsFound = !needsTerms ||
+        claims.some(s => matchesInSegment(s, [termsRegExp(matcher.onlyIfAnyTerms)]).length > 0);
+      if (allMissing && termsFound) findings.push(makeFinding(rule, matcher, rulebook, null));
+      continue;
+    }
+
+    if (matcher.unlessFieldPresent && fieldPresent(parsed, matcher.unlessFieldPresent)) continue;
+
+    const regexes = matcher.type === 'terms'
+      ? [termsRegExp(matcher.terms)]
+      : matcher.patterns.map(p => new RegExp(p, 'giu'));
+
+    for (const segment of claims) {
+      const skipFor = matcher.skipIfSegmentMatches || [];
+      if (skipFor.some(id => hitsBySegment.get(segment).has(id))) continue;
+      for (const match of matchesInSegment(segment, regexes)) {
+        if (isInsideIgnoredPhrase(match, segment, matcher.ignoreWithin)) continue;
+        hitsBySegment.get(segment).add(matcher.id);
+        findings.push(makeFinding(rule, matcher, rulebook, match));
+      }
+    }
+  }
+  return findings;
+}
+
+// When two findings cover the same words, keep one: the more serious verdict,
+// then the longer phrase, then the lower rule number.
+function removeOverlaps(findings) {
+  const placed = findings.filter(f => f.start !== null);
+  const unplaced = findings.filter(f => f.start === null);
+  placed.sort((a, b) =>
+    SEVERITY[b.verdict] - SEVERITY[a.verdict] ||
+    (b.end - b.start) - (a.end - a.start) ||
+    a.ruleNumber - b.ruleNumber);
+  const kept = [];
+  for (const f of placed) {
+    if (!kept.some(k => f.start < k.end && k.start < f.end)) kept.push(f);
+  }
+  kept.sort((a, b) => a.start - b.start || a.ruleNumber - b.ruleNumber);
+  unplaced.sort((a, b) => a.ruleNumber - b.ruleNumber);
+  return [...kept, ...unplaced];
+}
+
+export function evaluate(parsed, rulebook) {
+  const automated = rulebook.rules.filter(r => r.check === 'automated');
+  const findings = removeOverlaps(automated.flatMap(rule => runRule(rule, parsed, rulebook)));
+
+  const counts = {
+    hold: findings.filter(f => f.verdict === 'hold').length,
+    review: findings.filter(f => f.verdict === 'review').length,
+  };
+  const verdict = counts.hold ? 'hold' : counts.review ? 'review' : 'clear';
+
+  const manualChecks = rulebook.rules
+    .filter(r => r.check === 'manual')
+    .map(r => ({ number: r.number, name: r.name, prompt: r.manualPrompt, sources: resolveSources(r.sources, rulebook) }));
+
+  return { verdict, counts, findings, manualChecks };
+}

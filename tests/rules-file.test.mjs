@@ -1,0 +1,66 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { loadRulebook } from './helpers.mjs';
+
+const rulebook = loadRulebook();
+
+test('the rulebook has the 12 starter rules, numbered 1 to 12', () => {
+  assert.deepEqual(rulebook.rules.map(r => r.number), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+});
+
+test('rules 1 to 6 and 9 are automated; 7, 8, 10, 11 and 12 are manual', () => {
+  const automated = rulebook.rules.filter(r => r.check === 'automated').map(r => r.number);
+  assert.deepEqual(automated, [1, 2, 3, 4, 5, 6, 9]);
+});
+
+test('every rule cites at least one source that exists in the sources list', () => {
+  for (const rule of rulebook.rules) {
+    assert.ok(rule.sources.length > 0, `rule ${rule.number} has no source`);
+    for (const id of rule.sources) assert.ok(rulebook.sources[id], `rule ${rule.number}: unknown source ${id}`);
+  }
+});
+
+test('every source is an official FDA, FTC or eCFR page with a verified date', () => {
+  for (const [id, s] of Object.entries(rulebook.sources)) {
+    assert.match(s.url, /^https:\/\/www\.(fda|ftc|ecfr)\.gov\//, id);
+    assert.match(s.verified, /^\d{4}-\d{2}-\d{2}$/, id);
+  }
+});
+
+test('every rule has a status of verified, partial or UNVERIFIED', () => {
+  for (const rule of rulebook.rules) assert.ok(['verified', 'partial', 'UNVERIFIED'].includes(rule.status), `rule ${rule.number}`);
+});
+
+test('rules 3 and 4 return Review (decision of December 12, 2026)', () => {
+  for (const n of [3, 4]) {
+    const rule = rulebook.rules.find(r => r.number === n);
+    assert.ok(rule.matchers.every(m => m.verdict === 'review'), `rule ${n}`);
+  }
+});
+
+test('a rule that is not fully verified never returns Hold (unclear means Review)', () => {
+  for (const rule of rulebook.rules.filter(r => r.status !== 'verified' && r.matchers)) {
+    assert.ok(rule.matchers.every(m => m.verdict === 'review'), `rule ${rule.number}`);
+  }
+});
+
+test('every automated matcher has a title, an explanation and a verdict', () => {
+  for (const rule of rulebook.rules.filter(r => r.check === 'automated')) {
+    for (const m of rule.matchers) {
+      assert.ok(m.title && m.explanation, `${rule.number}/${m.id}`);
+      assert.ok(['hold', 'review'].includes(m.verdict), `${rule.number}/${m.id}`);
+    }
+  }
+});
+
+test('every pattern in the rulebook is a valid regular expression', () => {
+  const all = [
+    ...Object.values(rulebook.parser).filter(Array.isArray).flat(),
+    ...rulebook.rules.flatMap(r => (r.matchers || []).flatMap(m => m.patterns || [])),
+  ];
+  for (const p of all) assert.doesNotThrow(() => new RegExp(p, 'giu'), p);
+});
+
+test('no rule text uses the word "regulator"', () => {
+  assert.doesNotMatch(JSON.stringify(rulebook), /\bregulators?\b/i);
+});
