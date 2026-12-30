@@ -14,7 +14,7 @@ Status: M1 to M5 built and awaiting review. See [PLAN.md](PLAN.md).
 2. Paste it into the box and choose **Check wording**.
 3. Flagged phrases are marked in your text. The **Claims Facts** panel shows the verdict and one block per finding, each with a link to the official FDA or FTC source.
 4. Use the **Compare elsewhere** links to look the product up in NIH and FDA databases.
-5. Recognized ingredients (16 so far, such as ashwagandha, melatonin and turmeric) have a dotted underline. Tap, click or tab to one to see a short card with a link to NIH research.
+5. Recognized ingredients (41 so far, such as ashwagandha, melatonin and magnesium) have a dotted underline. Tap, click or tab to one to see a short card with a link to NIH research.
 
 Your text stays in your browser. It isn't sent anywhere.
 
