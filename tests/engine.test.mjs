@@ -196,3 +196,21 @@ test('a finding in a sentence with no ingredient has no research links', () => {
   const r = checkWithIngredients('Clinically proven. Made with ashwagandha. 600 mg.');
   assert.deepEqual(r.findings.find(x => x.ruleNumber === 6).research, []);
 });
+
+// Rule 3 and FDA's 2021 warning letters. FDA cited "increases serotonin levels,
+// which plays a significant role in treating depression" as a drug claim. The
+// tool should Hold on the disease word and still mark the serotonin claim.
+test('rule 3: FDA’s warning-letter example gets a Hold for "depression" and a Review for the serotonin claim', () => {
+  const r = check('5-HTP increases serotonin levels, which plays a significant role in treating depression.');
+  assert.equal(r.verdict, 'hold');
+  assert.deepEqual(phrases(r, 1), ['depression']);
+  assert.equal(phrases(r, 3).length, 1);
+  assert.match(phrases(r, 3)[0], /increases serotonin/i);
+});
+
+test('rule 3 cites the FDA warning letters that named serotonin claims', () => {
+  const r = check('Boosts serotonin naturally.');
+  const urls = r.findings.find(f => f.ruleNumber === 3).sources.map(s => s.url);
+  assert.ok(urls.some(u => u.includes('/warning-letters/mountain-peak-nutritionals-612219-02182021')));
+  assert.ok(urls.some(u => u.includes('/warning-letters/fdc-nutrition-inc-612264-02182021')));
+});

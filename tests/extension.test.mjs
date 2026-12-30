@@ -87,3 +87,21 @@ test('pending.js returns nothing (and no error) outside the extension', async ()
   await import(`../extension/pending.js?second`);
   assert.equal(await globalThis.claimsFactsPendingText(), '');
 });
+
+// Icons: Chrome shows these in the toolbar, the menu and the extensions page.
+const pngSize = path => {
+  const bytes = readFileSync(new URL(path, root));
+  assert.equal(bytes.toString('latin1', 1, 4), 'PNG', `${path} is not a PNG file`);
+  return [bytes.readUInt32BE(16), bytes.readUInt32BE(20)];
+};
+
+test('the extension has 16, 32, 48 and 128 pixel icons, each the size it claims', () => {
+  const manifest = JSON.parse(read('extension/manifest.json'));
+  assert.deepEqual(Object.keys(manifest.icons).sort((a, b) => a - b), ['16', '32', '48', '128']);
+  for (const [size, path] of Object.entries(manifest.icons)) {
+    assert.deepEqual(pngSize(`extension/${path}`), [Number(size), Number(size)], path);
+  }
+  for (const [size, path] of Object.entries(manifest.action.default_icon)) {
+    assert.equal(path, manifest.icons[size], `toolbar icon ${size} should match the main icon`);
+  }
+});

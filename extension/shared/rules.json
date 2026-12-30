@@ -72,6 +72,20 @@
       "url": "https://www.fda.gov/food/information-consumers-using-dietary-supplements/questions-and-answers-dietary-supplements",
       "verified": "2026-12-12"
     },
+    "fda-wl-mountain-peak": {
+      "label": "FDA example",
+      "title": "Warning letter to Mountain Peak Nutritionals (February 18, 2021): cites \"increases serotonin levels\" tied to treating depression",
+      "publisher": "FDA",
+      "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/mountain-peak-nutritionals-612219-02182021",
+      "verified": "2026-12-14"
+    },
+    "fda-wl-fdc": {
+      "label": "FDA example",
+      "title": "Warning letter to FDC Nutrition (February 18, 2021): cites \"Reduce Anxiety by Affecting Serotonin\"",
+      "publisher": "FDA",
+      "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/fdc-nutrition-inc-612264-02182021",
+      "verified": "2026-12-14"
+    },
     "fda-cos": {
       "title": "Registration & Listing of Cosmetic Product Facilities and Products",
       "publisher": "FDA",
@@ -417,14 +431,14 @@
       "name": "Brain-chemistry claims",
       "check": "automated",
       "status": "partial",
-      "sources": ["fda-seg", "cfr-101-93"],
+      "sources": ["fda-seg", "cfr-101-93", "fda-wl-mountain-peak", "fda-wl-fdc"],
       "matchers": [
         {
           "id": "raises-neurotransmitters",
           "type": "patterns",
           "verdict": "review",
           "title": "Brain-chemistry claim: “{phrase}”",
-          "explanation": "Claims about raising serotonin or dopamine can suggest treating depression or another mood disorder. No FDA rule names these words directly, so this needs a closer look.",
+          "explanation": "Claims about raising serotonin or dopamine can suggest treating depression or another mood disorder. FDA has cited serotonin claims in warning letters when they were tied to depression or anxiety. No FDA rule names these words on their own, so this needs a closer look.",
           "patterns": [
             "\\b(?:raise|raises|raising|boost|boosts|boosting|increase|increases|increasing|elevate|elevates|elevating|enhance|enhances|enhancing)(?:\\s+(?:your|the|brain|brain's|brain’s|natural|levels\\s+of))*\\s+(?:serotonin|dopamine)\\b",
             "\\b(?:serotonin|dopamine)[- ](?:boost|boosts|boosting|booster|boosters)\\b"

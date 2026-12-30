@@ -4,6 +4,8 @@ A free website that checks the marketing wording on supplement and wellness prod
 
 **Not legal or medical advice.**
 
+![The checker with the fictional example product: flagged phrases are marked in the text, and the Claims Facts panel shows a Hold verdict.](docs/screenshot.png)
+
 Status: M1 to M5 built and awaiting review. See [PLAN.md](PLAN.md).
 
 ## Use it
@@ -45,6 +47,13 @@ To try it before it's in the Chrome Web Store:
 1. Open `chrome://extensions` (or `edge://extensions` in Edge).
 2. Turn on **Developer mode** (top right). This lets the browser load an extension from a folder on your computer.
 3. Choose **Load unpacked** and pick the `C:\Projects\claims-checker\extension` folder.
+
+The extension's icons are drawn by a script from the same design as the site icon. To redraw them:
+
+```powershell
+cd C:\Projects\claims-checker
+powershell -ExecutionPolicy Bypass -File .\tools\make-icons.ps1
+```
 
 If you change anything in `shared/`, `js/app.js` or `css/style.css`, copy the changes into the extension, then reload it on the extensions page:
 
