@@ -214,3 +214,97 @@ test('rule 3 cites the FDA warning letters that named serotonin claims', () => {
   assert.ok(urls.some(u => u.includes('/warning-letters/mountain-peak-nutritionals-612219-02182021')));
   assert.ok(urls.some(u => u.includes('/warning-letters/fdc-nutrition-inc-612264-02182021')));
 });
+
+// Rule 12 (partly automated): the page offers a reward for reviews.
+test('rule 12: a reward offered for reviews is a Review', () => {
+  for (const text of [
+    'Leave a 5-star review and get a free bottle!',
+    'Get 20% off your next order when you leave a review.',
+    'A $10 gift card for every review.',
+    'Write us an honest review to earn 500 reward points.',
+  ]) {
+    const found = phrases(check(text), 12);
+    assert.equal(found.length, 1, text);
+    assert.equal(check(text).findings.find(f => f.ruleNumber === 12).verdict, 'review');
+  }
+});
+
+test('rule 12: a reviewer saying they got the product free is a disclosure, not a finding', () => {
+  for (const text of [
+    'I received a free sample in exchange for my honest review.',
+    'I got a free bottle for my review and I love it.',
+    'Free shipping on orders over $50. Read our reviews below.',
+  ]) assert.deepEqual(phrases(check(text), 12), [], text);
+});
+
+test('rule 12 is still listed under "Also check by hand"', () => {
+  assert.ok(check('Leave a review and get a free bottle.').manualChecks.some(m => m.number === 12));
+});
+
+// Rule 7 (partly automated): when the disclaimer starts with a symbol, each
+// benefit claim should carry that symbol too.
+const DISCLAIMER = '*These statements have not been evaluated by the Food and Drug Administration.';
+
+test('rule 7: a benefit claim without the disclaimer’s symbol is a Review', () => {
+  const r = check(`Supports restful sleep.* Helps you unwind at night. 3 mg. ${DISCLAIMER}`);
+  assert.deepEqual(phrases(r, 7), ['Helps']);
+  assert.equal(r.findings.find(f => f.ruleNumber === 7).verdict, 'review');
+});
+
+test('rule 7: claims that carry the symbol are fine', () => {
+  assert.deepEqual(phrases(check(`Supports restful sleep.* Helps you unwind.* 3 mg. ${DISCLAIMER}`), 7), []);
+});
+
+test('rule 7: no finding when the disclaimer has no symbol, or there is no disclaimer', () => {
+  assert.deepEqual(phrases(check('Helps you unwind. 3 mg. These statements have not been evaluated by the FDA.'), 7), []);
+  assert.deepEqual(phrases(check('Helps you unwind. 3 mg.'), 7), []);
+});
+
+test('rule 7: the "Clear" fixture stays Clear', () => {
+  const r = check(loadFixture('quietoak-sleep.txt'));
+  assert.equal(r.verdict, 'clear');
+});
+
+test('rule 7 uses the same benefit words as rule 4, from one list in the rules file', () => {
+  const byNumber = n => rulebook.rules.find(r => r.number === n);
+  assert.equal(byNumber(4).matchers[0].onlyIfAnyTerms, 'benefitWords');
+  assert.equal(byNumber(7).matchers[0].terms, 'benefitWords');
+  assert.ok(rulebook.termLists.benefitWords.includes('supports'));
+});
+
+// Rule 10 (partly automated): an amount in the description that doesn't match
+// the Supplement Facts panel, for an ingredient the tool recognizes.
+const panel = (copy, panelLine) => `${copy}\nSupplement Facts\nServing Size 2 capsules\n${panelLine}\nOther ingredients: rice flour.`;
+
+test('rule 10: a description amount that differs from the panel is a Review', () => {
+  const r = checkWithIngredients(panel('Each serving has 600 mg of ashwagandha.', 'Ashwagandha root extract 500 mg'));
+  assert.deepEqual(phrases(r, 10), ['600 mg']);
+  assert.equal(r.findings.find(f => f.ruleNumber === 10).verdict, 'review');
+});
+
+test('rule 10: matching amounts are fine, even written in different units', () => {
+  assert.deepEqual(phrases(checkWithIngredients(panel('600 mg of ashwagandha.', 'Ashwagandha 600 mg')), 10), []);
+  assert.deepEqual(phrases(checkWithIngredients(panel('A full 1 g of turmeric.', 'Turmeric root 1,000 mg')), 10), []);
+});
+
+test('rule 10: no finding without a panel, or when the panel doesn’t list that ingredient', () => {
+  assert.deepEqual(phrases(checkWithIngredients('Each serving has 600 mg of ashwagandha.'), 10), []);
+  assert.deepEqual(phrases(checkWithIngredients(panel('Each serving has 600 mg of ashwagandha.', 'Melatonin 3 mg')), 10), []);
+});
+
+test('rule 10: IU and milligrams are never compared with each other', () => {
+  assert.deepEqual(phrases(checkWithIngredients(panel('1,000 IU of fish oil.', 'Fish oil 1,000 mg')), 10), []);
+});
+
+test('rule 10: the "Clear" fixture stays Clear with ingredients turned on', () => {
+  assert.equal(checkWithIngredients(loadFixture('quietoak-sleep.txt')).verdict, 'clear');
+});
+
+test('rule 7: a product name or heading (no end punctuation) is not read as a claim', () => {
+  const r = check(`Driftwell Calm Caps\nSupports a calm mood.* 3 mg. ${DISCLAIMER}`);
+  assert.deepEqual(phrases(r, 7), []);
+});
+
+test('rule 12: the marked phrase includes what is offered', () => {
+  assert.deepEqual(phrases(check('Leave a 5-star review and get a free bottle!'), 12), ['Leave a 5-star review and get a free bottle']);
+});

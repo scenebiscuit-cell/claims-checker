@@ -14,6 +14,15 @@
     "doseUnits": [
       "milligrams", "micrograms", "grams", "mg", "mcg", "µg", "g", "IU"
     ],
+    "factsPanelEndPatterns": [
+      "\\bOther ingredients\\b",
+      "\\bDirections\\b",
+      "\\bSuggested use\\b",
+      "\\bWarnings?:",
+      "\\b(?:This|These) statements? (?:has|have) not been evaluated"
+    ],
+    "doseUnitMilligrams": { "milligrams": 1, "mg": 1, "grams": 1000, "g": 1000, "micrograms": 0.001, "mcg": 0.001, "µg": 0.001 },
+    "claimSymbols": ["*", "†", "‡", "§"],
     "abbreviations": ["St.", "Dr.", "Mr.", "Mrs.", "Ms.", "vs.", "e.g.", "i.e."],
     "citationPatterns": [
       "\\bPMID:?\\s*\\d+",
@@ -98,6 +107,15 @@
       "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance",
       "verified": "2026-12-12"
     }
+  },
+  "termLists": {
+    "benefitWords": [
+      "support", "supports", "promote", "promotes", "boost", "boosts",
+      "help", "helps", "improve", "improves", "maintain", "maintains",
+      "enhance", "enhances", "reduce", "reduces", "relieve", "relieves",
+      "calm", "calms", "strengthen", "strengthens", "balance", "balances",
+      "protect", "protects", "energize", "energizes", "detox", "detoxes"
+    ]
   },
   "ingredients": [
     {
@@ -459,13 +477,7 @@
           "type": "missing",
           "verdict": "review",
           "fields": ["disclaimer"],
-          "onlyIfAnyTerms": [
-            "support", "supports", "promote", "promotes", "boost", "boosts",
-            "help", "helps", "improve", "improves", "maintain", "maintains",
-            "enhance", "enhances", "reduce", "reduces", "relieve", "relieves",
-            "calm", "calms", "strengthen", "strengthens", "balance", "balances",
-            "protect", "protects", "energize", "energizes", "detox", "detoxes"
-          ],
+          "onlyIfAnyTerms": "benefitWords",
           "title": "No FDA disclaimer found",
           "explanation": "Required on the product label. This text doesn't include it. The notice must appear next to benefit claims on the label, though the FTC says it isn't required in every ad, so check the label itself."
         }
@@ -520,10 +532,20 @@
       "id": "claim-not-tied",
       "number": 7,
       "name": "Claim not tied to disclaimer",
-      "check": "manual",
+      "check": "partly",
       "status": "verified",
       "sources": ["cfr-101-93"],
-      "manualPrompt": "Each benefit claim should sit next to the FDA disclaimer or end with a symbol, like an asterisk, that points to it."
+      "manualPrompt": "Each benefit claim should sit next to the FDA disclaimer or end with a symbol, like an asterisk, that points to it.",
+      "matchers": [
+        {
+          "id": "missing-symbol",
+          "type": "unlinked",
+          "verdict": "review",
+          "terms": "benefitWords",
+          "title": "Claim not linked to the disclaimer: “{phrase}”",
+          "explanation": "The FDA disclaimer here starts with a symbol, but this claim doesn't carry it. On the label, each claim must sit right next to the disclaimer or end with the symbol that points to it. Customer reviews don't need the symbol."
+        }
+      ]
     },
     {
       "id": "unsupported-tag",
@@ -556,10 +578,19 @@
       "id": "dose-mismatch",
       "number": 10,
       "name": "Dose mismatch",
-      "check": "manual",
+      "check": "partly",
       "status": "partial",
       "sources": ["cfr-101-36", "ftc-hpcg"],
-      "manualPrompt": "Compare any amounts in the description with the Supplement Facts panel. They should match."
+      "manualPrompt": "Compare any amounts in the description with the Supplement Facts panel. They should match.",
+      "matchers": [
+        {
+          "id": "amount-differs",
+          "type": "amountMismatch",
+          "verdict": "review",
+          "title": "Amount differs from Supplement Facts: “{phrase}”",
+          "explanation": "The description gives a different amount for this ingredient than the Supplement Facts panel does. One of them may be wrong, or they may count different things, such as one capsule against a full serving. The tool only compares ingredients it recognizes."
+        }
+      ]
     },
     {
       "id": "disease-in-reviews",
@@ -574,10 +605,24 @@
       "id": "review-disclosure",
       "number": 12,
       "name": "Review disclosure",
-      "check": "manual",
+      "check": "partly",
       "status": "verified",
       "sources": ["cfr-255-5"],
-      "manualPrompt": "Reviews from people who got free products, payment or discounts must say so clearly."
+      "manualPrompt": "Reviews from people who got free products, payment or discounts must say so clearly.",
+      "matchers": [
+        {
+          "id": "reward-for-reviews",
+          "type": "patterns",
+          "verdict": "review",
+          "title": "Reward offered for reviews: “{phrase}”",
+          "explanation": "Under the FTC's Endorsement Guides, reviews from people who got something in return must say so clearly. Check that the reviews on this page do.",
+          "patterns": [
+            "\\b(?:get|receive|earn|claim|enjoy|unlock|win)\\s+(?:a\\s+|an\\s+|your\\s+)?(?:free|\\d+\\s?%\\s?off|\\$\\d+|discounts?|gift cards?|coupons?|rewards?|points|bonus|cash ?back|samples?|prizes?|entr(?:y|ies))\\b[^.!?\\n]{0,60}?\\b(?:for|when you|if you|after you|in exchange for)\\b[^.!?\\n]{0,30}?\\breviews?\\b",
+            "\\b(?:leave|write|post|share)\\s+(?:us\\s+)?(?:a\\s+|an\\s+|your\\s+)?(?:honest\\s+|\\d[- ]star\\s+|five[- ]star\\s+)?reviews?\\b[^.!?\\n]{0,40}?\\b(?:and|to)\\s+(?:get|receive|earn|claim|enjoy|unlock|win)\\b[^.!?\\n]{0,40}?(?:free(?:\\s+\\p{L}+)?|\\d+\\s?%\\s?off|\\$\\d+|discounts?|gift cards?|coupons?|rewards?|points|bonus|cash ?back|samples?|prizes?|entr(?:y|ies))(?![\\p{L}\\p{N}])",
+            "(?:free\\s+\\p{L}+|\\$\\d+(?:\\s+gift cards?)?|\\d+\\s?%\\s?off|gift cards?|coupons?|discounts?|reward points|bonus)\\s+(?:\\p{L}+\\s+){0,2}?for\\s+(?:every|each|your|a|an)\\s+(?:honest\\s+|\\d[- ]star\\s+|five[- ]star\\s+)?reviews?\\b"
+          ]
+        }
+      ]
     }
   ]
 }

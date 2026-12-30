@@ -69,6 +69,12 @@ function makeFinding(rule, matcher, rulebook, match) {
   };
 }
 
+// A matcher can name a shared word list (like "benefitWords") instead of
+// listing the words itself, so two rules can't drift apart.
+function resolveTerms(terms, rulebook) {
+  return typeof terms === 'string' ? rulebook.termLists[terms] : terms;
+}
+
 function runRule(rule, parsed, rulebook) {
   const claims = parsed.segments.filter(s => s.kind === 'claim');
   const findings = [];
@@ -78,17 +84,52 @@ function runRule(rule, parsed, rulebook) {
   for (const matcher of rule.matchers) {
     if (matcher.type === 'missing') {
       const allMissing = matcher.fields.every(f => !fieldPresent(parsed, f));
-      const needsTerms = matcher.onlyIfAnyTerms && matcher.onlyIfAnyTerms.length;
+      const onlyIf = resolveTerms(matcher.onlyIfAnyTerms, rulebook);
+      const needsTerms = onlyIf && onlyIf.length;
       const termsFound = !needsTerms ||
-        claims.some(s => matchesInSegment(s, [termsRegExp(matcher.onlyIfAnyTerms)]).length > 0);
+        claims.some(s => matchesInSegment(s, [termsRegExp(onlyIf)]).length > 0);
       if (allMissing && termsFound) findings.push(makeFinding(rule, matcher, rulebook, null));
+      continue;
+    }
+
+    // "unlinked" (rule 7): the disclaimer starts with a symbol, so every claim
+    // sentence with a benefit word should carry that symbol too. One finding
+    // per sentence, on its first benefit word. Lines with no end punctuation,
+    // like a product name or heading, aren't treated as claims.
+    if (matcher.type === 'unlinked') {
+      const symbol = parsed.disclaimer && parsed.disclaimer.symbol;
+      if (!symbol) continue;
+      const words = termsRegExp(resolveTerms(matcher.terms, rulebook));
+      for (const segment of claims) {
+        if (segment.text.includes(symbol)) continue;
+        if (!/[.!?]\P{L}*$/u.test(segment.text)) continue;
+        const [first] = matchesInSegment(segment, [words]);
+        if (first) findings.push(makeFinding(rule, matcher, rulebook, first));
+      }
+      continue;
+    }
+
+    // "amountMismatch" (rule 10): an amount in the description for an
+    // ingredient the panel also lists, where no panel amount matches it.
+    // Amounts are only compared within the same unit (mass with mass, IU with IU).
+    if (matcher.type === 'amountMismatch') {
+      const amounts = parsed.amounts || [];
+      const same = (a, b) => a.unit === 'mass'
+        ? Math.abs(a.milligrams - b.milligrams) < 1e-6
+        : a.value === b.value;
+      for (const amount of amounts.filter(a => !a.inPanel)) {
+        const listed = amounts.filter(p => p.inPanel && p.ingredientId === amount.ingredientId && p.unit === amount.unit);
+        if (listed.length && !listed.some(p => same(amount, p))) {
+          findings.push(makeFinding(rule, matcher, rulebook, { start: amount.start, end: amount.end, phrase: amount.text }));
+        }
+      }
       continue;
     }
 
     if (matcher.unlessFieldPresent && fieldPresent(parsed, matcher.unlessFieldPresent)) continue;
 
     const regexes = matcher.type === 'terms'
-      ? [termsRegExp(matcher.terms)]
+      ? [termsRegExp(resolveTerms(matcher.terms, rulebook))]
       : matcher.patterns.map(p => new RegExp(p, 'giu'));
 
     for (const segment of claims) {
@@ -142,7 +183,7 @@ function attachResearch(findings, parsed, rulebook) {
 }
 
 export function evaluate(parsed, rulebook) {
-  const automated = rulebook.rules.filter(r => r.check === 'automated');
+  const automated = rulebook.rules.filter(r => r.check !== 'manual');
   const findings = attachResearch(
     removeOverlaps(automated.flatMap(rule => runRule(rule, parsed, rulebook))),
     parsed, rulebook);
@@ -154,7 +195,7 @@ export function evaluate(parsed, rulebook) {
   const verdict = counts.hold ? 'hold' : counts.review ? 'review' : 'clear';
 
   const manualChecks = rulebook.rules
-    .filter(r => r.check === 'manual')
+    .filter(r => r.check !== 'automated')
     .map(r => ({ number: r.number, name: r.name, prompt: r.manualPrompt, sources: resolveSources(r.sources, rulebook) }));
 
   return { verdict, counts, findings, manualChecks };

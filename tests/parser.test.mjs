@@ -105,3 +105,52 @@ test('a word that only ends like a title still ends the sentence', () => {
   const parsed = parse('We tested it first. Then we shipped it.', lexicon);
   assert.equal(parsed.segments.length, 2);
 });
+
+// Rule 7 needs to know which symbol (if any) starts the FDA disclaimer.
+test('reads the symbol that starts the FDA disclaimer', () => {
+  const d = t => parse(t, lexicon).disclaimer.symbol;
+  assert.equal(d('Calms. *These statements have not been evaluated by the Food and Drug Administration.'), '*');
+  assert.equal(d('Calms. † This statement has not been evaluated by the FDA.'), '†');
+  assert.equal(d('Calms. **These statements have not been evaluated by the FDA.'), '**');
+  assert.equal(d('Calms. These statements have not been evaluated by the FDA.'), null);
+  assert.equal(d('Calms.'), null);
+});
+
+// Rule 10 needs each recognized ingredient's amount, and whether that amount
+// sits in the description or in the Supplement Facts panel.
+const PANEL_TEXT = [
+  'Each serving has 600 mg of ashwagandha and 3 mg melatonin.',
+  'Supplement Facts',
+  'Serving Size 2 capsules',
+  'Ashwagandha root extract 500 mg',
+  'Melatonin 3 mg',
+  'Other ingredients: rice flour, 2 mg silica.',
+].join('\n');
+
+test('pairs each ingredient with its nearest amount, in the description and in the panel', () => {
+  const amounts = parse(PANEL_TEXT, lexicon, ingredients).amounts
+    .map(a => [a.ingredientId, a.text, a.inPanel, a.milligrams]);
+  assert.deepEqual(amounts, [
+    ['ashwagandha', '600 mg', false, 600],
+    ['melatonin', '3 mg', false, 3],
+    ['ashwagandha', '500 mg', true, 500],
+    ['melatonin', '3 mg', true, 3],
+  ]);
+});
+
+test('the panel ends at "Other ingredients", so amounts after it are not panel amounts', () => {
+  const parsed = parse(PANEL_TEXT, lexicon, ingredients);
+  assert.ok(parsed.factsPanel.areaEnd < PANEL_TEXT.indexOf('2 mg silica'));
+});
+
+test('converts grams and micrograms to milligrams; IU stays separate', () => {
+  const amt = t => parse(t, lexicon, ingredients).amounts.map(a => [a.text, a.milligrams, a.unit]);
+  assert.deepEqual(amt('Turmeric 1.5 g.'), [['1.5 g', 1500, 'mass']]);
+  assert.deepEqual(amt('Melatonin 300 mcg.'), [['300 mcg', 0.3, 'mass']]);
+  assert.deepEqual(amt('Fish oil 1,000 mg.'), [['1,000 mg', 1000, 'mass']]);
+  assert.deepEqual(amt('Fish oil 400 IU.'), [['400 IU', null, 'IU']]);
+});
+
+test('an ingredient with no amount in its sentence has no amount', () => {
+  assert.deepEqual(parse('Made with ashwagandha. 600 mg per serving.', lexicon, ingredients).amounts, []);
+});

@@ -75,6 +75,51 @@ function findIngredients(text, ingredients) {
   return found.sort((a, b) => a.start - b.start);
 }
 
+// Turns "1,000 mg" into { milligrams: 1000, unit: 'mass', value: 1000 }. Units
+// without a milligram value in the lexicon (like IU) keep their own unit, and
+// only `value` is set.
+function readAmount(doseText, scale) {
+  const m = doseText.match(/^([\d,]*\.?\d+)\s?(.+)$/u);
+  const value = Number(m[1].replace(/,/g, ''));
+  const key = Object.keys(scale).find(u => u.toLowerCase() === m[2].toLowerCase());
+  if (key === undefined) return { milligrams: null, unit: m[2], value };
+  return { milligrams: Math.round(value * scale[key] * 1e6) / 1e6, unit: 'mass', value };
+}
+
+// Pairs each ingredient mention with the nearest amount in the same sentence or
+// panel line (each amount used once, closest pairs first, at most 40
+// characters apart), and notes whether the amount is inside the panel.
+function pairAmounts(segments, mentions, doses, panelArea, scale) {
+  const candidates = [];
+  for (const mention of mentions) {
+    const segment = segments.find(s => mention.start >= s.start && mention.start < s.end);
+    if (!segment) continue;
+    for (const dose of doses) {
+      if (dose.start < segment.start || dose.end > segment.end) continue;
+      const gap = dose.start >= mention.end ? dose.start - mention.end : mention.start - dose.end;
+      if (gap >= 0 && gap <= 40) candidates.push({ mention, dose, gap });
+    }
+  }
+  candidates.sort((a, b) => a.gap - b.gap || a.dose.start - b.dose.start);
+  const usedMentions = new Set();
+  const usedDoses = new Set();
+  const amounts = [];
+  for (const { mention, dose } of candidates) {
+    if (usedMentions.has(mention) || usedDoses.has(dose)) continue;
+    usedMentions.add(mention);
+    usedDoses.add(dose);
+    amounts.push({
+      ingredientId: mention.id,
+      text: dose.text,
+      start: dose.start,
+      end: dose.end,
+      inPanel: Boolean(panelArea) && dose.start >= panelArea.start && dose.start < panelArea.end,
+      ...readAmount(dose.text, scale),
+    });
+  }
+  return amounts.sort((a, b) => a.start - b.start);
+}
+
 export function parse(text, lexicon, ingredients = []) {
   const segments = splitSegments(text, lexicon.abbreviations);
 
@@ -88,16 +133,39 @@ export function parse(text, lexicon, ingredients = []) {
 
   const panel = findAll(text, lexicon.factsPanelPatterns)[0];
 
+  // The symbol (like * or †) that starts the disclaimer's sentence, if any.
+  // Labels use it to link each claim to the disclaimer (rule 7).
+  let symbol = null;
+  if (disclaimerMatches.length) {
+    const at = disclaimerMatches[0].start;
+    const segment = segments.find(s => at >= s.start && at < s.end);
+    const symbols = (lexicon.claimSymbols || []).map(escapeRegExp).join('');
+    const lead = segment && symbols && segment.text.match(new RegExp(`^[${symbols}]+`, 'u'));
+    if (lead) symbol = lead[0];
+  }
+
+  // The panel runs from "Supplement Facts" to the first thing that usually
+  // follows it, like "Other ingredients" or the disclaimer, or the end.
+  let areaEnd = null;
+  if (panel) {
+    const after = findAll(text, lexicon.factsPanelEndPatterns || []).find(m => m.start > panel.end);
+    areaEnd = after ? after.start : text.length;
+  }
+  const doses = findDoses(text, lexicon.doseUnits);
+  const mentions = findIngredients(text, ingredients);
+
   return {
     segments,
     disclaimer: disclaimerMatches.length
-      ? { present: true, start: disclaimerMatches[0].start, end: disclaimerMatches[0].end }
-      : { present: false, start: null, end: null },
+      ? { present: true, start: disclaimerMatches[0].start, end: disclaimerMatches[0].end, symbol }
+      : { present: false, start: null, end: null, symbol: null },
     factsPanel: panel
-      ? { present: true, start: panel.start, end: panel.end }
-      : { present: false, start: null, end: null },
-    doses: findDoses(text, lexicon.doseUnits),
+      ? { present: true, start: panel.start, end: panel.end, areaEnd }
+      : { present: false, start: null, end: null, areaEnd: null },
+    doses,
     citations: findAll(text, lexicon.citationPatterns),
-    ingredients: findIngredients(text, ingredients),
+    ingredients: mentions,
+    amounts: pairAmounts(segments, mentions, doses,
+      panel ? { start: panel.start, end: areaEnd } : null, lexicon.doseUnitMilligrams || {}),
   };
 }
