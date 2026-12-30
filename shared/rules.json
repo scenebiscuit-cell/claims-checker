@@ -14,6 +14,7 @@
     "doseUnits": [
       "milligrams", "micrograms", "grams", "mg", "mcg", "µg", "g", "IU"
     ],
+    "abbreviations": ["St.", "Dr.", "Mr.", "Mrs.", "Ms.", "vs.", "e.g.", "i.e."],
     "citationPatterns": [
       "\\bPMID:?\\s*\\d+",
       "\\bdoi:?\\s*10\\.\\d+",
@@ -97,6 +98,231 @@
           "publisher": "NIH National Center for Complementary and Integrative Health",
           "url": "https://www.nccih.nih.gov/health/ashwagandha",
           "verified": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "melatonin",
+      "name": "Melatonin",
+      "description": "A hormone the brain makes in response to darkness that helps set the timing of the body's 24-hour clock and sleep; most supplement versions are made synthetically.",
+      "otherNames": [],
+      "matchTerms": ["melatonin"],
+      "research": [
+        {
+          "title": "Melatonin: What You Need To Know",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know",
+          "verified": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "valerian",
+      "name": "Valerian",
+      "description": "A plant native to Europe and Asia whose roots and underground stems are used in dietary supplements.",
+      "otherNames": ["garden heliotrope", "Valeriana officinalis (Latin name)"],
+      "matchTerms": ["valerian", "valerian root", "Valeriana officinalis"],
+      "research": [
+        {
+          "title": "Valerian",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/valerian",
+          "verified": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "chamomile",
+      "name": "Chamomile",
+      "description": "An herb used since ancient times that comes in two types, German chamomile and Roman chamomile.",
+      "otherNames": ["German chamomile", "Roman chamomile", "Matricaria recutita (Latin name)"],
+      "matchTerms": ["chamomile", "German chamomile", "Roman chamomile", "Matricaria recutita", "Matricaria chamomilla"],
+      "research": [
+        {
+          "title": "Chamomile",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/chamomile",
+          "verified": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "lavender",
+      "name": "Lavender",
+      "description": "A fragrant evergreen plant from the Mediterranean whose scent is common in bath products and perfumes, and which is also sold as a supplement.",
+      "otherNames": ["English lavender", "common lavender", "Lavandula angustifolia (Latin name)"],
+      "matchTerms": ["lavender", "Lavandula angustifolia"],
+      "research": [
+        {
+          "title": "Lavender",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/lavender",
+          "verified": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "asian-ginseng",
+      "name": "Asian ginseng",
+      "description": "A plant native to Korea, northeastern China and far-eastern Siberia whose root is the part most often used, and one of several different plants called ginseng.",
+      "otherNames": ["Korean ginseng", "Chinese ginseng", "red ginseng", "white ginseng", "Panax ginseng (Latin name)"],
+      "matchTerms": ["Asian ginseng", "Korean ginseng", "Chinese ginseng", "red ginseng", "white ginseng", "Panax ginseng"],
+      "research": [
+        {
+          "title": "Asian Ginseng",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/asian-ginseng",
+          "verified": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "turmeric",
+      "name": "Turmeric",
+      "description": "A plant in the ginger family whose underground stem is used as a yellow spice and in supplements, with curcumin as one of its main components.",
+      "otherNames": ["curcumin (a main component)", "Indian saffron", "Curcuma longa (Latin name)"],
+      "matchTerms": ["turmeric", "turmeric root", "curcumin", "Curcuma longa", "Indian saffron"],
+      "research": [
+        {
+          "title": "Turmeric",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/turmeric",
+          "verified": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "ginger",
+      "name": "Ginger",
+      "description": "A plant from the warm parts of Asia whose underground stem is used in food and in supplements.",
+      "otherNames": ["Zingiber officinale (Latin name)"],
+      "matchTerms": ["ginger", "ginger root", "Zingiber officinale"],
+      "research": [
+        {
+          "title": "Ginger",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/ginger",
+          "verified": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "green-tea",
+      "name": "Green tea",
+      "description": "Tea made from leaves of the Camellia sinensis plant that are steamed or pan-fried and dried without fermenting, also sold as extracts in supplements.",
+      "otherNames": ["Camellia sinensis (Latin name)"],
+      "matchTerms": ["green tea", "green tea extract", "Camellia sinensis"],
+      "research": [
+        {
+          "title": "Green Tea",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/green-tea",
+          "verified": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "omega-3",
+      "name": "Omega-3s",
+      "description": "A kind of fat found in foods such as fish and some plant oils, and in the body, sold as supplements such as fish oil.",
+      "otherNames": ["omega-3 fatty acids", "n-3s", "fish oil (a common source)"],
+      "matchTerms": ["omega-3", "omega-3s", "omega-3 fatty acids", "fish oil"],
+      "research": [
+        {
+          "title": "Omega-3 Supplements: What You Need To Know",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/omega3-supplements-what-you-need-to-know",
+          "verified": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "probiotics",
+      "name": "Probiotics",
+      "description": "Live microorganisms, such as certain bacteria, that are meant to have health benefits when eaten or put on the body, found in yogurt, other fermented foods and supplements.",
+      "otherNames": [],
+      "matchTerms": ["probiotic", "probiotics"],
+      "research": [
+        {
+          "title": "Probiotics: Usefulness and Safety",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/probiotics-usefulness-and-safety",
+          "verified": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "elderberry",
+      "name": "Elderberry",
+      "description": "The dark purple berry of the European or black elder tree.",
+      "otherNames": ["black elderberry", "European elder", "Sambucus nigra (Latin name)"],
+      "matchTerms": ["elderberry", "elderberries", "black elderberry", "European elder", "Sambucus nigra"],
+      "research": [
+        {
+          "title": "Elderberry",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/elderberry",
+          "verified": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "echinacea",
+      "name": "Echinacea",
+      "description": "A group of flowering plants related to sunflowers and daisies, native to North America east of the Rocky Mountains.",
+      "otherNames": ["purple coneflower", "coneflower", "Echinacea purpurea (Latin name)"],
+      "matchTerms": ["echinacea", "purple coneflower", "coneflower", "Echinacea purpurea", "Echinacea angustifolia"],
+      "research": [
+        {
+          "title": "Echinacea",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/echinacea",
+          "verified": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "ginkgo",
+      "name": "Ginkgo",
+      "description": "A very old kind of tree, sometimes called a living fossil, whose leaf extract is the form most often sold.",
+      "otherNames": ["Ginkgo biloba (Latin name)", "maidenhair tree"],
+      "matchTerms": ["ginkgo", "Ginkgo biloba", "maidenhair tree"],
+      "research": [
+        {
+          "title": "Ginkgo",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/ginkgo",
+          "verified": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "saw-palmetto",
+      "name": "Saw palmetto",
+      "description": "A small palm tree native to the West Indies and the southeast coast of North America whose berries are used in supplements.",
+      "otherNames": ["American dwarf palm tree", "cabbage palm", "Serenoa repens (Latin name)"],
+      "matchTerms": ["saw palmetto", "Serenoa repens"],
+      "research": [
+        {
+          "title": "Saw Palmetto",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/saw-palmetto",
+          "verified": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "st-johns-wort",
+      "name": "St. John’s wort",
+      "description": "A plant with yellow flowers that has a long history in Greek, Islamic and Chinese traditional medicine.",
+      "otherNames": ["hypericum", "Klamath weed", "goatweed", "Hypericum perforatum (Latin name)"],
+      "matchTerms": ["St. John’s wort", "St. John's wort", "St John’s wort", "St John's wort", "St. Johns wort", "hypericum", "Hypericum perforatum"],
+      "research": [
+        {
+          "title": "St. John’s Wort",
+          "publisher": "NIH National Center for Complementary and Integrative Health",
+          "url": "https://www.nccih.nih.gov/health/st-johns-wort",
+          "verified": "2026-12-14"
         }
       ]
     }

@@ -17,10 +17,21 @@ function findAll(text, patterns) {
   return found.sort((a, b) => a.start - b.start);
 }
 
-function splitSegments(text) {
+// True when the period at `index` belongs to a short title like "St." or
+// "Dr.", so it doesn't end the sentence. The list is in the lexicon.
+function endsWithAbbreviation(text, index, abbreviations) {
+  const before = text.slice(0, index + 1).toLowerCase();
+  return abbreviations.some(a => {
+    const word = a.toLowerCase();
+    return before.endsWith(word) && !/[\p{L}\p{N}]/u.test(before.charAt(before.length - word.length - 1));
+  });
+}
+
+function splitSegments(text, abbreviations = []) {
   const pieces = [];
   let from = 0;
   for (const m of text.matchAll(SENTENCE_END)) {
+    if (m[0] === '.' && endsWithAbbreviation(text, m.index, abbreviations)) continue;
     const isLineBreak = m[0].endsWith('\n');
     pieces.push([from, isLineBreak ? m.index : m.index + m[0].length]);
     from = m.index + m[0].length;
@@ -65,7 +76,7 @@ function findIngredients(text, ingredients) {
 }
 
 export function parse(text, lexicon, ingredients = []) {
-  const segments = splitSegments(text);
+  const segments = splitSegments(text, lexicon.abbreviations);
 
   const disclaimerMatches = findAll(text, lexicon.disclaimerPatterns);
   const relatedMatches = findAll(text, lexicon.disclaimerRelatedPatterns);

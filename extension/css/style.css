@@ -374,7 +374,7 @@ textarea {
   padding: 0.25rem 0;
   line-height: 1.3;
 }
-.source-links__kind { font-weight: 700; margin-right: 0.25em; }
+.source-links__kind { flex: none; font-weight: 700; margin-right: 0.25em; }
 
 .manual-details summary {
   display: flex; align-items: center;

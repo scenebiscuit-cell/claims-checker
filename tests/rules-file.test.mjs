@@ -79,3 +79,20 @@ test('every ingredient has a name, a one-sentence description, other names and a
     }
   }
 });
+
+test('no ingredient name sits inside another ingredient’s name, so one word never opens two cards', () => {
+  const owners = rulebook.ingredients.flatMap(i => i.matchTerms.map(t => ({ id: i.id, term: t.toLowerCase() })));
+  for (const a of owners) {
+    for (const b of owners) {
+      if (a.id === b.id) continue;
+      const inside = new RegExp(`(?<![\\p{L}\\p{N}])${a.term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'u');
+      assert.doesNotMatch(b.term, inside, `"${a.term}" (${a.id}) is inside "${b.term}" (${b.id})`);
+    }
+  }
+});
+
+test('ingredient descriptions describe the ingredient, never whether it works', () => {
+  for (const i of rulebook.ingredients) {
+    assert.doesNotMatch(i.description, /\b(works?|effective|proven|helps? (with|you)|treats?|cures?|prevents?|heals?|safe)\b/i, i.id);
+  }
+});

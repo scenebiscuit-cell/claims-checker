@@ -66,3 +66,42 @@ test('finds ingredient mentions by name and other names', () => {
 test('no ingredient list means no ingredient mentions', () => {
   assert.deepEqual(parse('Made with ashwagandha.', lexicon).ingredients, []);
 });
+
+// More ingredient cards (after M5)
+test('finds the newer ingredients by name, including common product spellings', () => {
+  const text = 'Night blend: melatonin, valerian root, chamomile, lavender and Korean ginseng. ' +
+    'Daily pack: turmeric (curcumin), ginger, green tea, fish oil, omega-3s, probiotics, ' +
+    'black elderberry, echinacea, Ginkgo biloba, saw palmetto and St. John’s wort.';
+  assert.deepEqual(parse(text, lexicon, ingredients).ingredients.map(i => i.id), [
+    'melatonin', 'valerian', 'chamomile', 'lavender', 'asian-ginseng',
+    'turmeric', 'turmeric', 'ginger', 'green-tea', 'omega-3', 'omega-3', 'probiotics',
+    'elderberry', 'echinacea', 'ginkgo', 'saw-palmetto', 'st-johns-wort',
+  ]);
+});
+
+test('"Indian ginseng" stays ashwagandha and is not read as Asian ginseng', () => {
+  const ids = parse('Made with Indian ginseng.', lexicon, ingredients).ingredients.map(i => i.id);
+  assert.deepEqual(ids, ['ashwagandha']);
+});
+
+test('ingredient names inside longer words are not matched', () => {
+  assert.deepEqual(parse('Gingerbread flavor with a lavendery scent.', lexicon, ingredients).ingredients, []);
+});
+
+test('the straight apostrophe in "St. John\'s wort" matches too', () => {
+  const ids = parse("Contains St. John's wort.", lexicon, ingredients).ingredients.map(i => i.id);
+  assert.deepEqual(ids, ['st-johns-wort']);
+});
+
+test('a period after a short title like "St." or "Dr." does not end the sentence', () => {
+  const parsed = parse('St. John’s wort supports mood. Dr. Rowe’s blend, e.g. for sleep, is new.', lexicon);
+  assert.deepEqual(parsed.segments.map(s => s.text), [
+    'St. John’s wort supports mood.',
+    'Dr. Rowe’s blend, e.g. for sleep, is new.',
+  ]);
+});
+
+test('a word that only ends like a title still ends the sentence', () => {
+  const parsed = parse('We tested it first. Then we shipped it.', lexicon);
+  assert.equal(parsed.segments.length, 2);
+});
