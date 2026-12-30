@@ -6,7 +6,7 @@ A free website that checks the marketing wording on supplement and wellness prod
 
 ![The checker with the fictional example product: flagged phrases are marked in the text, and the Claims Facts panel shows a Hold verdict.](docs/screenshot.png)
 
-Status: M1 to M5 built and awaiting review. See [PLAN.md](PLAN.md).
+Status: the website and the extension are built. The seller audit offer on Upwork is still to come. See [PLAN.md](PLAN.md).
 
 ## Use it
 

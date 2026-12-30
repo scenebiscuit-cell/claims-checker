@@ -5,11 +5,11 @@
 | Milestone | What                                                                                     | Status          |
 |-----------|------------------------------------------------------------------------------------------|-----------------|
 | M0        | Project docs: `CLAUDE.md`, `DESIGN.md`, `PLAN.md`, `docs/RULES.md`, `docs/VERIFY.md`, `README.md` | Done (pull request 1) |
-| M1        | Paste-in web checker with rules 1 to 6 and 9, a source link on every finding, automated tests | Built, awaiting review (pull request 2) |
-| M2        | Ingredient cards and tooltips, starting with ashwagandha                                 | Built, awaiting review (pull request 3; 15 more cards in pull request 7) |
-| M3        | "How FDA regulates supplements" page, "Compare elsewhere" links, audit offer             | Built, awaiting review (pull request 4; audit link waits for M4) |
+| M1        | Paste-in web checker with rules 1 to 6 and 9, a source link on every finding, automated tests | Built (pull request 2) |
+| M2        | Ingredient cards and tooltips, starting with ashwagandha                                 | Built (pull request 3; more cards in 7 and 11, safety notes in 12) |
+| M3        | "How FDA regulates supplements" page, "Compare elsewhere" links, audit offer             | Built (pull request 4; audit link waits for M4) |
 | M4        | Upwork listing                                                                           | Draft written (`docs/UPWORK-LISTING.md`, pull request 5); Nick posts it |
-| M5        | Browser extension reading the same rules file                                            | Built, awaiting review; not yet tried in Chrome |
+| M5        | Browser extension reading the same rules file                                            | Built (pull request 6; tried in Chrome on December 30, 2026) |
 | Later     | Product lookup through the NIH supplement label database, if its API checks out         | Researched: the API checks out; needs Nick's decisions (`docs/IDEA-LABEL-LOOKUP.md`) |
 
 Rules 8 and 11 are manual checks. Rules 7, 10 and 12 are partly automated (December 14, 2026) and are still listed under "Also check by hand". Details are in `docs/RULES.md`.
@@ -84,7 +84,7 @@ Nick asked for M1 to M5 to be built in one go and reviewed at the end. These wer
 - **No page reading.** The extension has no access to websites and no content scripts. Chrome hands it only the text the person selected. This keeps the "no scraping" rule.
 - **Same rules and code.** Chrome can only load files inside the extension folder, so `tools/sync-extension.ps1` copies `shared/` files, `js/app.js` and `css/style.css` into `extension/`. A test fails if any copy is out of date.
 - **No web fonts in the extension.** It uses the fallback fonts (Arial Black and Arial), so the extension never contacts Google.
-- **Not yet tried in real Chrome.** The tests and the local preview check the code and the page, but loading the extension and using the right-click menu has to be done by Nick (steps in the README).
+- **Not yet tried in real Chrome** (done on December 30, 2026, see below). The tests and the local preview check the code and the page, but loading the extension and using the right-click menu has to be done by Nick (steps in the README).
 - **Firefox** isn't supported yet. It needs a small manifest change.
 - **No icons yet.** Chrome shows a default letter icon until icons are added. (Icons added December 14, 2026.)
 
@@ -155,3 +155,20 @@ Nick decided: **yes, add safety warnings to the cards.** This replaces the earli
 - **Kava** now has a card, for 42 in total.
 - **One exception for medicines:** the St. John's wort card says it can weaken the effects of many medicines, including birth control pills. Nick approved this exception. It is one fixed sentence on one card. The tool still does no medication-interaction checks, and a test keeps medicine wording off every other card.
 - Safety notes never change the verdict. The verdict is still about wording only.
+
+### December 30, 2026 (disease words in customer reviews)
+
+Nick decided: **keep Hold.** A disease name in a customer review gets the same Hold as anywhere else (rule 1). The tool can't reliably tell a review from the seller's own words, so going easier on reviews could let a real disease claim through. The downside: a page can get a Hold because of something a customer wrote. Rule 11 in `docs/RULES.md` now says this too, and a test keeps it that way.
+
+### December 30, 2026 (final check before merging)
+
+Nick asked to finish the project. Checked on a copy of the site served at `/claims-checker/`, the address path GitHub Pages will use:
+
+- **All four pages** (checker, FDA page, page not found, extension page) load with styles, show "Not legal or medical advice.", and fit at 320, 375, 768 and 1280 pixels wide.
+- **Lighthouse** (Google's page checker) scored the checker and the FDA page 100 for accessibility, best practices and SEO.
+- **Firefox 162** runs the checker and opens the ingredient cards.
+- **The extension in Chrome 159:** it loads, adds its menu item, opens the checker with the selected text and forgets that text afterwards. It asks for no access to websites. The menu click was sent by a script, so a real right-click is still worth one try.
+- **All 58 links** on the site and in the rules file open.
+- **Fixed:** the "Also check by hand" section had no sign that it opens, so it now shows a plus or minus.
+- **Fixed:** the FTC guidance section letters in `docs/RULES.md` and `docs/VERIFY.md` were wrong (III.D and III.E should have been III.B and III.C). The website never showed them.
+- **Added `.nojekyll`**, an empty file that tells GitHub Pages to publish the files as they are.
