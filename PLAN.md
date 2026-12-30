@@ -7,8 +7,8 @@
 | M0        | Project docs: `CLAUDE.md`, `DESIGN.md`, `PLAN.md`, `docs/RULES.md`, `docs/VERIFY.md`, `README.md` | Done (pull request 1) |
 | M1        | Paste-in web checker with rules 1 to 6 and 9, a source link on every finding, automated tests | Built, awaiting review (pull request 2) |
 | M2        | Ingredient cards and tooltips, starting with ashwagandha                                 | Built, awaiting review (pull request 3) |
-| M3        | "How FDA regulates supplements" page, "Compare elsewhere" links, audit offer             | Built, awaiting review (audit link waits for M4) |
-| M4        | Upwork listing                                                                           | Not started     |
+| M3        | "How FDA regulates supplements" page, "Compare elsewhere" links, audit offer             | Built, awaiting review (pull request 4; audit link waits for M4) |
+| M4        | Upwork listing                                                                           | Draft written (`docs/UPWORK-LISTING.md`); Nick posts it |
 | M5        | Browser extension reading the same rules file                                            | Not started     |
 | Later     | Product lookup through the NIH supplement label database, if its API checks out         | Idea            |
 
@@ -72,3 +72,8 @@ Nick asked for M1 to M5 to be built in one go and reviewed at the end. These wer
 - **"Compare elsewhere"** was read as: free government sites where a shopper can look up a specific product or company. NIH Dietary Supplement Label Database, FDA warning letters, FDA recalls, and the FTC's report-fraud site. They appear in the results panel and on the FDA page. Nick to confirm this is what he meant.
 - **Audit offer:** a "For sellers" section on the FDA page and a footer link on the checker. It says "Coming soon" with no link, because the Upwork listing doesn't exist yet. A test marked "to do" reminds us to add the link after M4.
 - **Page tests** check that every page says "Not legal or medical advice." and "Created by Nick Lax.", never says "regulator", "scam" or "open source", only links to official sites, and that the checker's verdict wording matches `CLAUDE.md` exactly.
+
+### December 12, 2026 (M4 draft)
+
+- **Upwork listing** drafted in `docs/UPWORK-LISTING.md`: title, description, deliverables, what's checked, what it is not, three tiers, buyer requirements and FAQ. Prices and delivery times are blanks for Nick. Claude does not post it.
+- The listing uses the same verdict wording as the site, says "not legal advice" and "not a guarantee", and never promises compliance.
