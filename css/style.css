@@ -135,6 +135,8 @@ a:hover { text-decoration-thickness: 4px; }
   }
 }
 
+.layout--single { display: block; }
+
 .block { margin-bottom: 2rem; }
 
 .block__title {
@@ -404,6 +406,14 @@ textarea {
 .prose li { margin: 0.25rem 0; }
 .prose a { display: inline; }
 .prose .source-links a { display: inline-flex; }
+
+.seller-offer {
+  margin-top: 2.5rem;
+  padding: 1rem;
+  border: 2px solid var(--black);
+  border-top-width: var(--rule-thick);
+}
+.seller-offer h2 { margin-top: 0; border-bottom: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
