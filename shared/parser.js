@@ -51,7 +51,20 @@ function findDoses(text, units) {
   return [...text.matchAll(re)].map(m => ({ start: m.index, end: m.index + m[0].length, text: m[0] }));
 }
 
-export function parse(text, lexicon) {
+// Ingredient names, matched as whole words. Each mention keeps the ingredient's id.
+function findIngredients(text, ingredients) {
+  const found = [];
+  for (const ingredient of ingredients) {
+    const terms = [...ingredient.matchTerms].sort((a, b) => b.length - a.length).map(escapeRegExp);
+    const re = new RegExp(`(?<![\\p{L}\\p{N}])(?:${terms.join('|')})(?![\\p{L}\\p{N}])`, 'giu');
+    for (const m of text.matchAll(re)) {
+      found.push({ id: ingredient.id, start: m.index, end: m.index + m[0].length, text: m[0] });
+    }
+  }
+  return found.sort((a, b) => a.start - b.start);
+}
+
+export function parse(text, lexicon, ingredients = []) {
   const segments = splitSegments(text);
 
   const disclaimerMatches = findAll(text, lexicon.disclaimerPatterns);
@@ -74,5 +87,6 @@ export function parse(text, lexicon) {
       : { present: false, start: null, end: null },
     doses: findDoses(text, lexicon.doseUnits),
     citations: findAll(text, lexicon.citationPatterns),
+    ingredients: findIngredients(text, ingredients),
   };
 }

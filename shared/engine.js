@@ -122,9 +122,30 @@ function removeOverlaps(findings) {
   return [...kept, ...unplaced];
 }
 
+// "The research:" links: the research sources of any ingredient named in the
+// same sentence as the finding.
+function attachResearch(findings, parsed, rulebook) {
+  const mentions = parsed.ingredients || [];
+  const byId = new Map((rulebook.ingredients || []).map(i => [i.id, i]));
+  for (const finding of findings) {
+    finding.research = [];
+    if (finding.start === null) continue;
+    const segment = parsed.segments.find(s => finding.start >= s.start && finding.start < s.end);
+    if (!segment) continue;
+    const ids = new Set(mentions.filter(m => m.start >= segment.start && m.end <= segment.end).map(m => m.id));
+    for (const id of ids) {
+      const ingredient = byId.get(id);
+      if (ingredient) finding.research.push(...ingredient.research);
+    }
+  }
+  return findings;
+}
+
 export function evaluate(parsed, rulebook) {
   const automated = rulebook.rules.filter(r => r.check === 'automated');
-  const findings = removeOverlaps(automated.flatMap(rule => runRule(rule, parsed, rulebook)));
+  const findings = attachResearch(
+    removeOverlaps(automated.flatMap(rule => runRule(rule, parsed, rulebook))),
+    parsed, rulebook);
 
   const counts = {
     hold: findings.filter(f => f.verdict === 'hold').length,

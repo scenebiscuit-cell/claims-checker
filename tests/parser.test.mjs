@@ -50,3 +50,19 @@ test('empty text gives no segments', () => {
   const parsed = parse('   ', lexicon);
   assert.equal(parsed.segments.length, 0);
 });
+
+// M2: ingredient mentions
+const { ingredients } = loadRulebook();
+
+test('finds ingredient mentions by name and other names', () => {
+  const parsed = parse('Made with Ashwagandha. Also called Indian ginseng (Withania somnifera).', lexicon, ingredients);
+  assert.deepEqual(parsed.ingredients.map(i => [i.id, i.text]), [
+    ['ashwagandha', 'Ashwagandha'],
+    ['ashwagandha', 'Indian ginseng'],
+    ['ashwagandha', 'Withania somnifera'],
+  ]);
+});
+
+test('no ingredient list means no ingredient mentions', () => {
+  assert.deepEqual(parse('Made with ashwagandha.', lexicon).ingredients, []);
+});

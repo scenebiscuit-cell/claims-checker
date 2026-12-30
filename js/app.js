@@ -11,7 +11,7 @@ const RULES_URL = new URL('../shared/rules.json', import.meta.url);
 // A made-up product, used by the "Try an example" button.
 const EXAMPLE_TEXT = `Glowmere Night Calm (fictional product)
 
-Clinically proven to melt away stress. Glowmere boosts serotonin so you wake up feeling like yourself again. Lowers blood pressure naturally while you sleep.
+Clinically proven to melt away stress. Glowmere’s ashwagandha boosts serotonin so you wake up feeling like yourself again. Lowers blood pressure naturally while you sleep.
 
 Made in an FDA-approved facility. Supports a calm, steady mood.`;
 
@@ -79,9 +79,90 @@ function sourceLink(kind, source) {
       el('span', { className: 'visually-hidden' }, ' (opens in a new tab)')));
 }
 
-function renderMarkedText(text, findings) {
+// ---------- Ingredient cards (M2) ----------
+// Each recognized ingredient becomes a button with a small card. The card opens
+// on tap or click, on keyboard focus, and on hover, and Escape closes it.
+
+let cardCount = 0;
+
+function closeCard(wrap) {
+  const button = wrap.querySelector('.ingredient');
+  const card = wrap.querySelector('.ingredient-card');
+  button.setAttribute('aria-expanded', 'false');
+  card.hidden = true;
+}
+
+function closeAllCards(except) {
+  for (const wrap of document.querySelectorAll('.ingredient-wrap')) {
+    if (wrap !== except) closeCard(wrap);
+  }
+}
+
+function openCard(wrap) {
+  closeAllCards(wrap);
+  const button = wrap.querySelector('.ingredient');
+  const card = wrap.querySelector('.ingredient-card');
+  button.setAttribute('aria-expanded', 'true');
+  card.hidden = false;
+  // Keep the card on screen on narrow phones.
+  card.style.left = '0px';
+  const overflow = card.getBoundingClientRect().right - (document.documentElement.clientWidth - 8);
+  if (overflow > 0) card.style.left = `${-overflow}px`;
+}
+
+function ingredientButton(piece) {
+  const ingredient = rulebook.ingredients.find(i => i.id === piece.ingredientId);
+  const cardId = `ingredient-card-${++cardCount}`;
+
+  const button = el('button', {
+    type: 'button', className: 'ingredient', 'aria-expanded': 'false', 'aria-controls': cardId,
+  }, piece.text, el('span', { className: 'visually-hidden' }, ' (ingredient info)'));
+
+  const card = el('span', { className: 'ingredient-card', id: cardId, role: 'group', 'aria-label': `About ${ingredient.name}` },
+    el('strong', { className: 'ingredient-card__name' }, ingredient.name),
+    el('span', { className: 'ingredient-card__line' }, ingredient.description),
+    el('span', { className: 'ingredient-card__line' }, `Other names: ${ingredient.otherNames.join(', ')}`),
+    el('span', { className: 'ingredient-card__links' },
+      ...ingredient.research.map(s =>
+        el('a', { href: s.url, rel: 'noopener', target: '_blank' },
+          el('span', { className: 'source-links__kind' }, 'The research:'),
+          `${s.title} (${s.publisher})`,
+          el('span', { className: 'visually-hidden' }, ' (opens in a new tab)')))));
+  card.hidden = true;
+
+  const wrap = el('span', { className: 'ingredient-wrap' }, button, card);
+
+  // A tap fires focus (which opens) and then click. Remember whether the card
+  // was already open when the tap began, so the click doesn't close it again.
+  let openAtPointerDown = null;
+  button.addEventListener('pointerdown', () => { openAtPointerDown = !card.hidden; });
+  button.addEventListener('focus', () => openCard(wrap));
+  button.addEventListener('click', () => {
+    const wasOpen = openAtPointerDown === null ? !card.hidden : openAtPointerDown;
+    openAtPointerDown = null;
+    if (wasOpen) closeCard(wrap); else openCard(wrap);
+  });
+  wrap.addEventListener('mouseenter', () => openCard(wrap));
+  wrap.addEventListener('mouseleave', () => { if (!wrap.contains(document.activeElement)) closeCard(wrap); });
+  wrap.addEventListener('focusout', event => { if (!wrap.contains(event.relatedTarget)) closeCard(wrap); });
+  wrap.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !card.hidden) {
+      closeCard(wrap);
+      button.focus({ preventScroll: true });
+      // Focusing the button would reopen it; keep it closed after Escape.
+      closeCard(wrap);
+    }
+  });
+  return wrap;
+}
+
+function renderMarkedText(text, findings, ingredientMentions) {
   els.markedText.replaceChildren();
-  for (const piece of markSegments(text, findings)) {
+  for (const piece of markSegments(text, findings, ingredientMentions)) {
+    if (piece.ingredientId) {
+      els.markedText.append(ingredientButton(piece));
+      continue;
+    }
     if (piece.findingIndex === null) {
       els.markedText.append(piece.text);
       continue;
@@ -116,8 +197,8 @@ function renderManual(check) {
     el('ul', { className: 'source-links' }, ...check.sources.map(s => sourceLink('The rule', s))));
 }
 
-function renderResults(text, result) {
-  renderMarkedText(text, result.findings);
+function renderResults(text, parsed, result) {
+  renderMarkedText(text, result.findings, parsed.ingredients);
 
   els.verdictBadge.className = `badge badge--large badge--${result.verdict}`;
   els.verdictBadge.textContent = VERDICT_LABEL[result.verdict];
@@ -150,7 +231,8 @@ function runCheck(text) {
     return;
   }
   showError('');
-  renderResults(text, evaluate(parse(text, rulebook.parser), rulebook));
+  const parsed = parse(text, rulebook.parser, rulebook.ingredients);
+  renderResults(text, parsed, evaluate(parsed, rulebook));
 }
 
 function showEditor() {

@@ -180,3 +180,19 @@ test('finding phrases match the text at their positions', () => {
     assert.ok(f.title.includes(f.phrase));
   }
 });
+
+// M2: "The research:" links come from ingredients named in the same sentence
+const checkWithIngredients = text => evaluate(parse(text, rulebook.parser, rulebook.ingredients), rulebook);
+
+test('a finding in a sentence that names an ingredient links that ingredient’s research', () => {
+  const r = checkWithIngredients('Our ashwagandha is clinically proven. 600 mg.');
+  const f = r.findings.find(x => x.ruleNumber === 6);
+  assert.equal(f.research.length, 1);
+  assert.match(f.research[0].url, /^https:\/\/www\.nccih\.nih\.gov\//);
+  assert.match(f.research[0].title, /Ashwagandha/);
+});
+
+test('a finding in a sentence with no ingredient has no research links', () => {
+  const r = checkWithIngredients('Clinically proven. Made with ashwagandha. 600 mg.');
+  assert.deepEqual(r.findings.find(x => x.ruleNumber === 6).research, []);
+});
