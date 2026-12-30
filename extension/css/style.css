@@ -384,6 +384,14 @@ a.button { text-decoration: none; }
   min-height: var(--tap);
   cursor: pointer;
 }
+/* The flex layout hides the browser's own open/close triangle, so draw a sign.
+   The empty text after the slash keeps screen readers from reading it out;
+   they already announce whether the section is open. */
+.manual-details summary::before {
+  content: "+"; content: "+" / "";
+  width: 0.75rem; text-align: center; font-weight: 700;
+}
+.manual-details[open] summary::before { content: "\2212"; content: "\2212" / ""; }
 .manual-details summary .facts__section { margin: 0 0 0 0.5rem; }
 .manual { margin: 0; padding: 0; list-style: none; }
 .manual li { padding: 0.5rem 0; border-top: var(--rule-thin) solid var(--black); }

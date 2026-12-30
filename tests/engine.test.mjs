@@ -10,6 +10,15 @@ const phrases = (result, ruleNumber) =>
   result.findings.filter(f => f.ruleNumber === ruleNumber).map(f => f.phrase);
 
 // Rule 1: disease words
+// Nick decided on December 30, 2026: a customer review gets no easier treatment.
+test('rule 1: a disease named in a customer review is still a Hold', () => {
+  const r = check('Customer reviews: "This cured my arthritis!" says a happy buyer. 600 mg.');
+  const f = r.findings.find(x => x.phrase === 'arthritis');
+  assert.equal(f.ruleNumber, 1);
+  assert.equal(f.verdict, 'hold');
+  assert.equal(r.verdict, 'hold');
+});
+
 test('rule 1: a named disease is a Hold', () => {
   const r = check('Cures arthritis pain. 600 mg.');
   const f = r.findings.find(x => x.ruleNumber === 1);
