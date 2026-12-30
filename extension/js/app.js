@@ -143,7 +143,7 @@ function ingredientButton(piece) {
   let openAtPointerDown = null;
   let openedByHover = false;
   button.addEventListener('pointerdown', () => { openAtPointerDown = !card.hidden && !openedByHover; });
-  button.addEventListener('focus', () => openCard(wrap));
+  button.addEventListener('focus', () => { openedByHover = false; openCard(wrap); });
   button.addEventListener('click', () => {
     const wasOpen = openAtPointerDown === null ? !card.hidden && !openedByHover : openAtPointerDown;
     openAtPointerDown = null;
@@ -154,7 +154,11 @@ function ingredientButton(piece) {
     if (card.hidden) openedByHover = true;
     openCard(wrap);
   });
-  wrap.addEventListener('mouseleave', () => { if (!wrap.contains(document.activeElement)) closeCard(wrap); });
+  wrap.addEventListener('mouseleave', () => {
+    if (wrap.contains(document.activeElement)) return;
+    openedByHover = false;
+    closeCard(wrap);
+  });
   wrap.addEventListener('focusout', event => { if (!wrap.contains(event.relatedTarget)) closeCard(wrap); });
   wrap.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !card.hidden) {
@@ -290,7 +294,8 @@ els.editButton.addEventListener('click', showEditor);
 await loadRulebook();
 
 // The browser extension passes selected text in through this hook (see extension/).
-if (globalThis.claimsFactsPendingText) {
+// If the rules didn't load, keep that error on screen rather than replacing it.
+if (rulebook && globalThis.claimsFactsPendingText) {
   const pending = await globalThis.claimsFactsPendingText();
   if (pending) {
     els.textarea.value = pending;

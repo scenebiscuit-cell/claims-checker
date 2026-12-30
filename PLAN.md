@@ -10,7 +10,7 @@
 | M3        | "How FDA regulates supplements" page, "Compare elsewhere" links, audit offer             | Built, awaiting review (pull request 4; audit link waits for M4) |
 | M4        | Upwork listing                                                                           | Draft written (`docs/UPWORK-LISTING.md`, pull request 5); Nick posts it |
 | M5        | Browser extension reading the same rules file                                            | Built, awaiting review; not yet tried in Chrome |
-| Later     | Product lookup through the NIH supplement label database, if its API checks out         | Idea            |
+| Later     | Product lookup through the NIH supplement label database, if its API checks out         | Researched: the API checks out; needs Nick's decisions (`docs/IDEA-LABEL-LOOKUP.md`) |
 
 Rules 8 and 11 are manual checks. Rules 7, 10 and 12 are partly automated (December 14, 2026) and are still listed under "Also check by hand". Details are in `docs/RULES.md`.
 
