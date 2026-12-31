@@ -2,11 +2,13 @@
 
 A free website that checks the marketing wording on supplement and wellness product pages against FDA and FTC rules. Paste the product text, and it marks flagged phrases in place and gives a verdict of Clear, Review or Hold, with a link to the official source for every finding. It looks at wording only. It doesn't judge whether a product works.
 
+**Use it here: <https://scenebiscuit.com/claims-checker/>**
+
 **Not legal or medical advice.**
 
 ![The checker with the fictional example product: flagged phrases are marked in the text, and the Claims Facts panel shows a Hold verdict.](docs/screenshot.png)
 
-Status: the website and the extension are built. The seller audit offer on Upwork is still to come. See [PLAN.md](PLAN.md).
+Status: the website is live and the extension is built. The seller audit offer on Upwork is still to come. See [PLAN.md](PLAN.md).
 
 ## Use it
 

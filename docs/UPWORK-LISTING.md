@@ -78,7 +78,7 @@ Hold means the wording itself breaks a rule, so the FDA or FTC could send a warn
 No. FDA doesn't approve dietary supplements before they're sold, so that phrase shouldn't appear on a supplement listing at all.
 
 **Do you use a tool?**
-I use my free checker, Claims Facts, to catch common problems quickly, then review everything by hand. [Link to the live site once it's on GitHub Pages.]
+I use my free checker, Claims Facts, to catch common problems quickly, then review everything by hand. https://scenebiscuit.com/claims-checker/
 
 ---
 
