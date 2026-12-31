@@ -172,3 +172,13 @@ Nick asked to finish the project. Checked on a copy of the site served at `/clai
 - **Fixed:** the "Also check by hand" section had no sign that it opens, so it now shows a plus or minus.
 - **Fixed:** the FTC guidance section letters in `docs/RULES.md` and `docs/VERIFY.md` were wrong (III.D and III.E should have been III.B and III.C). The website never showed them.
 - **Added `.nojekyll`**, an empty file that tells GitHub Pages to publish the files as they are.
+
+### December 31, 2026 (merged and published)
+
+Nick said to merge, then to publish. All 13 pull requests were merged into `main` in order, and the repository was made public so GitHub Pages could publish it for free.
+
+- **Live address:** <https://scenebiscuit.com/claims-checker/>. GitHub serves it from Nick's own domain because his main GitHub Pages site already uses scenebiscuit.com. The `scenebiscuit-cell.github.io/claims-checker/` address forwards there.
+- **The path is still `/claims-checker/`,** so the `<base>` line in `404.html` is right as it is.
+- **Secure addresses only:** "Enforce HTTPS" is on, so `http://` addresses forward to `https://`.
+- **Checked live:** the published pages, styles, script and rules file match `main`, the example gives Hold (2 Hold, 4 Review), and the FDA page and the page-not-found page load with styles.
+- **Still to do:** the Upwork link on the "For sellers" section, and one real right-click try of the extension.
